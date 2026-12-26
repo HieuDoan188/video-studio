@@ -1,14 +1,25 @@
 id: 00_qua-oi
 title: Quả ổi lành lặn, sao bổ ra lại có giòi?
 group: TS
-status: script
+status: packed
 name: tap00_qua-oi_9x16
 music:
   file: null
   vol: 0.45
-  license: null
+  license: nhạc tự soạn bằng mã, không trích bài nào
+  synth: true
 render:
-  gs: 1
+  gs: 1.0
+  file: out/tap00_qua-oi_9x16.mp4
+  duration: 70.34
+  size_mb: 25.72
+  width: 1080
+  height: 1920
+  fps: 30.0
+  vcodec: h264
+  acodec: aac
+  lufs: -14.2
+  true_peak: -1.3
 post:
   youtube_title: Quả ổi không thủng lỗ nào, sao bên trong lại có giòi?
   tiktok_title: 'Ổi lành lặn mà vẫn có giòi: nó chui vào bằng đường nào?'
@@ -35,4 +46,31 @@ files:
   cover_url: null
 approved: null
 published: {}
-log: []
+log:
+- step: voice
+  start: '2026-12-27T00:00:54+07:00'
+  sec: 65.8
+  ok: true
+- step: draft
+  start: '2026-12-27T00:02:00+07:00'
+  sec: 36.2
+  ok: true
+- step: render
+  start: '2026-12-27T00:02:36+07:00'
+  gs: 1.0
+  sec: 1590.0
+  ok: true
+- step: pack
+  start: '2026-12-27T00:29:06+07:00'
+  sec: 0.3
+  ok: true
+voice:
+  duration: 69.57
+  suspect:
+  - '? 5_0 0.81 | Quả trứng dài chỉ hơn một mi li mét. Vết chích thì nhỏ quá, nên nhìn qua bạn chẳng thấy gì. |
+    nghe: quả trứng dài chỉ hơn một mm vết trích thì nhỏ quá nên nhìn qua bạn chẳng thấy gì'
+pack:
+  dir: out/pack
+  issues:
+  - thiếu post.sources trong episode.yaml
+  - thiếu post.verified trong episode.yaml
