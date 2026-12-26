@@ -45,4 +45,4 @@ jobs:
           curl -fsS -X POST -H "Content-Type: application/json" --data @payload.json "$HOOK"
           python -m studio published "$CH" "$EP" "$PF" "zapier:$(date -u +%FT%TZ)"
           git config user.name "studio-bot"; git config user.email "studio-bot@users.noreply.github.com"
-          git add "channels/$CH/episodes/$EP/episode.yaml" && git commit -m "Đã gửi $CH $EP sang Zapier ($PF)" && git pull --rebase -q && git push
+          git add "channels/$CH/episodes/$EP/episode.yaml" && git commit -m "Đã gửi $CH $EP sang Zapier ($PF)" && git pull --rebase -q -X theirs && git push
