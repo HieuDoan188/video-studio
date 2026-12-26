@@ -1,0 +1,25 @@
+id: ""
+title: ""
+group: null            # VN | KL | CT | TS
+status: idea
+name: ""               # tên file xuất, vd tap62_ten_9x16
+music: {file: null, vol: 0.45, license: null}   # file trong music/ (chỉ bài ghi rõ CC0); để trống thì tự soạn nhạc
+render: {gs: 1}
+post:
+  youtube_title: ""    # tối đa 70 ký tự, khớp lời hứa của câu mở
+  tiktok_title: ""
+  facebook_title: ""
+  hook: ""             # câu 1 mô tả
+  answer: ""           # câu 2: trả lời ngắn
+  tags: []
+  hashtags: ["#thegioitunhien"]
+  sources: []          # - {title: ..., url: ...}  chỉ nguồn đã mở đọc
+  verified: []         # ý đã kiểm chứng, có nguồn
+  estimates: []        # ước tính, phép tính tự làm, nguồn ghi khác nhau
+  cta: {kind: null, text: null}   # kiểu kêu gọi bình luận B/C/D + nguyên văn
+  pinned_comment: ""
+  decide: []           # điểm cần chủ kênh quyết
+files: {video_url: null, cover_url: null}       # link Google Drive sau khi tải lên, cho Zapier
+approved: null         # chỉ ghi khi Leo viết "duyệt" cho đúng tập này
+published: {}
+log: []

@@ -1,0 +1,38 @@
+id: 00_qua-oi
+title: Quả ổi lành lặn, sao bổ ra lại có giòi?
+group: TS
+status: script
+name: tap00_qua-oi_9x16
+music:
+  file: null
+  vol: 0.45
+  license: null
+render:
+  gs: 1
+post:
+  youtube_title: Quả ổi không thủng lỗ nào, sao bên trong lại có giòi?
+  tiktok_title: 'Ổi lành lặn mà vẫn có giòi: nó chui vào bằng đường nào?'
+  facebook_title: ''
+  hook: Quả ổi lành lặn, không một lỗ thủng, bổ ra lại có con giòi đang bò.
+  answer: 'Nó chẳng chui vào lúc nào cả: ruồi đục quả chích qua vỏ đẻ trứng từ trước.'
+  tags: []
+  hashtags:
+  - '#thegioitunhien'
+  - '#khoahoc'
+  - '#shorts'
+  sources: []
+  verified: []
+  estimates: []
+  cta:
+    kind: null
+    text: null
+  pinned_comment: ''
+  decide:
+  - Đây là tập mẫu để chạy thử quy trình (lời lấy từ ep_mau của skill). Nguồn và kiểm chứng chưa ghi, nên bước đóng
+    gói sẽ báo thiếu.
+files:
+  video_url: null
+  cover_url: null
+approved: null
+published: {}
+log: []

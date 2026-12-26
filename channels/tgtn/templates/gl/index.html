@@ -1,0 +1,11 @@
+<!doctype html><style>@font-face{font-family:M;src:url(/mont.ttf);font-weight:100 900}body{margin:0;background:#000}</style><canvas id=o width=1080 height=1920></canvas>
+<script type=importmap>{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<script type=module>
+import * as E from '/engine.js';
+const ep=new URLSearchParams(location.search).get('ep');
+await document.fonts.load('800 40px M');await document.fonts.load('600 40px M');
+const tm=await (await fetch(`/ep/${ep}/timing.json`)).json();
+const m=await import(`/ep/${ep}/scene.js`);
+await E.init(tm,m);window.READY=1;window.DUR=E.T.dur;
+window.X=1;window.shot=(t,q=.93)=>{E.render(t);return document.getElementById('o').toDataURL('image/jpeg',q)};
+</script>

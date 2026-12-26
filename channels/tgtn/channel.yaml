@@ -1,0 +1,22 @@
+# Kênh "Thế giới tự nhiên" (TGTN). Mọi cấu hình riêng của kênh nằm trong thư mục này.
+title: Thế giới tự nhiên
+short: TGTN
+format: {aspect: "9:16", width: 1080, height: 1920, fps: 30}
+language: vi
+category: Giáo dục
+platforms: [youtube, facebook, tiktok]
+cadence: "2 lượt mỗi ngày (4:00 và 19:00 giờ VN), mỗi lượt 2 tập khác nhóm"
+groups:
+  VN: kỳ tích Việt Nam
+  KL: kỷ lục thế giới
+  CT: nghịch lý cổ tích
+  TS: tưởng đúng mà sai
+style: "mô hình giấy 3D (bản 9, 26/12/2026): vật tròn như đồ chơi, chất giấy mờ, chữ nổi 3D, nắng từ trên trái"
+render_measured: "khoảng 1,4 giây mỗi khung ở GS=1 trên 2 CPU, tức khoảng 50 phút cho tập 75 giây (đo 26/12/2026)"
+setup:
+  vieneu: ["vieneu==3.9.0", "tokenizers==0.22.2", "onnxruntime==1.22.1", "soundfile", "numpy"]
+  align: ["faster-whisper", "soundfile", "numpy"]
+  hosts_needed: [huggingface.co, us.aws.cdn.hf.co, registry.npmjs.org, pypi.org]
+post_common:
+  series_line: "Kênh Thế giới tự nhiên: mỗi ngày một câu hỏi khoa học, có nguồn kiểm chứng. Theo dõi kênh để cùng tò mò nhé!"
+  ai_note: "Video có giọng đọc tổng hợp (VieNeu-TTS) và hình 3D dựng bằng mã lập trình. Lời thoại nhân vật là hư cấu."

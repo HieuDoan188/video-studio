@@ -1,0 +1,12 @@
+// node run.mjs <ep> stills 1,2,3 | node run.mjs <ep> video a b out.mp4 fps
+import {chromium} from 'playwright-core';import http from 'http';import fs from 'fs';import {spawn} from 'child_process';import path from 'path';
+const [,,ep,mode,a1,a2,a3,a4]=process.argv;const R=import.meta.dirname;const mt={'.js':'text/javascript','.mjs':'text/javascript','.html':'text/html','.json':'application/json','.ttf':'font/ttf'};
+const sv=http.createServer((q,r)=>{let u=decodeURI(q.url.split('?')[0]);if(u=='/')u='/index.html';let f=R+u;const m=u.match(/^\/ep\/([^/]+)\/(.+)/);if(m)f=`${R}/../${m[1]}/${m[2]=='timing.json'?'tts/timing.json':m[2]}`;fs.readFile(f,(e,d)=>{r.writeHead(e?404:200,{'content-type':mt[path.extname(f)]||'application/octet-stream'});r.end(d||'')})}).listen(0);
+await new Promise(r=>sv.on('listening',r));
+const b=await chromium.launch({executablePath:process.env.CHROME||fs.globSync('/opt/pw-browsers/chromium_headless_shell-*/chrome-headless-shell-linux64/chrome-headless-shell')[0],args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
+const p=await b.newPage();p.on('console',m=>m.type()=='error'&&console.log(m.text()));p.on('pageerror',e=>{console.log('LỖI',e.message||e,e.stack);process.exit(1)});
+await p.goto(`http://127.0.0.1:${sv.address().port}/?ep=${ep}&gs=${process.env.GS||1}`);await p.waitForFunction('window.READY',null,{timeout:120000});
+const get=async(t,q)=>Buffer.from((await p.evaluate(([t,q])=>shot(t,q),[t,q])).split(',')[1],'base64');
+if(mode=='stills'){fs.mkdirSync(`${R}/../${ep}/st`,{recursive:true});const D=await p.evaluate('DUR');let L=a1=='auto'?[...Array(+a2||24)].map((_,i)=>.1+i*(D-.2)/((+a2||24)-1)):a1.split(',').map(Number);const t0=Date.now();let i=0;for(const t of L)fs.writeFileSync(`${R}/../${ep}/st/${String(i++).padStart(2,'0')}.jpg`,await get(t,.8));console.log('dài',D.toFixed(2),'| mỗi khung',((Date.now()-t0)/L.length/1000).toFixed(2)+'s','|',L.map(x=>x.toFixed(1)).join(' '))}
+else{const fps=+a4||30,D=await p.evaluate('DUR'),n0=Math.round(a1*fps),n1=a2=='end'?Math.floor(D*fps):Math.round(a2*fps);const ff=spawn('ffmpeg',['-y','-v','error','-f','image2pipe','-c:v','mjpeg','-framerate',fps,'-i','-','-c:v','libx264','-preset','veryfast','-crf','20','-pix_fmt','yuv420p','-r',fps,a3],{stdio:['pipe','inherit','inherit']});for(let i=n0;i<n1;i++){if(!ff.stdin.write(await get(i/fps,.93)))await new Promise(r=>ff.stdin.once('drain',r));if((i-n0)%150==0)console.log(i,'/',n1)}ff.stdin.end();await new Promise(r=>ff.on('close',r))}
+await b.close();sv.close();

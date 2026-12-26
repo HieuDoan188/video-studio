@@ -1,0 +1,82 @@
+[
+ {
+  "scene": 0,
+  "text": "Lúc bạn nghe tiếng bùm, quả pháo hoa ấy đã nổ từ gần ba giây trước.",
+  "post": 0.15
+ },
+ {
+  "scene": 0,
+  "text": "Vì sao mắt luôn thấy trước, còn tai lại nghe sau?",
+  "post": 0.1
+ },
+ {
+  "scene": 0,
+  "text": "Câu trả lời ngắn: ánh sáng bay tới gần như ngay, còn tiếng nổ phải đi bộ. Cùng xem nhé.",
+  "post": 0.4
+ },
+ {
+  "scene": 1,
+  "text": "Giả sử quả pháo nổ cách bạn một cây số.",
+  "post": 0.05
+ },
+ {
+  "scene": 1,
+  "text": "Ánh sáng của nó chạy tới mắt bạn chỉ mất khoảng ba phần triệu giây.",
+  "post": 0.05
+ },
+ {
+  "scene": 1,
+  "text": "Với mắt người, thế là ngay lập tức.",
+  "post": 0.4
+ },
+ {
+  "scene": 2,
+  "text": "Nhưng tiếng nổ thì khác hẳn.",
+  "post": 0.05
+ },
+ {
+  "scene": 2,
+  "text": "Âm thanh là những cú đẩy, chuyền từ phân tử không khí này sang phân tử ngay bên cạnh.",
+  "post": 0.05
+ },
+ {
+  "scene": 2,
+  "text": "Như chen trên xe buýt: người này xô người kia, cú xô chạy dọc cả toa.",
+  "post": 0.4
+ },
+ {
+  "scene": 3,
+  "text": "Kiểu chuyền tay ấy chỉ đi được khoảng ba trăm bốn mươi mét mỗi giây.",
+  "post": 0.05
+ },
+ {
+  "scene": 3,
+  "text": "Trời càng ấm, nó đi nhanh thêm một chút.",
+  "post": 0.4
+ },
+ {
+  "scene": 4,
+  "text": "Vậy với một cây số, tiếng nổ mất gần ba giây mới tới tai bạn.",
+  "post": 1.1
+ },
+ {
+  "scene": 4,
+  "text": "Còn trong đúng một giây ấy, ánh sáng đã kịp chạy bảy vòng rưỡi quanh Trái Đất.",
+  "post": 0.4
+ },
+ {
+  "scene": 5,
+  "text": "Mẹo nhỏ: đếm số giây từ lúc thấy chớp tới lúc nghe tiếng, chia cho ba, ra số cây số. Sấm chớp cũng vậy.",
+  "post": 0.2
+ },
+ {
+  "scene": 5,
+  "text": "Theo dõi kênh để cùng tò mò nhé!",
+  "post": 0.15
+ },
+ {
+  "scene": 5,
+  "text": "Giao thừa này, thấy pháo hoa thì đếm thử nhé: một, hai, ba…",
+  "post": 0.9
+ }
+]

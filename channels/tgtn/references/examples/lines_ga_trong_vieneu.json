@@ -1,0 +1,91 @@
+{
+ "narrator": "Phạm Tuyên",
+ "cast": {
+  "G": [
+   "GÀ TRỐNG",
+   "Adam bựa"
+  ],
+  "M": [
+   "GÀ MÁI",
+   "Trúc Ly"
+  ]
+ },
+ "say": {},
+ "lines": [
+  {
+   "scene": 0,
+   "text": "Con gà này gáy to cỡ nào? Đo ngay sát tai nó: hơn 140 decibel!",
+   "post": 0.2
+  },
+  {
+   "scene": 0,
+   "text": "Ngày nào nó cũng gáy, thế mà không hề điếc! //G Gì cơ? Tôi nghe rõ lắm nhé!",
+   "post": 0.35
+  },
+  {
+   "scene": 1,
+   "text": "Dễ hình dung nhé: một cái cưa máy đang chạy cũng chỉ ồn cỡ 100 decibel thôi.",
+   "post": 0.15
+  },
+  {
+   "scene": 1,
+   "text": "Còn 140 á? Tế bào nghe trong tai có thể hỏng sau chưa tới một giây. Chưa tới một giây đấy!",
+   "post": 0.35
+  },
+  {
+   "scene": 2,
+   "text": "Thế gà làm cách nào? Mấy nhà khoa học bên Bỉ tò mò quá, bèn gắn micro tí hon vào sát tai nó.",
+   "post": 0.15
+  },
+  {
+   "scene": 2,
+   "text": "Chưa hết, họ còn đem đầu gà đi chụp cắt lớp, lúc ngậm mỏ với lúc há mỏ.",
+   "post": 0.35
+  },
+  {
+   "scene": 3,
+   "text": "Và hóa ra, khi gà trống há mỏ thật to, ống tai của nó tự khép lại!",
+   "post": 0.15
+  },
+  {
+   "scene": 3,
+   "text": "Đã thế, còn có một miếng mô mềm trượt ra, che bớt màng nhĩ nữa chứ.",
+   "post": 0.15
+  },
+  {
+   "scene": 3,
+   "text": "Nghĩa là cứ mỗi lần gáy, nó lại tự đút nút tai. [cười] //G Tôi cứ gáy thôi, ai nghe thì chịu!",
+   "post": 0.35
+  },
+  {
+   "scene": 4,
+   "text": "Thế còn gà mái? Ống tai chỉ hẹp lại thôi, không đóng kín đâu. //M Ơ, thế ai bịt tai cho tôi?",
+   "post": 0.15
+  },
+  {
+   "scene": 4,
+   "text": "Nhưng bẻ lái nằm ở đây: lỡ có hỏng thật, tế bào nghe của chim vẫn mọc lại được!",
+   "post": 0.15
+  },
+  {
+   "scene": 4,
+   "text": "Còn người mình á? Hỏng là mất luôn. Cho nên gặp chỗ ồn quá, cứ học con gà: bịt tai lại!",
+   "post": 0.35
+  },
+  {
+   "scene": 5,
+   "text": "Nhà bạn có con gà nào gáy sai giờ không? Kể mình nghe dưới bình luận với!",
+   "post": 0.2
+  },
+  {
+   "scene": 5,
+   "text": "Follow để tìm hiểu thêm nhiều điều kỳ thú hơn nhé!",
+   "post": 0.2
+  },
+  {
+   "scene": 5,
+   "text": "Sáng mai nghe nó gáy, nhớ nhé: nó đang bịt tai, còn bạn thì không! [cười]",
+   "post": 0.3
+  }
+ ]
+}

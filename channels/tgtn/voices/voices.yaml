@@ -1,0 +1,11 @@
+# Giọng của riêng kênh TGTN (VieNeu-TTS v3 Turbo, giọng có sẵn; không nhân bản giọng người thật).
+engine: vieneu==3.9.0
+narrator_default: Phạm Tuyên   # chốt 22/12/2026: máy nghe đúng trọn câu thử, kể cả "tai/tay"
+cast_used:                     # nhân vật chen lời 3–9 chữ, 2–3 lần mỗi tập
+  Adam bựa: con vật, đồ vật lém lỉnh
+  Trúc Ly: nữ, nhí nhảnh
+  Thanh Bình: người xưa, nghiêm mà hài
+  Quốc Tuấn: nam
+  Đoan Trang: nữ
+pace: "khoảng 4 chữ mỗi giây: 240–295 chữ ra 63–77 giây"
+# Voice Lu -01 (giọng của Leo) chỉ dùng khi Leo gọi đúng tên giọng này; chưa chép vào kênh.

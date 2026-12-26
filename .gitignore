@@ -1,0 +1,16 @@
+.work/
+__pycache__/
+*.pyc
+node_modules/
+# sản phẩm dựng của từng tập: lưu ở Google Drive / artifact, không vào git
+channels/*/episodes/*/out/
+channels/*/episodes/*/k/
+channels/*/episodes/*/st/
+channels/*/episodes/*/ck/
+channels/*/episodes/*/tts/seg/
+channels/*/episodes/*/tts/*.wav
+channels/*/episodes/*/mix.wav
+channels/*/episodes/*/check.jpg
+channels/*/episodes/*/l.txt
+channels/*/episodes/*/am.log
+channels/*/episodes/*/engine.used.js

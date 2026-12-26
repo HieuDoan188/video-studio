@@ -1,0 +1,51 @@
+name: "TGTN: dựng một tập"
+on:
+  workflow_dispatch:
+    inputs:
+      episode: {description: "Mã tập, vd 00_qua-oi", required: true}
+      to: {description: "Chạy tới bước", default: pack, type: choice, options: [voice, draft, render, pack]}
+      gs: {description: "Độ nét (1 đầy đủ, 0.7 nhanh hơn)", default: "1"}
+permissions:
+  contents: write
+concurrency:
+  group: "tgtn-${{ inputs.episode }}"
+  cancel-in-progress: false
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      STUDIO_ENV: ${{ github.workspace }}/../studio-env
+      CHROME: /usr/bin/google-chrome
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - name: Cài ffmpeg
+        run: sudo apt-get update -q && sudo apt-get install -yq ffmpeg
+      - name: Bộ nhớ đệm mô hình giọng và venv
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/huggingface
+            ${{ github.workspace }}/../studio-env
+          key: tgtn-env-${{ hashFiles('channels/tgtn/channel.yaml', 'channels/tgtn/templates/gl/package.json') }}
+      - name: Cài môi trường TGTN
+        run: pip install -r requirements.txt && python -m studio setup tgtn
+      - name: Chạy quy trình
+        run: python -m studio run tgtn "${{ inputs.episode }}" --to "${{ inputs.to }}" --gs "${{ inputs.gs }}"
+      - name: Đẩy trạng thái tập về repo
+        if: always()
+        run: |
+          git config user.name "studio-bot"; git config user.email "studio-bot@users.noreply.github.com"
+          git add channels/tgtn/episodes/*/episode.yaml channels/tgtn/episodes/*/tts/timing.json || true
+          git diff --cached --quiet || (git commit -m "tgtn ${{ inputs.episode }}: ${{ inputs.to }}" && git push)
+      - name: Lưu gói đầu ra
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tgtn-${{ inputs.episode }}
+          path: channels/tgtn/episodes/${{ inputs.episode }}/out/
+          retention-days: 14

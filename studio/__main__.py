@@ -1,0 +1,136 @@
+"""studio: app điều phối quy trình video, từ ý tưởng tới xuất bản.
+
+  python3 -m studio channels                      các kênh có trong repo
+  python3 -m studio status [kênh]                 bảng các tập và bước đang tới
+  python3 -m studio new <kênh> <slug> --title "..." [--group TS]
+  python3 -m studio setup <kênh>                  cài môi trường chạy của kênh (một lần mỗi máy)
+  python3 -m studio voice|draft|render|pack <kênh> <tập> [tuỳ chọn]
+  python3 -m studio run <kênh> <tập> --to pack    chạy nối các bước còn thiếu
+  python3 -m studio approve <kênh> <tập> --by "Leo" --note "..."   CHỈ khi Leo viết "duyệt" cho đúng tập đó
+  python3 -m studio payload <kênh> <tập> <nền tảng>               JSON cho luồng đăng Zapier (cần đã duyệt)
+  python3 -m studio published <kênh> <tập> <nền tảng> <link>      ghi lại link bài đã đăng
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+
+from . import core
+
+STEP_ORDER = ["voice", "draft", "render", "pack"]
+STEP_STATUS = {"voice": "voiced", "draft": "drafted", "render": "rendered", "pack": "packed"}
+
+
+def cmd_channels(a):
+    for c in core.list_channels():
+        ch = core.Channel(c)
+        print(f"{c:12} {ch.cfg.get('title', '')}  ({len(ch.episodes())} tập)")
+
+
+def cmd_status(a):
+    for c in ([a.channel] if a.channel else core.list_channels()):
+        ch = core.Channel(c)
+        print(f"\n== {c}: {ch.cfg.get('title', '')}")
+        for ep in ch.episodes():
+            last = (ep.data.get("log") or [{}])[-1]
+            pub = ", ".join(ep.data.get("published", {}) or {}) or "-"
+            print(f"  {ep.id:28} {ep.status:10} đăng: {pub:22} bước cuối: {last.get('step', '-')} {last.get('sec', '')}s")
+
+
+def cmd_new(a):
+    ch = core.Channel(a.channel)
+    ep = ch.pipeline.new(a.slug, title=a.title, group=a.group)
+    print("Tạo tập:", ep.dir)
+
+
+def cmd_setup(a):
+    core.Channel(a.channel).pipeline.setup()
+
+
+def _do(ch, ep, step, a):
+    fn = getattr(ch.pipeline, step)
+    with ep.step(step, **({"gs": a.gs} if step == "render" and getattr(a, "gs", None) else {})):
+        fn(ep, a)
+    ep.advance(STEP_STATUS[step])
+    ep.save()
+
+
+def cmd_step(a):
+    ch = core.Channel(a.channel)
+    _do(ch, ch.episode(a.episode), a.cmd, a)
+
+
+def cmd_run(a):
+    ch = core.Channel(a.channel)
+    ep = ch.episode(a.episode)
+    stop = STEP_ORDER.index(a.to)
+    for s in STEP_ORDER[: stop + 1]:
+        if core.STAGES.index(ep.status) >= core.STAGES.index(STEP_STATUS[s]) and not a.force:
+            print(f"bỏ qua {s}: đã xong")
+            continue
+        _do(ch, ep, s, a)
+
+
+def cmd_approve(a):
+    ch = core.Channel(a.channel)
+    ep = ch.episode(a.episode)
+    ep.require("packed", "Duyệt bản đã đóng gói, không duyệt bản nháp.")
+    issues = (ep.data.get("pack") or {}).get("issues") or []
+    if issues and not a.force:
+        raise SystemExit("Gói đăng còn lỗi, sửa rồi đóng gói lại trước khi ghi duyệt:\n  - " + "\n  - ".join(issues))
+    ep.data["approved"] = {"by": a.by, "at": core.now(), "note": a.note}
+    ep.advance("approved")
+    ep.save()
+    print(f"Đã ghi duyệt cho {ep.id}.")
+
+
+def cmd_payload(a):
+    ch = core.Channel(a.channel)
+    ep = ch.episode(a.episode)
+    if not ep.data.get("approved"):
+        raise SystemExit(f"Tập {ep.id} chưa có duyệt của Leo. Không tạo dữ liệu đăng.")
+    print(json.dumps(ch.pipeline.payload(ep, a.platform), ensure_ascii=False, indent=2))
+
+
+def cmd_published(a):
+    ch = core.Channel(a.channel)
+    ep = ch.episode(a.episode)
+    ep.data.setdefault("published", {})[a.platform] = {"url": a.url, "at": core.now()}
+    if set(ep.data["published"]) >= set(ch.cfg.get("platforms", [])):
+        ep.advance("published")
+    ep.save()
+    print("Đã ghi.")
+
+
+def main(argv=None):
+    p = argparse.ArgumentParser(prog="studio", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sp = p.add_subparsers(dest="cmd", required=True)
+    sp.add_parser("channels").set_defaults(f=cmd_channels)
+    s = sp.add_parser("status"); s.add_argument("channel", nargs="?"); s.set_defaults(f=cmd_status)
+    s = sp.add_parser("new"); s.add_argument("channel"); s.add_argument("slug")
+    s.add_argument("--title", required=True); s.add_argument("--group"); s.set_defaults(f=cmd_new)
+    s = sp.add_parser("setup"); s.add_argument("channel"); s.set_defaults(f=cmd_setup)
+    for name in STEP_ORDER:
+        s = sp.add_parser(name); s.add_argument("channel"); s.add_argument("episode")
+        s.add_argument("--gs", type=float, help="độ nét khi dựng (TGTN: 1 = đầy đủ, 0.7 = nhanh hơn)")
+        s.add_argument("--redo", help="giọng: đọc lại các đoạn, vd 3_0,5_1")
+        s.add_argument("--n", type=int, default=24, help="nháp: số khung xem thử")
+        s.set_defaults(f=cmd_step)
+    s = sp.add_parser("run"); s.add_argument("channel"); s.add_argument("episode")
+    s.add_argument("--to", choices=STEP_ORDER, default="pack"); s.add_argument("--gs", type=float)
+    s.add_argument("--redo"); s.add_argument("--n", type=int, default=24); s.add_argument("--force", action="store_true")
+    s.set_defaults(f=cmd_run)
+    s = sp.add_parser("approve"); s.add_argument("channel"); s.add_argument("episode")
+    s.add_argument("--by", required=True); s.add_argument("--note", default="")
+    s.add_argument("--force", action="store_true", help="ghi duyệt dù gói còn lỗi (chỉ khi Leo nói rõ)"); s.set_defaults(f=cmd_approve)
+    s = sp.add_parser("payload"); s.add_argument("channel"); s.add_argument("episode"); s.add_argument("platform")
+    s.set_defaults(f=cmd_payload)
+    s = sp.add_parser("published"); s.add_argument("channel"); s.add_argument("episode"); s.add_argument("platform")
+    s.add_argument("url"); s.set_defaults(f=cmd_published)
+    a = p.parse_args(argv)
+    a.f(a)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,87 @@
+[
+ {
+  "scene": 0,
+  "text": "Cái micro này đang thu tiếng kêu của một cây cà chua.",
+  "post": 0.15
+ },
+ {
+  "scene": 0,
+  "text": "Không đùa đâu. Nghiên cứu này đã đăng trên tạp chí khoa học Cell.",
+  "post": 0.4
+ },
+ {
+  "scene": 1,
+  "text": "Bạn không nghe thấy, vì đó là siêu âm, cao hơn mức tai người nghe được.",
+  "post": 0.1
+ },
+ {
+  "scene": 1,
+  "text": "Hạ giọng xuống cho tai người, nó nghe như thế này.",
+  "post": 1.6
+ },
+ {
+  "scene": 1,
+  "text": "Như ai đó bóp bóng xốp. Và to ngang tiếng người nói chuyện.",
+  "post": 0.4
+ },
+ {
+  "scene": 2,
+  "text": "Nhưng lạ hơn là, cây không kêu đều.",
+  "post": 0.1
+ },
+ {
+  "scene": 2,
+  "text": "Cây đủ nước chỉ kêu khoảng một tiếng mỗi giờ.",
+  "post": 0.1
+ },
+ {
+  "scene": 2,
+  "text": "Bỏ khát vài ngày, nó kêu tới vài chục tiếng mỗi giờ, và bắt đầu kêu trước cả khi lá héo.",
+  "post": 0.4
+ },
+ {
+  "scene": 3,
+  "text": "Vì sao vậy? Hãy nhìn vào bên trong thân cây.",
+  "post": 0.1
+ },
+ {
+  "scene": 3,
+  "text": "Cột nước trong mạch dẫn bị kéo căng như dây thun. Khát quá, dây căng quá, bọt khí bật ra, kêu tách.",
+  "post": 0.1
+ },
+ {
+  "scene": 3,
+  "text": "Đây là giả thuyết mạnh nhất, nhưng chưa chứng minh xong.",
+  "post": 0.4
+ },
+ {
+  "scene": 4,
+  "text": "Còn đây mới là phần khó tin nhất.",
+  "post": 0.1
+ },
+ {
+  "scene": 4,
+  "text": "Chỉ nghe tiếng kêu, máy tính đoán được cây đang khát hay vừa bị cắt cành.",
+  "post": 0.1
+ },
+ {
+  "scene": 4,
+  "text": "Tức là tiếng kêu mang thông tin. Và các nhà khoa học đang tìm xem bướm đêm có nghe được không.",
+  "post": 0.4
+ },
+ {
+  "scene": 5,
+  "text": "Một ngày nào đó, ruộng có thể tự gọi máy tưới khi khát.",
+  "post": 0.15
+ },
+ {
+  "scene": 5,
+  "text": "Mỗi ngày một điều sách giáo khoa không kể. Theo dõi kênh nhé!",
+  "post": 0.15
+ },
+ {
+  "scene": 5,
+  "text": "Còn cây cà chua kia? Nó vẫn đang kêu.",
+  "post": 0.8
+ }
+]

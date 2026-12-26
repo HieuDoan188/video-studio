@@ -1,0 +1,16 @@
+# Khổ xuất và kiểm tra trước khi đăng của riêng kênh TGTN.
+# Giới hạn độ dài của từng nền tảng thay đổi theo thời gian: soát lại trên trang trợ giúp của nền tảng khi đổi.
+naming: "TGTN_{id}"
+master: {width: 1080, height: 1920, fps: 30, lufs: -14, lufs_tol: 1.0, true_peak_max: -1.0}
+targets:
+  youtube:            # Shorts dọc
+    max_sec: 180
+    title_max: 70     # skill kênh chốt 70 ký tự (YouTube cho tối đa 100)
+    privacy: private  # tải lên riêng tư; Leo tự chuyển công khai hoặc hẹn giờ
+  facebook:           # video lên Fanpage (thao tác Zapier đăng công khai ngay, nên chỉ chạy sau khi Leo duyệt)
+    max_sec: 90       # chưa kiểm lại giới hạn hiện hành
+    publish: public
+  tiktok:             # qua hàng đợi Buffer
+    max_sec: 600
+    caption_max: 2200
+required_post_fields: [youtube_title, tiktok_title, hook, answer, hashtags, sources, verified]
