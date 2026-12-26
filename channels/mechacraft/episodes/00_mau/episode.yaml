@@ -2,7 +2,7 @@ id: 00_mau
 title: 'Mẫu: hai bánh răng ăn khớp ngoài'
 series: null
 ep_no: null
-status: script
+status: packed
 name: MechaCraft_00_mau
 script_approved: null
 post:
@@ -30,5 +30,52 @@ log:
   start: '2026-12-27T00:25:33+07:00'
   sec: 0.0
   ok: true
+- step: voice
+  start: '2026-12-27T00:31:08+07:00'
+  sec: 63.9
+  ok: true
+- step: draft
+  start: '2026-12-27T00:32:12+07:00'
+  sec: 0.2
+  ok: true
+- step: render
+  start: '2026-12-27T00:32:13+07:00'
+  gs: 1.0
+  sec: 10.5
+  ok: true
+- step: pack
+  start: '2026-12-27T00:32:23+07:00'
+  sec: 0.2
+  ok: true
 reference: true
 note: Tập mẫu để chạy thử quy trình bằng PIL, không phải tập để đăng.
+render:
+  long:
+    duration: 15.866667
+    size_mb: 3.85
+    width: 1920
+    height: 1080
+    fps: 30.0
+    vcodec: h264
+    acodec: aac
+    lufs: -15.7
+    true_peak: -0.7
+  short:
+    duration: 12.333333
+    size_mb: 2.86
+    width: 1080
+    height: 1920
+    fps: 30.0
+    vcodec: h264
+    acodec: aac
+    lufs: -15.6
+    true_peak: -0.7
+pack:
+  dir: out/pack
+  issues:
+  - 'long: âm lượng -15.7 LUFS, cần -14'
+  - 'short: âm lượng -15.6 LUFS, cần -14'
+  - thiếu post.sources trong episode.yaml
+  - thiếu post.pinned_comment trong episode.yaml
+  - thiếu post.short_titles trong episode.yaml
+  - thiếu post.short_desc trong episode.yaml
