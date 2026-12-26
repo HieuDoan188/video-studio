@@ -66,7 +66,16 @@ def video(out, W, H, dur, fps=30, audio=None):
     p.stdin.close(); p.wait()
     if p.returncode: raise SystemExit("ffmpeg lỗi")
     if audio:
-        import os; os.remove(audio)
+        import os, re; os.remove(audio)
+        # chỉnh lần cuối theo số đo của chính file ra (lời có khoảng nghỉ làm loudnorm lệch 1–2 LU)
+        r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", out, "-af", "ebur128=peak=true:framelog=quiet",
+                            "-vn", "-f", "null", "-"], capture_output=True, text=True).stderr
+        i = float(re.findall(r"I:\s+(-?[\d.]+) LUFS", r)[-1]); tp = float(re.findall(r"Peak:\s+(-?[\d.]+) dBFS", r)[-1])
+        g = min(-14 - i, -1.5 - tp)
+        if abs(g) > 0.3:
+            subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", out, "-c:v", "copy", "-af", f"volume={g:.2f}dB",
+                            "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out + ".tmp.mp4"], check=True)
+            os.replace(out + ".tmp.mp4", out)
 
 
 if __name__ == "__main__":
