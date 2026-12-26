@@ -5,7 +5,7 @@ format: {aspect: "9:16", width: 1080, height: 1920, fps: 30}
 language: vi
 category: Giáo dục
 platforms: [youtube, facebook, tiktok]
-cadence: "2 lượt mỗi ngày (4:00 và 19:00 giờ VN), mỗi lượt 2 tập khác nhóm"
+cadence: "1 lượt mỗi ngày lúc 4:00 giờ VN, mỗi lượt 2 tập khác nhóm (chốt tối 26/12/2026)"
 groups:
   VN: kỳ tích Việt Nam
   KL: kỷ lục thế giới
