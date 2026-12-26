@@ -4,11 +4,12 @@
   python3 -m studio status [kênh]                 bảng các tập và bước đang tới
   python3 -m studio new <kênh> <slug> --title "..." [--group TS]
   python3 -m studio setup <kênh>                  cài môi trường chạy của kênh (một lần mỗi máy)
-  python3 -m studio voice|draft|render|pack <kênh> <tập> [tuỳ chọn]
+  python3 -m studio script|voice|draft|render|pack <kênh> <tập> [tuỳ chọn]
   python3 -m studio run <kênh> <tập> --to pack    chạy nối các bước còn thiếu
   python3 -m studio approve <kênh> <tập> --by "Leo" --note "..."   CHỈ khi Leo viết "duyệt" cho đúng tập đó
   python3 -m studio payload <kênh> <tập> <nền tảng>               JSON cho luồng đăng Zapier (cần đã duyệt)
   python3 -m studio published <kênh> <tập> <nền tảng> <link>      ghi lại link bài đã đăng
+  python3 -m studio dashboard [docs]              tạo bảng điều khiển docs/index.html
 """
 from __future__ import annotations
 
@@ -18,8 +19,8 @@ import sys
 
 from . import core
 
-STEP_ORDER = ["voice", "draft", "render", "pack"]
-STEP_STATUS = {"voice": "voiced", "draft": "drafted", "render": "rendered", "pack": "packed"}
+STEP_ORDER = ["script", "voice", "draft", "render", "pack"]
+STEP_STATUS = {"script": "script", "voice": "voiced", "draft": "drafted", "render": "rendered", "pack": "packed"}
 
 
 def cmd_channels(a):
@@ -49,7 +50,9 @@ def cmd_setup(a):
 
 
 def _do(ch, ep, step, a):
-    fn = getattr(ch.pipeline, step)
+    fn = getattr(ch.pipeline, step, None)
+    if fn is None:
+        raise SystemExit(f"Kênh {ch.name} không có bước {step}.")
     with ep.step(step, **({"gs": a.gs} if step == "render" and getattr(a, "gs", None) else {})):
         fn(ep, a)
     ep.advance(STEP_STATUS[step])
@@ -66,6 +69,8 @@ def cmd_run(a):
     ep = ch.episode(a.episode)
     stop = STEP_ORDER.index(a.to)
     for s in STEP_ORDER[: stop + 1]:
+        if not hasattr(ch.pipeline, s):
+            continue
         if core.STAGES.index(ep.status) >= core.STAGES.index(STEP_STATUS[s]) and not a.force:
             print(f"bỏ qua {s}: đã xong")
             continue
@@ -103,6 +108,12 @@ def cmd_published(a):
     print("Đã ghi.")
 
 
+def cmd_dashboard(a):
+    from pathlib import Path
+    from . import dashboard
+    print("Đã tạo", dashboard.build(Path(a.out)))
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(prog="studio", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sp = p.add_subparsers(dest="cmd", required=True)
@@ -128,6 +139,7 @@ def main(argv=None):
     s.set_defaults(f=cmd_payload)
     s = sp.add_parser("published"); s.add_argument("channel"); s.add_argument("episode"); s.add_argument("platform")
     s.add_argument("url"); s.set_defaults(f=cmd_published)
+    s = sp.add_parser("dashboard"); s.add_argument("out", nargs="?", default="docs"); s.set_defaults(f=cmd_dashboard)
     a = p.parse_args(argv)
     a.f(a)
 

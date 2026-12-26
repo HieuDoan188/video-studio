@@ -1,0 +1,21 @@
+# Kênh "Kể Chuyện Sân Đình" (tên cũ Chiếu Chuyện). Mọi cấu hình riêng của kênh nằm trong thư mục này.
+title: Kể Chuyện Sân Đình
+short: SanDinh
+format: {aspect: "16:9", width: 1920, height: 1080, fps: 30}
+language: vi
+category: Giáo dục
+audience: em bé và giới trẻ
+platforms: [youtube, youtube_short, facebook, tiktok]
+style: "tranh dân gian vẽ bằng mã (Đông Hồ, rối nước, gốm hoa lam...), chú Tễu dẫn chuyện, em bé ba chỏm, tiếng đế"
+standard: "hình và cách kể theo tập 1 Đám cưới chuột (2:47); giọng, lời, dựng theo tập 7 Gà với Lợn (4:01)"
+deliver: [video, noi-dung-dang, thumbnail, ngan-doc, phu-de]
+render_measured: "build.sh khoảng 6–8 phút cho gần 3 phút phim; bộ tập 7 khoảng 7 phút cho 4 phút phim (xuat.sh, 4 phần song song)"
+gaps:
+  - "bộ dựng chuẩn tập 7 (thu.py, ghep.py, giong.py, ref/*.wav, xuat.sh, HUONG-DAN-GIONG.md) -> templates/tap7/"
+  - "bộ thumbnail (thumbnail/nguon-dung: run.sh, nhan.py, sc/s<số>.py, GHI-CHU.md)"
+  - "bộ công cụ ngắn dọc và phụ đề (cong-cu: doc.py, srt.py, vi-du-doc-tap7.json, GHI-CHU.md)"
+setup:
+  vieneu: ["vieneu==3.9.0", "tokenizers==0.22.2", "onnxruntime==1.22.1", "soundfile", "numpy"]
+post_common:
+  series_line: "Kể Chuyện Sân Đình: chú Tễu kể chuyện dân gian, lịch sử, văn hoá Việt Nam cho cả nhà."
+  note: "Truyện vui phỏng theo tích dân gian, lời thoại hư cấu, hình vẽ lại bằng mã theo phong cách tranh dân gian, giọng đọc tổng hợp AI, nhạc tự soạn."

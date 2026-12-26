@@ -1,0 +1,176 @@
+[
+{
+"k": "mo",
+"who": "T",
+"text": "Bà con ơi! Hôm nay, làng Chuột có đám cưới!",
+"post": 0.5
+},
+{
+"k": "ruoc",
+"who": "T",
+"text": "Chú rể cưỡi ngựa đi trước, cô dâu ngồi kiệu theo sau. Kèn trống tưng bừng!",
+"post": 0.9
+},
+{
+"k": "de1",
+"who": "D",
+"text": "Vui thế! Mà sao tự dưng ai cũng đi rón rén?",
+"post": 0.4
+},
+{
+"k": "khe",
+"who": "T",
+"text": "Khẽ thôi! Đầu làng, có lão mèo đang ngủ.",
+"post": 5.6
+},
+{
+"k": "ai",
+"who": "B",
+"text": "Ối! Ai lại thổi kèn lúc này?",
+"post": 0.7
+},
+{
+"k": "moi",
+"who": "M",
+"text": "Hừm… Đám cưới to thế này, mà không ai mời cụ à?",
+"post": 0.5
+},
+{
+"k": "da",
+"who": "C",
+"text": "Dạ… dạ có chứ ạ! Chúng con đang… đi mời cụ đây ạ!",
+"post": 0.5
+},
+{
+"k": "suong",
+"who": "M",
+"text": "Mời suông thế thôi à?",
+"post": 0.6
+},
+{
+"k": "chim",
+"who": "C",
+"text": "Dạ không! Có con chim câu béo, xin biếu cụ ạ!",
+"post": 2.3
+},
+{
+"k": "ngon",
+"who": "M",
+"text": "Ừm… Ngon! Nhưng mà, mới dính kẽ răng.",
+"post": 0.5
+},
+{
+"k": "de2",
+"who": "D",
+"text": "Chết chửa, lão còn đòi nữa kìa!",
+"post": 0.5
+},
+{
+"k": "ca",
+"who": "C",
+"text": "Dạ, còn con cá chép này, tươi roi rói ạ!",
+"post": 3.4
+},
+{
+"k": "thom",
+"who": "M",
+"text": "Được! Thế còn trong kiệu, có cái gì mà thơm thế?",
+"post": 0.6
+},
+{
+"k": "tam",
+"who": "C",
+"text": "Ấy chết! Trong kiệu là vợ con ạ! Ba tháng nay… chưa tắm đâu ạ!",
+"post": 0.6
+},
+{
+"k": "hoi",
+"who": "B",
+"text": "Ai chưa tắm? Về nhà, rồi biết tay tôi!",
+"post": 0.5
+},
+{
+"k": "suyt",
+"who": "C",
+"text": "Suỵt! Mình thơm lắm… nhưng mình cứ nhận là hôi đi!",
+"post": 1.2
+},
+{
+"k": "eo",
+"who": "M",
+"text": "Eo ôi! Thôi thôi, đi đi, cho cụ nhờ!",
+"post": 0.7
+},
+{
+"k": "ve",
+"who": "T",
+"text": "Thế là kèn lại thổi, trống lại giong, cả họ rước dâu về làng!",
+"post": 2.4
+},
+{
+"k": "nay",
+"who": "B",
+"text": "Này! Lúc nãy, mình bảo ai hôi?",
+"post": 0.5
+},
+{
+"k": "anh",
+"who": "C",
+"text": "Dạ… anh hôi! Anh hôi ạ!",
+"post": 1.3
+},
+{
+"k": "nghia",
+"who": "T",
+"text": "Ấy là chuyện vui, kể từ bức tranh Đông Hồ: Đám cưới chuột.",
+"post": 0.6
+},
+{
+"k": "meo",
+"who": "T",
+"text": "Nhiều người hiểu rằng: lão mèo là kẻ mạnh, hay bắt nạt, hay vòi vĩnh. Còn họ nhà chuột, là những người dân hiền lành, nhỏ bé.",
+"post": 0.6
+},
+{
+"k": "thuong",
+"who": "T",
+"text": "Phải có chút quà, mới được yên thân. Nghĩ cũng thương! Vậy mà đám cưới vẫn vui, kèn vẫn cứ thổi.",
+"post": 0.6
+},
+{
+"k": "giay",
+"who": "T",
+"text": "Tranh này, in ở làng Đông Hồ, tỉnh Bắc Ninh. Giấy làm từ vỏ cây dó, quét thêm bột vỏ điệp, nên trắng lấp lánh.",
+"post": 0.5
+},
+{
+"k": "be1",
+"who": "E",
+"text": "Màu đẹp thế! Lấy ở đâu hả chú?",
+"post": 0.6
+},
+{
+"k": "mau",
+"who": "T",
+"text": "Toàn thứ quanh ta thôi! Đỏ, từ sỏi son. Vàng, từ hoa hòe. Xanh, từ lá chàm. Đen, từ than lá tre.",
+"post": 0.6
+},
+{
+"k": "be2",
+"who": "E",
+"text": "Ơ, hay thế! Cả khu vườn ở trong tranh luôn!",
+"post": 0.7
+},
+{
+"k": "be3",
+"who": "E",
+"text": "Chú Tễu ơi, thế là chuột khéo hơn mèo hả chú?",
+"post": 0.55
+},
+{
+"k": "ket",
+"who": "T",
+"text": "Phải! Nhỏ bé, mà khéo léo, lại biết thương nhau, thì việc gì cũng qua! Tễu xin chào cả nhà!",
+"post": 2.6
+}
+]

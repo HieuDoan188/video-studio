@@ -1,0 +1,11 @@
+# Khổ xuất của riêng kênh MechaCraft. Tập dài không giới hạn độ dài; Short dưới 60 giây.
+naming: "MechaCraft_{id}"
+master: {width: 1920, height: 1080, fps: 30, lufs: -14, lufs_tol: 1.0}
+short: {width: 1080, height: 1920, max_sec: 59, safe_y: [520, 1440], right_x_max_below_960: 940}
+thumbnail: {width: 1280, height: 720, check_sizes: ["320x180", "168x94"]}
+targets:
+  youtube: {privacy: private, title_count: 3}
+  youtube_short: {privacy: private, note: "chọn tập chính ở mục Video liên quan trong YouTube Studio; đăng Short sau khi tập chính công khai"}
+  facebook: {publish: public}
+  tiktok: {source: short}
+required_post_fields: [titles, summary, sources, pinned_comment, short_titles, short_desc]

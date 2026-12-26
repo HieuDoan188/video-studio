@@ -18,7 +18,7 @@ ghi link vào `episode.yaml` mục `files`, rồi dùng link đó khi gọi Zapi
 
 ## Dựng trên GitHub Actions
 Máy chủ của Claude có thể không có Chromium hoặc không ra được huggingface.co. Khi đó dùng workflow
-`.github/workflows/tgtn-render.yml` (tab Actions, "Run workflow", nhập mã tập). Workflow cài môi trường, chạy giọng,
+`.github/workflows/studio-run.yml` (tab Actions, "Dựng một tập", chọn kênh tgtn, nhập mã tập). Workflow cài môi trường, chạy giọng,
 nháp, dựng, đóng gói, đẩy `episode.yaml` và `tts/timing.json` về repo, và để gói `out/` ở mục Artifacts của lần chạy.
 Repo đang công khai (Leo chọn 26/12/2026), nên Actions không tính phút. Một tập 75 giây ở GS=1 ước khoảng 60–70 phút
 cả cài đặt. Repo công khai: ai cũng đọc được mã, lời tập, gói đăng; không đưa mật khẩu, khoá hay giọng Voice Lu -01 vào repo.

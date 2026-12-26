@@ -1,0 +1,29 @@
+id: 01_dam-cuoi-chuot
+title: Đám cưới chuột
+tap: 1
+status: script
+name: KeChuyenSanDinh_Tap01_dam-cuoi-chuot
+script_approved: null
+post:
+  titles:
+  - 'Đám cưới chuột: rước dâu mà phải biếu mèo'
+  invite: ''
+  sources: []
+  tags: []
+  hashtags:
+  - '#KeChuyenSanDinh'
+  made_for_kids: null
+  short_title: ''
+  short_desc: ''
+  verified: []
+files:
+  video_url: null
+  thumbnail_url: null
+  short_url: null
+approved: null
+published: {}
+log: []
+note: Tập 1 bản v5 đã được duyệt (22/12/2026) với bộ cũ. Bản trong repo dựng lại làm MẪU bằng giọng tạm VieNeu (chưa
+  có bộ tập 7), không để đăng.
+reference: true
+sample_voice: true

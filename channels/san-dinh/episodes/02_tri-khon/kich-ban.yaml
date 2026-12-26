@@ -1,0 +1,111 @@
+# Tập 2 "Trí khôn của ta đây" - kịch bản thử bằng skill bản 2 (26/12/2026)
+tap: 2
+ten: Trí khôn của ta đây
+chat_lieu: tranh Đông Hồ
+vai: {H: HỔ, N: BÁC NÔNG DÂN, U: TRÂU}
+hoi:
+  - id: mo
+    ten: Mở sân đình
+    boi_canh: {nen: dong, troi: vang}
+    nhac: {giai: T, nhac_cu: tranh, nhip: 80}
+    nhip_dung:
+      - {k: moc, who: H, text: "Này anh kia! Cái trí khôn của anh đâu, đưa ta xem nào!", post: 0.5, cam: trung, dien: "Hổ chống nạnh trước mặt bác nông dân, bác run cầm cái cày"}
+      - {k: mocda, who: N, text: "Dạ… trí khôn của tôi ấy à…", post: 0.4, cam: can, dien: "Bác gãi đầu, mắt đảo một vòng. Hình dừng lại ngay trước câu đáp"}
+      - {k: chao, who: T, text: "Ấy ấy, khoan đã nào! Bà con ơi! Cả nhà ơi! Lại đây nghe Tễu kể từ đầu nhé!", post: 0.6, cam: toan, dien: "Tễu nhảy ra giữa sân đình, khán giả nhô đầu"}
+      - {k: ten, who: T, text: "Chuyện hôm nay tên là Trí khôn của ta đây!", post: 1.0, cam: toan, chu: TRÍ KHÔN CỦA TA ĐÂY}
+  - id: h1
+    ten: Hổ ra đồng
+    muon: Hổ muốn biết vì sao con trâu to khỏe lại chịu nghe lời người
+    tro_ngai: Trâu chỉ bảo người có trí khôn, mà hổ không biết trí khôn là cái gì
+    boi_canh: {nen: dong, troi: ngoc}
+    nhac: {giai: N, nhac_cu: sao, nhip: 78}
+    nhip_dung:
+      - {k: ngaytruoc, who: T, text: "Ngày xưa có một bác nông dân. Ngày nào bác cũng dắt trâu ra đồng cày.", post: 0.5, cam: toan}
+      - {k: cay, im: 3.5, dien: "Trâu kéo cày chầm chậm, bác đi sau, đất cuộn lên từng luống. Chim sáo đậu lưng trâu", sfx: [cay, sao], cam: toan}
+      - {k: hora, who: T, text: "Một hôm có con hổ ở trong rừng đi ra. Hổ ta rất tự hào về bộ lông vàng óng của mình.", post: 0.5, cam: trung, dien: "Hổ bước ra từ bụi tre, vuốt lông, ngắm bóng mình dưới ruộng nước"}
+      - {k: dep, who: H, text: "Chà! Cả cánh rừng này không ai có bộ lông đẹp bằng ta!", post: 0.7, cam: can, cuoi: true}
+      - {k: thay, who: H, text: "Ơ kìa! Con trâu to thế kia mà lại để cái người bé tí sai bảo à?", post: 0.6, cam: trung, dien: "Hổ ngó qua bờ ruộng, mắt tròn xoe"}
+      - {k: de1, who: D, text: "Hổ ra đồng rồi! Bác nông dân ơi coi chừng đấy!", post: 0.5}
+      - {k: trua, who: T, text: "Đến trưa bác nông dân đi nghỉ. Hổ mới lò dò lại gần con trâu.", post: 0.5, cam: trung}
+      - {k: hoi1, who: H, text: "Này trâu! Ngươi to khỏe thế mà sao chịu cho người ta quất roi?", post: 0.5, cam: trung}
+      - {k: nhai, im: 2.5, dien: "Trâu nhai cỏ chậm rãi, nhìn hổ, không vội trả lời", sfx: [nhai], cam: can}
+      - {k: dap1, who: U, text: "Người ta tuy nhỏ bé nhưng mà có trí khôn đấy.", post: 0.6, cam: trung}
+      - {k: trikhon, who: H, text: "Trí khôn? Trí khôn là con gì? Có ăn được không?", post: 1.0, cam: can, cuoi: true}
+      - {k: dap2, who: U, text: "Không biết thì ông cứ hỏi thẳng người ta ấy.", post: 0.6, cam: trung}
+      - {k: e1, who: E, text: "Thế hổ có dám đi hỏi không hả chú?", post: 1.0, cam: can}
+  - id: h2
+    ten: Hổ đòi xem trí khôn
+    muon: Hổ muốn tận mắt xem cái trí khôn của người
+    tro_ngai: Trí khôn để ở nhà, mà bác sợ đi rồi hổ ăn mất trâu
+    boi_canh: {nen: dong, troi: nga}
+    nhac: {giai: T, nhac_cu: tranh, nhip: 82}
+    nhip_dung:
+      - {k: dam, who: T, text: "Dám chứ! Hổ ta đi thẳng một mạch tới chỗ bác nông dân.", post: 0.5, cam: trung}
+      - {k: xem, who: H, text: "Anh kia! Nghe nói anh có trí khôn. Đưa ta xem một tí nào!", post: 0.5, cam: trung, dien: "Hổ vươn cổ, ngó quanh người bác như tìm đồ"}
+      - {k: run, im: 2.0, dien: "Bác nông dân lùi một bước, gãi đầu, rồi nảy ra một ý", sfx: [ting], cam: can}
+      - {k: onha, who: N, text: "Dạ… trí khôn thì tôi để ở nhà ạ.", post: 0.8, cam: can, cuoi: true}
+      - {k: giuc, who: H, text: "Thế thì về lấy ngay đi! Ta đứng đây chờ.", post: 0.5, cam: trung}
+      - {k: lo, who: N, text: "Nhưng mà tôi đi rồi thì ông ăn mất con trâu của tôi thì sao?", post: 0.6, cam: trung}
+      - {k: hua, who: H, text: "Ta hứa không ăn! Ta là chúa sơn lâm đấy nhé!", post: 0.5, cam: can, dien: "Hổ đặt tay lên ngực, mắt lại liếc sang con trâu béo"}
+      - {k: liec, im: 2.0, dien: "Hổ nuốt nước bọt đánh ực, vội quay đi chỗ khác", sfx: [uc], chu: "ỰC!", cam: can, cuoi: true}
+      - {k: khongtin, who: N, text: "Ông nói thế chứ tôi chưa tin đâu. Hay là để tôi buộc ông vào gốc cây cho chắc nhé?", post: 0.6, cam: trung}
+      - {k: sodau1, who: H, text: "Buộc thì buộc! Ta có sợ gì đâu!", post: 0.8, cam: can, cuoi: true}
+      - {k: buoc, im: 3.5, dien: "Bác lấy dây thừng quấn hổ vào gốc cây, vòng này vòng khác, hổ vẫn vênh mặt", sfx: [day], cam: toan}
+      - {k: de2, who: D, text: "Ơ hay, hổ mà lại tự đứng yên cho người ta buộc à!", post: 0.8, cuoi: true}
+      - {k: chat, who: H, text: "Buộc chặt thế này… ta có sợ gì đâu… hơi chật thôi.", post: 1.0, cam: can, cuoi: true}
+      - {k: e2, who: E, text: "Thế bác về lấy trí khôn thật hả chú?", post: 1.0, cam: can}
+  - id: h3
+    ten: Trí khôn của ta đây
+    muon: Bác nông dân muốn giữ con trâu và thoát khỏi hổ
+    tro_ngai: Hổ bị buộc nhưng vẫn là hổ, sổng ra thì nguy
+    boi_canh: {nen: dong, troi: hong}
+    nhac: {giai: L, nhac_cu: bau, nhip: 70}
+    nhip_dung:
+      - {k: mangrom, who: T, text: "Bác nông dân không về nhà. Bác ôm một bó rơm khô đem lại chất quanh gốc cây.", post: 0.5, cam: trung, dien: "Bác ôm rơm chất quanh chân hổ, hổ nhìn xuống ngơ ngác"}
+      - {k: gi, who: H, text: "Ơ… cái gì đây? Trí khôn của anh là rơm à?", post: 0.6, cam: can, cuoi: true}
+      - {k: tadat, who: N, text: "Trí khôn của ta đây!", post: 0.8, cam: trung, chu: TRÍ KHÔN CỦA TA ĐÂY!, dien: "Bác châm lửa vào đống rơm rồi dắt trâu lùi ra xa"}
+      - {k: khoi, im: 3.0, dien: "Rơm bén lửa, khói bốc mù mịt che kín gốc cây. Chỉ thấy bóng hổ vùng vẫy sau làn khói, tiếng trống dồn", sfx: [lua, trong_don], cam: toan}
+      - {k: dut, who: T, text: "Lửa cháy đứt dây thừng. Hổ vùng một cái thoát ra rồi cắm đầu chạy thẳng vào rừng.", post: 0.6, cam: toan}
+      - {k: sodau2, who: H, text: "Ta… ta có sợ gì đâu! Ta về rừng… ta đi tắm!", post: 1.2, cam: trung, cuoi: true, dien: "Hổ chạy vụt qua, lông có mấy vệt đen sém, đuôi còn bốc khói nhẹ"}
+      - {k: vang, who: T, text: "Từ đó bộ lông vàng óng của hổ có thêm những vằn đen. Chuyện kể là vết lửa sém để lại đấy.", post: 0.6, cam: trung}
+      - {k: cuoi, im: 3.0, dien: "Con trâu thấy thế cười lăn cười bò, ngã đập hàm vào tảng đá. CỘP!", sfx: [cuoi_trau, cop], chu: "CỘP!", cam: toan}
+      - {k: gay, who: U, text: "Ối… răng tôi! Mấy cái răng cửa trên của tôi đâu rồi?", post: 0.8, cam: can, cuoi: true}
+      - {k: de3, who: D, text: "Đấy! Cười người ta cho lắm vào!", post: 0.8, cuoi: true}
+      - {k: tudo, who: T, text: "Thế là từ đó trâu không có răng cửa hàm trên nữa.", post: 1.2, cam: toan}
+  - id: y-nghia
+    ten: Ý nghĩa
+    boi_canh: {nen: tranh}
+    nhac: {giai: N, nhac_cu: sao, nhip: 72}
+    nhip_dung:
+      - {k: nghia1, who: T, text: "Ấy là chuyện cổ tích Trí khôn của ta đây. Ông bà mình kể cho nhau nghe từ ngày xưa.", post: 0.6}
+      - {k: nghia2, who: T, text: "Con người nhỏ bé hơn hổ, chậm hơn hổ. Nhưng mà biết nghĩ cách thì không sợ kẻ mạnh bắt nạt.", post: 0.6}
+      - {k: nghia3, who: T, text: "Còn chuyện con trâu ấy à? Nhiều người hiểu rằng đừng cười khi người khác gặp nạn.", post: 0.8}
+  - id: hieu-biet
+    ten: Răng con trâu
+    boi_canh: {nen: dong, troi: vang}
+    nhac: {giai: R, nhac_cu: tranh, nhip: 80}
+    nhip_dung:
+      - {k: be1, who: E, text: "Chú ơi! Trâu không có răng cửa trên thật hả chú?", post: 0.6, cam: can}
+      - {k: that, who: T, text: "Thật đấy! Trâu với bò không có răng cửa ở hàm trên đâu.", post: 0.5}
+      - {k: dem, who: T, text: "Chỗ ấy chỉ có một lớp lợi dày và cứng, gọi là tấm đệm răng.", post: 0.5, chu: TẤM ĐỆM RĂNG}
+      - {k: an, who: T, text: "Trâu lấy lưỡi cuốn cỏ rồi ép vào tấm đệm bằng răng cửa dưới. Giật đầu một cái là đứt!", post: 0.6, dien: "Hình vẽ miệng trâu cắt ngang: lưỡi cuốn cỏ, răng dưới, tấm đệm trên"}
+      - {k: be2, who: E, text: "Thế trâu nhai bằng gì hả chú?", post: 0.5, cam: can}
+      - {k: rangham, who: T, text: "Bằng răng hàm to ở phía trong cả hai hàm. Lúc nằm nghỉ trâu còn ợ cỏ lên nhai lại nữa cơ.", post: 0.6}
+      - {k: be3, who: E, text: "Vậy là trâu chẳng gãy răng vì cười đâu nhỉ!", post: 0.6, cuoi: true}
+      - {k: vui, who: T, text: "Phải! Chuyện kể cho vui thôi, còn trâu sinh ra đã thế rồi.", post: 0.8}
+  - id: ket
+    ten: Kết
+    boi_canh: {nen: dinh, troi: vang}
+    nhac: {giai: R, nhac_cu: ca, nhip: 90}
+    nhip_dung:
+      - {k: rutra, who: E, text: "Cháu biết rồi! Mình bé thì phải biết dùng cái đầu hả chú?", post: 0.6, ket: true, cam: can}
+      - {k: ket, who: T, text: "Phải! Chịu nghĩ thì nhỏ cũng chẳng sợ to. Tễu xin chào cả nhà!", post: 2.6, cam: toan, chu: KỂ CHUYỆN SÂN ĐÌNH}
+mau_hieu_biet:
+  chu_de: Trâu không có răng cửa hàm trên, có tấm đệm răng
+  vat_that: [tấm đệm răng, răng cửa hàm dưới, răng hàm, lưỡi trâu, bó cỏ]
+  nguon:
+    - "Wikipedia tiếng Anh, mục Dental pad (động vật nhai lại có tấm đệm răng thay răng cửa trên)"
+    - "PetMD, bài Dental Care for Cows, Goats... (bò, cừu, dê không có răng cửa trên; ép cỏ vào tấm đệm)"
+nguon_tich:
+  - "mytour.vn, Nội dung và ý nghĩa truyện cổ tích Trí khôn ta ở đây (đủ tình tiết)"
+  - "diacritics.org, Trâu, Cọp và Trí khôn con người (bản song ngữ, tình tiết tương tự)"

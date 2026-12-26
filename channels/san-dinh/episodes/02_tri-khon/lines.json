@@ -1,0 +1,290 @@
+[
+{
+"k": "moc",
+"who": "H",
+"text": "Này anh kia! Cái trí khôn của anh đâu, đưa ta xem nào!",
+"post": 0.5
+},
+{
+"k": "mocda",
+"who": "N",
+"text": "Dạ… trí khôn của tôi ấy à…",
+"post": 0.4
+},
+{
+"k": "chao",
+"who": "T",
+"text": "Ấy ấy, khoan đã nào! Bà con ơi! Cả nhà ơi! Lại đây nghe Tễu kể từ đầu nhé!",
+"post": 0.6
+},
+{
+"k": "ten",
+"who": "T",
+"text": "Chuyện hôm nay tên là Trí khôn của ta đây!",
+"post": 1.0
+},
+{
+"k": "ngaytruoc",
+"who": "T",
+"text": "Ngày xưa có một bác nông dân. Ngày nào bác cũng dắt trâu ra đồng cày.",
+"post": 4.0
+},
+{
+"k": "hora",
+"who": "T",
+"text": "Một hôm có con hổ ở trong rừng đi ra. Hổ ta rất tự hào về bộ lông vàng óng của mình.",
+"post": 0.5
+},
+{
+"k": "dep",
+"who": "H",
+"text": "Chà! Cả cánh rừng này không ai có bộ lông đẹp bằng ta!",
+"post": 0.7
+},
+{
+"k": "thay",
+"who": "H",
+"text": "Ơ kìa! Con trâu to thế kia mà lại để cái người bé tí sai bảo à?",
+"post": 0.6
+},
+{
+"k": "de1",
+"who": "D",
+"text": "Hổ ra đồng rồi! Bác nông dân ơi coi chừng đấy!",
+"post": 0.5
+},
+{
+"k": "trua",
+"who": "T",
+"text": "Đến trưa bác nông dân đi nghỉ. Hổ mới lò dò lại gần con trâu.",
+"post": 0.5
+},
+{
+"k": "hoi1",
+"who": "H",
+"text": "Này trâu! Ngươi to khỏe thế mà sao chịu cho người ta quất roi?",
+"post": 3.0
+},
+{
+"k": "dap1",
+"who": "U",
+"text": "Người ta tuy nhỏ bé nhưng mà có trí khôn đấy.",
+"post": 0.6
+},
+{
+"k": "trikhon",
+"who": "H",
+"text": "Trí khôn? Trí khôn là con gì? Có ăn được không?",
+"post": 1.0
+},
+{
+"k": "dap2",
+"who": "U",
+"text": "Không biết thì ông cứ hỏi thẳng người ta ấy.",
+"post": 0.6
+},
+{
+"k": "e1",
+"who": "E",
+"text": "Thế hổ có dám đi hỏi không hả chú?",
+"post": 1.0
+},
+{
+"k": "dam",
+"who": "T",
+"text": "Dám chứ! Hổ ta đi thẳng một mạch tới chỗ bác nông dân.",
+"post": 0.5
+},
+{
+"k": "xem",
+"who": "H",
+"text": "Anh kia! Nghe nói anh có trí khôn. Đưa ta xem một tí nào!",
+"post": 2.5
+},
+{
+"k": "onha",
+"who": "N",
+"text": "Dạ… trí khôn thì tôi để ở nhà ạ.",
+"post": 0.8
+},
+{
+"k": "giuc",
+"who": "H",
+"text": "Thế thì về lấy ngay đi! Ta đứng đây chờ.",
+"post": 0.5
+},
+{
+"k": "lo",
+"who": "N",
+"text": "Nhưng mà tôi đi rồi thì ông ăn mất con trâu của tôi thì sao?",
+"post": 0.6
+},
+{
+"k": "hua",
+"who": "H",
+"text": "Ta hứa không ăn! Ta là chúa sơn lâm đấy nhé!",
+"post": 2.5
+},
+{
+"k": "khongtin",
+"who": "N",
+"text": "Ông nói thế chứ tôi chưa tin đâu. Hay là để tôi buộc ông vào gốc cây cho chắc nhé?",
+"post": 0.6
+},
+{
+"k": "sodau1",
+"who": "H",
+"text": "Buộc thì buộc! Ta có sợ gì đâu!",
+"post": 4.3
+},
+{
+"k": "de2",
+"who": "D",
+"text": "Ơ hay, hổ mà lại tự đứng yên cho người ta buộc à!",
+"post": 0.8
+},
+{
+"k": "chat",
+"who": "H",
+"text": "Buộc chặt thế này… ta có sợ gì đâu… hơi chật thôi.",
+"post": 1.0
+},
+{
+"k": "e2",
+"who": "E",
+"text": "Thế bác về lấy trí khôn thật hả chú?",
+"post": 1.0
+},
+{
+"k": "mangrom",
+"who": "T",
+"text": "Bác nông dân không về nhà. Bác ôm một bó rơm khô đem lại chất quanh gốc cây.",
+"post": 0.5
+},
+{
+"k": "gi",
+"who": "H",
+"text": "Ơ… cái gì đây? Trí khôn của anh là rơm à?",
+"post": 0.6
+},
+{
+"k": "tadat",
+"who": "N",
+"text": "Trí khôn của ta đây!",
+"post": 3.8
+},
+{
+"k": "dut",
+"who": "T",
+"text": "Lửa cháy đứt dây thừng. Hổ vùng một cái thoát ra rồi cắm đầu chạy thẳng vào rừng.",
+"post": 0.6
+},
+{
+"k": "sodau2",
+"who": "H",
+"text": "Ta… ta có sợ gì đâu! Ta về rừng… ta đi tắm!",
+"post": 1.2
+},
+{
+"k": "vang",
+"who": "T",
+"text": "Từ đó bộ lông vàng óng của hổ có thêm những vằn đen. Chuyện kể là vết lửa sém để lại đấy.",
+"post": 3.6
+},
+{
+"k": "gay",
+"who": "U",
+"text": "Ối… răng tôi! Mấy cái răng cửa trên của tôi đâu rồi?",
+"post": 0.8
+},
+{
+"k": "de3",
+"who": "D",
+"text": "Đấy! Cười người ta cho lắm vào!",
+"post": 0.8
+},
+{
+"k": "tudo",
+"who": "T",
+"text": "Thế là từ đó trâu không có răng cửa hàm trên nữa.",
+"post": 1.2
+},
+{
+"k": "nghia1",
+"who": "T",
+"text": "Ấy là chuyện cổ tích Trí khôn của ta đây. Ông bà mình kể cho nhau nghe từ ngày xưa.",
+"post": 0.6
+},
+{
+"k": "nghia2",
+"who": "T",
+"text": "Con người nhỏ bé hơn hổ, chậm hơn hổ. Nhưng mà biết nghĩ cách thì không sợ kẻ mạnh bắt nạt.",
+"post": 0.6
+},
+{
+"k": "nghia3",
+"who": "T",
+"text": "Còn chuyện con trâu ấy à? Nhiều người hiểu rằng đừng cười khi người khác gặp nạn.",
+"post": 0.8
+},
+{
+"k": "be1",
+"who": "E",
+"text": "Chú ơi! Trâu không có răng cửa trên thật hả chú?",
+"post": 0.6
+},
+{
+"k": "that",
+"who": "T",
+"text": "Thật đấy! Trâu với bò không có răng cửa ở hàm trên đâu.",
+"post": 0.5
+},
+{
+"k": "dem",
+"who": "T",
+"text": "Chỗ ấy chỉ có một lớp lợi dày và cứng, gọi là tấm đệm răng.",
+"post": 0.5
+},
+{
+"k": "an",
+"who": "T",
+"text": "Trâu lấy lưỡi cuốn cỏ rồi ép vào tấm đệm bằng răng cửa dưới. Giật đầu một cái là đứt!",
+"post": 0.6
+},
+{
+"k": "be2",
+"who": "E",
+"text": "Thế trâu nhai bằng gì hả chú?",
+"post": 0.5
+},
+{
+"k": "rangham",
+"who": "T",
+"text": "Bằng răng hàm to ở phía trong cả hai hàm. Lúc nằm nghỉ trâu còn ợ cỏ lên nhai lại nữa cơ.",
+"post": 0.6
+},
+{
+"k": "be3",
+"who": "E",
+"text": "Vậy là trâu chẳng gãy răng vì cười đâu nhỉ!",
+"post": 0.6
+},
+{
+"k": "vui",
+"who": "T",
+"text": "Phải! Chuyện kể cho vui thôi, còn trâu sinh ra đã thế rồi.",
+"post": 0.8
+},
+{
+"k": "rutra",
+"who": "E",
+"text": "Cháu biết rồi! Mình bé thì phải biết dùng cái đầu hả chú?",
+"post": 0.6
+},
+{
+"k": "ket",
+"who": "T",
+"text": "Phải! Chịu nghĩ thì nhỏ cũng chẳng sợ to. Tễu xin chào cả nhà!",
+"post": 2.6
+}
+]

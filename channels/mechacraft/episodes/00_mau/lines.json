@@ -1,0 +1,22 @@
+{
+ "narrator": "Thiện Minh",
+ "cast": {},
+ "say": {},
+ "lines": [
+  {
+   "scene": 0,
+   "text": "Bánh nhỏ mười hai răng quay một vòng, bánh lớn hai mươi tư răng chỉ quay nửa vòng, lại quay ngược chiều.",
+   "post": 0.4
+  },
+  {
+   "scene": 1,
+   "text": "Hai bánh cùng mô đun một mi li mét. Tại chỗ ăn khớp, răng bánh này đẩy răng bánh kia.",
+   "post": 0.4
+  },
+  {
+   "scene": 2,
+   "text": "Vì thế tỉ số truyền bằng tỉ số số răng, và ăn khớp ngoài thì đổi chiều quay.",
+   "post": 0.6
+  }
+ ]
+}

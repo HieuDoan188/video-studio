@@ -1,0 +1,25 @@
+name: "Duyệt một tập"
+run-name: "Duyệt ${{ inputs.channel }} ${{ inputs.episode }}"
+# Chỉ người có quyền ghi repo (Leo) mới bấm chạy được. Claude chỉ ghi duyệt khi Leo viết "duyệt" cho đúng tập đó.
+# Tập có lỗi gói (pack.issues trong episode.yaml) thì bị từ chối.
+on:
+  workflow_dispatch:
+    inputs:
+      channel: {description: "Kênh", required: true, type: choice, options: [tgtn, san-dinh, mechacraft]}
+      episode: {description: "Mã tập", required: true}
+      note: {description: "Ghi chú (tuỳ chọn)", default: ""}
+permissions:
+  contents: write
+jobs:
+  approve:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt
+      - env: {NOTE: "${{ inputs.note }}"}
+        run: python -m studio approve "${{ inputs.channel }}" "${{ inputs.episode }}" --by "${{ github.actor }}" --note "$NOTE"
+      - run: |
+          git config user.name "studio-bot"; git config user.email "studio-bot@users.noreply.github.com"
+          git add channels/*/episodes/*/episode.yaml && git commit -m "Duyệt ${{ inputs.channel }} ${{ inputs.episode }}" && git push

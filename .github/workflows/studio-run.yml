@@ -1,0 +1,63 @@
+name: "Dựng một tập"
+run-name: "${{ inputs.channel }} ${{ inputs.episode }} -> ${{ inputs.to }}"
+on:
+  workflow_dispatch:
+    inputs:
+      channel: {description: "Kênh", required: true, type: choice, options: [tgtn, san-dinh, mechacraft]}
+      episode: {description: "Mã tập, vd 00_qua-oi", required: true}
+      to: {description: "Chạy tới bước", default: pack, type: choice, options: [script, voice, draft, render, pack]}
+      gs: {description: "Độ nét TGTN (1 đầy đủ, 0.7 nhanh hơn)", default: "1"}
+permissions:
+  contents: write
+concurrency:
+  group: "run-${{ inputs.channel }}-${{ inputs.episode }}"
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    env:
+      STUDIO_ENV: ${{ github.workspace }}/../studio-env
+      CHROME: /usr/bin/google-chrome
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - name: Cài ffmpeg và phông
+        run: |
+          sudo apt-get update -q && sudo apt-get install -yq ffmpeg fonts-noto-cjk fonts-dejavu-core
+          if [ "${{ inputs.channel }}" = san-dinh ]; then
+            sudo mkdir -p /usr/share/fonts/truetype/google-fonts/ofl/bitter /usr/share/fonts/opentype/noto
+            sudo curl -fsSL -o "/usr/share/fonts/truetype/google-fonts/ofl/bitter/Bitter[wght].ttf" "https://github.com/google/fonts/raw/main/ofl/bitter/Bitter%5Bwght%5D.ttf"
+            [ -f /usr/share/fonts/opentype/noto/NotoSerifCJK-Bold.ttc ] || sudo ln -sf "$(fc-list | grep -m1 -o '/[^:]*NotoSerifCJK-Bold.ttc' || fc-list | grep -m1 -o '/[^:]*NotoSansCJK-Bold.ttc')" /usr/share/fonts/opentype/noto/NotoSerifCJK-Bold.ttc
+          fi
+      - name: Bộ nhớ đệm mô hình giọng và venv
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/huggingface
+            ${{ github.workspace }}/../studio-env
+          key: env-${{ inputs.channel }}-${{ hashFiles(format('channels/{0}/channel.yaml', inputs.channel)) }}
+      - name: Cài môi trường kênh
+        run: |
+          pip install -r requirements.txt
+          if [ "${{ inputs.channel }}" = san-dinh ]; then pip install cairocffi opencv-python-headless scipy pyworld soundfile; fi
+          python -m studio setup "${{ inputs.channel }}"
+      - name: Chạy quy trình
+        run: python -m studio run "${{ inputs.channel }}" "${{ inputs.episode }}" --to "${{ inputs.to }}" --gs "${{ inputs.gs }}"
+      - name: Đẩy trạng thái tập về repo
+        if: always()
+        run: |
+          git config user.name "studio-bot"; git config user.email "studio-bot@users.noreply.github.com"
+          E="channels/${{ inputs.channel }}/episodes/${{ inputs.episode }}"
+          for f in episode.yaml tts/timing.json tts_short/timing.json bang-duyet.md lines.json; do [ -f "$E/$f" ] && git add "$E/$f"; done
+          git diff --cached --quiet || (git commit -m "${{ inputs.channel }} ${{ inputs.episode }}: ${{ inputs.to }}" && git pull --rebase -q && git push)
+      - name: Lưu gói đầu ra
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: "${{ inputs.channel }}-${{ inputs.episode }}"
+          path: channels/${{ inputs.channel }}/episodes/${{ inputs.episode }}/out/
+          retention-days: 30

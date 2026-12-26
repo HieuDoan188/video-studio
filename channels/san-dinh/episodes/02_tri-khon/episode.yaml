@@ -1,0 +1,36 @@
+id: 02_tri-khon
+title: Trí khôn của ta đây
+tap: 2
+status: script
+name: KeChuyenSanDinh_Tap02_tri-khon
+script_approved: null
+post:
+  titles: []
+  invite: ''
+  sources: []
+  tags: []
+  hashtags:
+  - '#KeChuyenSanDinh'
+  made_for_kids: null
+  short_title: ''
+  short_desc: ''
+  verified: []
+files:
+  video_url: null
+  thumbnail_url: null
+  short_url: null
+approved: null
+published: {}
+log:
+- step: script
+  start: '2026-12-27T00:23:32+07:00'
+  sec: 0.2
+  ok: true
+- step: voice
+  start: '2026-12-27T00:23:33+07:00'
+  sec: 0.0
+  ok: false
+note: Kịch bản thử bằng skill bản 2 (26/12/2026), soát 0 lỗi, ước 4,8 phút. Chờ Leo duyệt bảng và bộ dựng tập 7
+  để thu giọng.
+script:
+  lint: 55 nhịp, ước 4.8 phút. 0 lỗi, 0 cảnh báo.

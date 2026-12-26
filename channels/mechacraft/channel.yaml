@@ -1,0 +1,24 @@
+# Kênh MechaCraft (@MechaCraft-leo). Mọi cấu hình riêng của kênh nằm trong thư mục này.
+title: MechaCraft
+short: MechaCraft
+format: {aspect: "16:9", width: 1920, height: 1080, fps: 30}
+short_format: {aspect: "9:16", width: 1080, height: 1920, fps: 30, min_sec: 35, max_sec: 55}
+language: vi
+category: Giáo dục
+audience: sinh viên kỹ thuật, kỹ sư thiết kế, dân DIY, người mê cơ khí chính xác
+platforms: [youtube, youtube_short, facebook, tiktok]
+lines: [Kết cấu cơ khí, Cơ điện tử và Robotics, Bóc tách và tối ưu thiết kế]
+style: "nền xanh đậm kiểu bản vẽ kỹ thuật có lưới mảnh; cam cho cơ khí, cyan cho điện tử; nhãn chữ to; không in phụ đề lời"
+tools: "Blender bpy (3D, hình bung, mặt cắt), Manim (sơ đồ, công thức), Remotion hoặc FFmpeg (ghép); cairo là dự phòng"
+cadence: "skill ghi 1 tập mỗi ngày lúc 4:00; kênh mechacraft-optimize đề xuất 2 tập mỗi tuần, chờ Leo chọn"
+gaps:
+  - "mã mẫu thumbnail series (ma-dung-thumbnail-series: DOC-TRUOC.md, series.py)"
+  - "mã mẫu Short (ma-dung-short, series-ten-lua/tl-11-saturn-v/ma-dung/st)"
+  - "mã thumbnail lửa (series-ten-lua/tl-02-rs-25/ma-dung/thumbnail-ban-2: fx.py, make2.py)"
+setup:
+  vieneu: ["vieneu==3.9.0", "tokenizers==0.22.2", "onnxruntime==1.22.1", "soundfile", "numpy"]
+  align: ["faster-whisper", "soundfile", "numpy"]
+post_common:
+  series_line: "MechaCraft: giải mã cách máy móc vận hành, từ nguyên lý tới lý do thiết kế."
+  ai_note: "Hình là mô phỏng dựng bằng mã, không phải cảnh quay thật. Giọng đọc tổng hợp AI."
+  hashtags: ["#MechaCraft", "#CoKhi", "#CoDienTu"]

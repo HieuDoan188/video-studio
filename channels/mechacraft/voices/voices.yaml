@@ -1,0 +1,5 @@
+# Giọng của riêng kênh MechaCraft. Skill: giọng người dùng thu nếu có, không thì giọng tổng hợp tiếng Việt.
+engine: vieneu==3.9.0
+narrator_default: Thiện Minh   # giọng kể chuyện nam Bắc; chưa có lựa chọn chính thức của Leo cho kênh này
+tone: "học thuật, nghiêm túc, chuẩn như bài giảng đại học; thuật ngữ kèm tiếng Anh ở lần đầu"
+check: "nghe lại cách đọc thuật ngữ, số và đơn vị; máy dò mốc báo đoạn nghi sai"

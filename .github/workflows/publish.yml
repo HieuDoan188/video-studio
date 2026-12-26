@@ -1,0 +1,48 @@
+name: "Đăng một tập (qua Zapier)"
+run-name: "Đăng ${{ inputs.channel }} ${{ inputs.episode }} lên ${{ inputs.platform }}"
+# Chỉ chạy được với tập đã duyệt: `studio payload` từ chối tập chưa duyệt.
+# Cần secret ZAPIER_HOOK_TGTN / ZAPIER_HOOK_SANDINH / ZAPIER_HOOK_MECHACRAFT: link Catch Hook của Zap đăng bài của kênh đó.
+# Chưa có secret thì dừng trước khi gửi, không đăng gì.
+on:
+  workflow_dispatch:
+    inputs:
+      channel: {description: "Kênh", required: true, type: choice, options: [tgtn, san-dinh, mechacraft]}
+      episode: {description: "Mã tập", required: true}
+      platform: {description: "Nền tảng", required: true, type: choice, options: [youtube, youtube_short, facebook, tiktok]}
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: "${{ github.token }}"
+      CH: "${{ inputs.channel }}"
+      EP: "${{ inputs.episode }}"
+      PF: "${{ inputs.platform }}"
+      HOOK: "${{ inputs.channel == 'tgtn' && secrets.ZAPIER_HOOK_TGTN || inputs.channel == 'san-dinh' && secrets.ZAPIER_HOOK_SANDINH || secrets.ZAPIER_HOOK_MECHACRAFT }}"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt
+      - name: Kiểm có link Zapier
+        run: '[ -n "$HOOK" ] || { echo "Chưa có secret ZAPIER_HOOK cho kênh $CH. Dừng, chưa đăng gì."; exit 1; }'
+      - name: Lấy gói đầu ra của tập
+        run: |
+          RID=$(gh run list -w studio-run.yml -s success -L 50 --json databaseId,displayTitle -q "[.[] | select(.displayTitle==\"$CH $EP -> pack\")][0].databaseId")
+          [ -n "$RID" ] || { echo "Chưa có lần đóng gói thành công cho tập này."; exit 1; }
+          gh run download "$RID" -n "$CH-$EP" -D "channels/$CH/episodes/$EP/out"
+      - name: Dữ liệu đăng (từ chối nếu chưa duyệt)
+        run: python -m studio payload "$CH" "$EP" "$PF" > payload.json && cat payload.json
+      - name: Đưa file lên Release để Zapier tải được
+        run: |
+          TAG="$CH-$EP"; P="channels/$CH/episodes/$EP/out/pack"
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "$TAG" --notes "Tệp đăng của $TAG (đã duyệt)."
+          gh release upload "$TAG" $P/*.mp4 $P/*.jpg $P/*.srt --clobber
+          python .github/scripts/add_urls.py "$TAG" payload.json
+      - name: Gửi sang Zapier
+        run: |
+          curl -fsS -X POST -H "Content-Type: application/json" --data @payload.json "$HOOK"
+          python -m studio published "$CH" "$EP" "$PF" "zapier:$(date -u +%FT%TZ)"
+          git config user.name "studio-bot"; git config user.email "studio-bot@users.noreply.github.com"
+          git add "channels/$CH/episodes/$EP/episode.yaml" && git commit -m "Đã gửi $CH $EP sang Zapier ($PF)" && git pull --rebase -q && git push

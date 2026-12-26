@@ -1,0 +1,22 @@
+{
+ "narrator": "Thiện Minh",
+ "cast": {},
+ "say": {},
+ "lines": [
+  {
+   "scene": 0,
+   "text": "Vì sao bánh răng lớn quay chậm hơn và ngược chiều?",
+   "post": 0.3
+  },
+  {
+   "scene": 1,
+   "text": "Hai bánh cùng mô đun, răng đẩy nhau tại điểm tiếp xúc. Mười hai răng gặp hai mươi tư răng thì chậm đi một nửa.",
+   "post": 0.4
+  },
+  {
+   "scene": 2,
+   "text": "Xem tập đầy đủ trên kênh MechaCraft.",
+   "post": 0.6
+  }
+ ]
+}

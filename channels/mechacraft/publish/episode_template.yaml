@@ -1,0 +1,21 @@
+id: ""
+title: ""
+series: null            # tên series và số tập, nếu thuộc series
+ep_no: null
+status: idea
+name: ""
+script_approved: null   # Leo duyệt kich-ban.md (bảng lời + hình) trước khi dựng
+post:
+  titles: []            # 3 tiêu đề, từ khoá cụ thể, nghiêm túc
+  summary: ""           # 2 câu tóm tắt
+  chapters: ""          # mốc thời gian, mỗi mốc một dòng, từ 00:00
+  sources: []           # giáo trình, tiêu chuẩn, tài liệu nhà sản xuất; mỗi số liệu 2 nguồn
+  pinned_comment: ""    # câu hỏi kỹ thuật mở
+  hashtags: ["#MechaCraft", "#CoKhi", "#CoDienTu"]
+  short_titles: []      # 3 tiêu đề Short
+  short_desc: ""
+  params: {}            # thông số dựng hình: số răng, mô đun, tỉ số truyền...
+files: {video_url: null, short_url: null, thumbnail_url: null}
+approved: null
+published: {}
+log: []

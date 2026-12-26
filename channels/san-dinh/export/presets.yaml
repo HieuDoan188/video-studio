@@ -1,0 +1,12 @@
+# Khổ xuất của riêng kênh Sân Đình. Phim dài bao nhiêu là do chuyện, không giới hạn độ dài.
+naming: "KeChuyenSanDinh_Tap{tap:02d}_{slug}"
+master: {width: 1920, height: 1080, fps: 30, lufs: -15, lufs_tol: 1.5}
+short: {width: 1080, height: 1920, min_sec: 30, max_sec: 45}
+thumbnail: {width: 1280, height: 720, max_mb: 2}
+srt: {max_lines: 2, max_chars: 42}
+targets:
+  youtube: {privacy: private, title_max: 100, tags_max_chars: 500}
+  youtube_short: {privacy: private}
+  facebook: {publish: public}
+  tiktok: {source: ngan-doc}
+required_post_fields: [titles, invite, sources, hashtags, short_title, short_desc, verified]

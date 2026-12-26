@@ -1,0 +1,85 @@
+# Kịch bản mẫu: tập 1 "Đám cưới chuột" viết lại theo hồi và nhịp.
+# Lời đã sửa theo luật viết lời (bỏ dấu phẩy văn viết, câu kết khớp cách hiểu của tích).
+tap: 1
+ten: Đám cưới chuột
+chat_lieu: tranh Đông Hồ
+vai: {M: MÈO, C: CHÚ RỂ, B: CÔ DÂU}
+hoi:
+  - id: mo
+    ten: Mở sân đình
+    boi_canh: {nen: dinh, troi: vang}
+    nhac: {giai: N, nhac_cu: sao, nhip: 84}
+    nhip_dung:
+      - {k: mo, who: T, text: "Bà con ơi! Hôm nay làng Chuột có đám cưới!", post: 0.5, cam: toan, chu: ĐÁM CƯỚI CHUỘT}
+      - {k: ruoc, who: T, text: "Chú rể cưỡi ngựa đi trước, cô dâu ngồi kiệu theo sau. Kèn trống tưng bừng!", post: 0.9, cam: toan, dien: "Đoàn rước đi ngang khung, cả đoàn nhún nhảy"}
+  - id: h1
+    ten: Đi qua nhà mèo
+    muon: Họ nhà chuột muốn rước dâu êm thấm
+    tro_ngai: Đầu làng có lão mèo đang ngủ
+    boi_canh: {nen: lang, troi: ngoc}
+    nhac: {giai: T, nhac_cu: tranh, nhip: 80}
+    nhip_dung:
+      - {k: de1, who: D, text: "Vui thế! Mà sao tự dưng ai cũng đi rón rén?", post: 0.4, cam: trung}
+      - {k: khe, who: T, text: "Khẽ thôi! Đầu làng có lão mèo đang ngủ.", post: 0.6, cam: trung, dien: "Tễu suỵt, mèo ngáy ra chữ Z"}
+      - {k: ronren, im: 5.0, dien: "Cả đoàn rón rén, người thổi kèn lỡ tay thổi một tiếng TOE", sfx: [ken_lo], chu: "TOE…!", cam: toan}
+  - id: h2
+    ten: Mèo đòi quà
+    muon: Đoàn rước muốn qua được cửa mèo
+    tro_ngai: Mèo tỉnh dậy, đòi hết quà này tới quà khác
+    boi_canh: {nen: lang, troi: nga}
+    nhac: {giai: L, nhac_cu: bau, nhip: 66}
+    nhip_dung:
+      - {k: ai, who: B, text: "Ối! Ai lại thổi kèn lúc này?", post: 0.7, cam: trung}
+      - {k: moi, who: M, text: "Hừm… Đám cưới to thế này mà không ai mời cụ à?", post: 0.5, cam: can, dien: "Mèo mở một mắt, liếc đoàn chuột"}
+      - {k: da, who: C, text: "Dạ… dạ có chứ ạ! Chúng con đang đi mời cụ đây ạ!", post: 0.5, cam: trung}
+      - {k: suong, who: M, text: "Mời suông thế thôi à?", post: 0.8, cam: can, cuoi: true}
+      - {k: chim, who: C, text: "Dạ không! Có con chim câu béo xin biếu cụ ạ!", post: 0.5, cam: trung}
+      - {k: ngoam, im: 1.8, dien: "Mèo ngoạm chim, nhai", sfx: [ngoam, nhai], chu: NGOẠM!, cam: can}
+      - {k: ngon, who: M, text: "Ừm… Ngon! Nhưng mà mới dính kẽ răng.", post: 0.8, cuoi: true}
+      - {k: de2, who: D, text: "Chết chửa, lão còn đòi nữa kìa!", post: 0.5}
+      - {k: ca, who: C, text: "Dạ, còn con cá chép này tươi roi rói ạ!", post: 0.4}
+      - {k: oc, im: 3.0, dien: "Cá bay vào mồm mèo, mèo ợ", sfx: [vut, o], chu: "Ợ…", cuoi: true, cam: can}
+  - id: h3
+    ten: Mùi trong kiệu
+    muon: Chú rể muốn giữ cô dâu khỏi tay mèo
+    tro_ngai: Mèo ngửi thấy mùi thơm trong kiệu
+    boi_canh: {nen: lang, troi: hong}
+    nhac: {giai: T, nhac_cu: tranh, nhip: 80}
+    nhip_dung:
+      - {k: thom, who: M, text: "Được! Thế trong kiệu có cái gì mà thơm thế?", post: 0.6, cam: trung, dien: "Mèo vươn mũi về phía kiệu"}
+      - {k: tam, who: C, text: "Ấy chết! Trong kiệu là vợ con ạ! Ba tháng nay chưa tắm đâu ạ!", post: 0.8, cam: trung, cuoi: true}
+      - {k: hoi, who: B, text: "Ai chưa tắm? Về nhà rồi biết tay tôi!", post: 0.5, cam: can}
+      - {k: de3, who: D, text: "Thôi chết, chú rể sắp bị mắng rồi!", post: 0.5}
+      - {k: suyt, who: C, text: "Suỵt! Mình thơm lắm… nhưng mình cứ nhận là hôi đi!", post: 1.0, cam: trung, cuoi: true}
+      - {k: eo, who: M, text: "Eo ôi! Thôi thôi đi đi cho cụ nhờ!", post: 0.7, cam: can}
+      - {k: ve, who: T, text: "Thế là kèn lại thổi trống lại giong, cả họ rước dâu về làng!", post: 2.0, cam: toan}
+      - {k: nay, who: B, text: "Này! Lúc nãy mình bảo ai hôi?", post: 0.5, cam: trung}
+      - {k: anh, who: C, text: "Dạ… anh hôi! Anh hôi ạ!", post: 1.3, cam: can, cuoi: true}
+  - id: y-nghia
+    ten: Ý nghĩa
+    boi_canh: {nen: tranh}
+    nhac: {giai: N, nhac_cu: sao, nhip: 72}
+    nhip_dung:
+      - {k: nghia, who: T, text: "Ấy là chuyện vui kể từ bức tranh Đông Hồ Đám cưới chuột.", post: 0.6}
+      - {k: meo, who: T, text: "Nhiều người hiểu rằng lão mèo là kẻ mạnh hay bắt nạt, hay vòi vĩnh. Còn họ nhà chuột là những người dân hiền lành nhỏ bé.", post: 0.6}
+      - {k: thuong, who: T, text: "Phải có chút quà thì mới được yên thân. Nghĩ cũng thương! Vậy mà đám cưới vẫn vui, kèn vẫn cứ thổi.", post: 0.6}
+  - id: hieu-biet
+    ten: Giấy dó và màu tranh
+    boi_canh: {nen: dinh, troi: nga}
+    nhac: {giai: R, nhac_cu: tranh, nhip: 80}
+    nhip_dung:
+      - {k: giay, who: T, text: "Tranh này in ở làng Đông Hồ, tỉnh Bắc Ninh. Giấy làm từ vỏ cây dó, quét thêm bột vỏ điệp nên trắng lấp lánh.", post: 0.5}
+      - {k: be1, who: E, text: "Màu đẹp thế! Lấy ở đâu hả chú?", post: 0.6, cam: can}
+      - {k: mau, who: T, text: "Toàn thứ quanh ta thôi! Đỏ là sỏi son. Vàng là hoa hòe. Xanh là lá chàm. Đen là than lá tre.", post: 0.6}
+      - {k: be2, who: E, text: "Ơ, hay thế! Cả khu vườn ở trong tranh luôn!", post: 0.7}
+  - id: ket
+    ten: Kết
+    boi_canh: {nen: dinh, troi: vang}
+    nhac: {giai: R, nhac_cu: ca, nhip: 90}
+    nhip_dung:
+      - {k: be3, who: E, text: "Cháu biết rồi! Bắt nạt người bé là xấu hả chú?", post: 0.6, ket: true, cam: can}
+      - {k: ket, who: T, text: "Phải! Nhỏ bé mà biết thương nhau thì việc gì cũng qua. Tễu xin chào cả nhà!", post: 2.6, cam: toan, chu: KỂ CHUYỆN SÂN ĐÌNH}
+mau_hieu_biet:
+  chu_de: Giấy dó, giấy điệp và màu tranh Đông Hồ
+  vat_that: [vỏ cây dó, vỏ điệp, sỏi son, hoa hòe, lá chàm, than lá tre]
+  nguon: ["<nguồn 1 đã mở đọc>", "<nguồn 2 đã mở đọc>"]

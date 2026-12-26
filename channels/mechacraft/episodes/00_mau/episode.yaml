@@ -1,0 +1,34 @@
+id: 00_mau
+title: 'Mẫu: hai bánh răng ăn khớp ngoài'
+series: null
+ep_no: null
+status: script
+name: MechaCraft_00_mau
+script_approved: null
+post:
+  titles:
+  - 'Bánh răng ăn khớp ngoài: vì sao quay ngược chiều và chậm hơn?'
+  summary: Mẫu chạy thử quy trình MechaCraft.
+  chapters: ''
+  sources: []
+  pinned_comment: ''
+  hashtags:
+  - '#MechaCraft'
+  - '#CoKhi'
+  - '#CoDienTu'
+  short_titles: []
+  short_desc: ''
+  params: {}
+files:
+  video_url: null
+  short_url: null
+  thumbnail_url: null
+approved: null
+published: {}
+log:
+- step: script
+  start: '2026-12-27T00:25:33+07:00'
+  sec: 0.0
+  ok: true
+reference: true
+note: Tập mẫu để chạy thử quy trình bằng PIL, không phải tập để đăng.

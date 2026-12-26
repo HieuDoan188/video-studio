@@ -1,0 +1,12 @@
+# Giọng của riêng kênh Sân Đình. Chuẩn từ tập 7: VieNeu-TTS v3 Turbo + giọng mẫu trong bộ dựng tập 7.
+engine: vieneu==3.9.0
+roles:
+  T: {name: Chú Tễu, voice: Hải Đăng}
+  D: {name: Tiếng đế, voice: Ngọc Huyền}
+  E: {name: Em bé ba chỏm, voice: "ref/E.wav (giọng mẫu của bộ tập 7)"}
+  extra_used: {"gà mẹ (tập 7)": Trúc Ly, "lợn con C": ref/C.wav, "bà cụ B": ref/B.wav, "lợn mẹ L": ref/L.wav}
+banned:
+  - "giọng Bing (edge-tts) của bộ cũ: chủ kênh chê chưa mượt"
+  - "kéo cao giọng em bé bằng asetrate: chủ kênh chê ngượng"
+# Giọng tạm cho bản mẫu khi chưa có bộ tập 7 (không đăng). Vai của tập 1: M mèo, C chuột, B bà/cô dâu.
+sample_voices: {T: Hải Đăng, D: Ngọc Huyền, E: Trúc Ly, M: Quốc Tuấn, C: Đoan Trang, B: Ngọc Linh}

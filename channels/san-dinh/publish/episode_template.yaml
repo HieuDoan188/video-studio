@@ -1,0 +1,20 @@
+id: ""
+title: ""
+tap: 0
+status: idea
+name: ""                 # KeChuyenSanDinh_Tap<số>_<tên>
+script_approved: null    # Leo duyệt bảng kịch bản (bang-duyet.md) thì ghi ngày; chưa duyệt thì không thu giọng
+post:
+  titles: []             # 3 câu < 100 ký tự, tên tích đứng đầu
+  invite: ""             # 2–3 câu mời xem
+  sources: []            # chỉ nguồn đã mở đọc: ý, tên bài, tác giả, nơi đăng, ngày, đường dẫn
+  tags: []
+  hashtags: ["#KeChuyenSanDinh"]
+  made_for_kids: null    # Leo chọn
+  short_title: ""
+  short_desc: ""
+  verified: []           # bảng kiểm chứng: ý, mức chắc, nguồn (không dán lên YouTube)
+files: {video_url: null, thumbnail_url: null, short_url: null}
+approved: null
+published: {}
+log: []
