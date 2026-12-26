@@ -28,16 +28,16 @@ def frame(t, W, H, label=True):
     im = Image.new("RGB", (W, H), BG); d = ImageDraw.Draw(im)
     for x in range(0, W, 40): d.line([x, 0, x, H], fill=GRID, width=1)
     for y in range(0, H, 40): d.line([0, y, W, y], fill=GRID, width=1)
-    s = min(W, H) / 40
+    s = min(W, H) / (40 if W > H else 50)   # khổ dọc thu nhỏ để bánh lớn không tràn mép
     r1, r2 = M * Z1 / 2 * s, M * Z2 / 2 * s
     cx1 = W / 2 - (r1 + r2) / 2; cx2 = cx1 + r1 + r2; cy = H * (.55 if H > W else .52)
     gear(d, cx1, cy, Z1, M, W1 * t, ORANGE, s)
-    gear(d, cx2, cy, Z2, M, W2 * t + math.pi / Z2, CYAN, s)
+    gear(d, cx2, cy, Z2, M, W2 * t + math.pi - math.pi / Z2, CYAN, s)  # rãnh bánh 1 ở góc 0 gặp răng bánh 2 ở góc π
     if label:
-        f = ImageFont.truetype(FONT, int(H / 22))
-        d.text((W * .05, H * .07), f"z1 = {Z1}   z2 = {Z2}   mô đun m = {M:g}", font=f, fill=WHITE)
-        d.text((W * .05, H * .07 + H / 18), f"ω2 = −ω1 · z1 / z2 = −{Z1}/{Z2} · ω1", font=f, fill=ORANGE)
-        d.text((W * .05, H * .9), "MÔ PHỎNG", font=ImageFont.truetype(FONT, int(H / 30)), fill=GRID)
+        fs = int(min(W, H) / 22); f = ImageFont.truetype(FONT, fs); y0 = H * (.07 if W > H else .28)
+        d.text((W * .05, y0), f"z1 = {Z1}   z2 = {Z2}   m = {M:g}", font=f, fill=WHITE)
+        d.text((W * .05, y0 + fs * 1.4), f"ω2 = −ω1 · z1 / z2 = −{Z1}/{Z2} · ω1", font=f, fill=ORANGE)
+        d.text((W * .05, H * (.9 if W > H else .72)), "MÔ PHỎNG", font=ImageFont.truetype(FONT, int(fs * .7)), fill=(120, 150, 185))
     return im
 
 
