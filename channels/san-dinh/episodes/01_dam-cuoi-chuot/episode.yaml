@@ -1,7 +1,7 @@
 id: 01_dam-cuoi-chuot
 title: Đám cưới chuột
 tap: 1
-status: script
+status: packed
 name: KeChuyenSanDinh_Tap01_dam-cuoi-chuot
 script_approved: null
 post:
@@ -22,8 +22,48 @@ files:
   short_url: null
 approved: null
 published: {}
-log: []
+log:
+- step: voice
+  start: '2026-12-27T00:31:34+07:00'
+  sec: 80.8
+  ok: true
+- step: draft
+  start: '2026-12-27T00:32:54+07:00'
+  sec: 3.3
+  ok: true
+- step: render
+  start: '2026-12-27T00:32:58+07:00'
+  gs: 1.0
+  sec: 345.2
+  ok: true
+- step: pack
+  start: '2026-12-27T00:38:43+07:00'
+  sec: 0.6
+  ok: true
 note: Tập 1 bản v5 đã được duyệt (22/12/2026) với bộ cũ. Bản trong repo dựng lại làm MẪU bằng giọng tạm VieNeu (chưa
   có bộ tập 7), không để đăng.
 reference: true
 sample_voice: true
+voice_note: 'giọng tạm VieNeu (không phải bộ tập 7, em bé chưa dùng ref/E.wav): chỉ là bản mẫu, không đăng'
+render:
+  file: out/KeChuyenSanDinh_Tap01_dam-cuoi-chuot.mp4
+  duration: 122.2
+  size_mb: 37.23
+  width: 1920
+  height: 1080
+  fps: 30.0
+  vcodec: h264
+  acodec: aac
+  lufs: -15.0
+  true_peak: -1.3
+pack:
+  dir: out/pack
+  issues:
+  - 'thiếu thumbnail: đặt out/thumbnail.jpg (bộ thumbnail và bộ ngắn dọc chưa có trong repo)'
+  - 'thiếu video ngắn dọc: đặt out/ngan-doc.mp4 (bộ thumbnail và bộ ngắn dọc chưa có trong repo)'
+  - thiếu post.invite trong episode.yaml
+  - thiếu post.sources trong episode.yaml
+  - thiếu post.short_title trong episode.yaml
+  - thiếu post.short_desc trong episode.yaml
+  - thiếu post.verified trong episode.yaml
+  - Leo chưa chọn mục 'dành cho trẻ em' (post.made_for_kids)
