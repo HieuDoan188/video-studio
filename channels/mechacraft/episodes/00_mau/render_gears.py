@@ -41,16 +41,32 @@ def frame(t, W, H, label=True):
     return im
 
 
+def norm_audio(src, dst, dur):
+    """Chuẩn hoá -14 LUFS, đỉnh -1.5 dBTP theo hai lượt loudnorm (một lượt không tới đích với clip ngắn)."""
+    import json, re
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-i", src, "-af", "loudnorm=I=-14:TP=-1.5:LRA=9:print_format=json",
+                        "-f", "null", "-"], capture_output=True, text=True).stderr
+    m = json.loads(re.findall(r"\{[^{}]+\}", r)[-1])
+    f = (f"loudnorm=I=-14:TP=-1.5:LRA=9:measured_I={m['input_i']}:measured_TP={m['input_tp']}:"
+         f"measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true")
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", src, "-af", f + ",apad", "-t", f"{dur}", "-ar", "48000", "-ac", "2", dst], check=True)
+    return dst
+
+
 def video(out, W, H, dur, fps=30, audio=None):
+    if audio:
+        audio = norm_audio(audio, out + ".a.wav", dur)
     cmd = ["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(fps), "-i", "-"]
     cmd += (["-i", audio] if audio else ["-f", "lavfi", "-i", f"anullsrc=r=48000:cl=stereo"])
     cmd += ["-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "veryfast", "-crf", "22", "-pix_fmt", "yuv420p",
-            "-c:a", "aac", "-b:a", "192k", "-t", f"{dur}", "-af", "loudnorm=I=-14:TP=-1.5", "-movflags", "+faststart", out]
+            "-c:a", "aac", "-b:a", "192k", "-t", f"{dur}", "-movflags", "+faststart", out]
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     for i in range(int(dur * fps)):
         p.stdin.write(np.asarray(frame(i / fps, W, H)).tobytes())
     p.stdin.close(); p.wait()
     if p.returncode: raise SystemExit("ffmpeg lỗi")
+    if audio:
+        import os; os.remove(audio)
 
 
 if __name__ == "__main__":

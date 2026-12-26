@@ -7,6 +7,7 @@ on:
       episode: {description: "Mã tập, vd 00_qua-oi", required: true}
       to: {description: "Chạy tới bước", default: pack, type: choice, options: [script, voice, draft, render, pack]}
       gs: {description: "Độ nét TGTN (1 đầy đủ, 0.7 nhanh hơn)", default: "1"}
+      force: {description: "Chạy lại cả các bước đã xong", type: boolean, default: false}
 permissions:
   contents: write
 concurrency:
@@ -46,7 +47,7 @@ jobs:
           if [ "${{ inputs.channel }}" = san-dinh ]; then pip install cairocffi opencv-python-headless scipy pyworld soundfile; fi
           python -m studio setup "${{ inputs.channel }}"
       - name: Chạy quy trình
-        run: python -m studio run "${{ inputs.channel }}" "${{ inputs.episode }}" --to "${{ inputs.to }}" --gs "${{ inputs.gs }}"
+        run: python -m studio run "${{ inputs.channel }}" "${{ inputs.episode }}" --to "${{ inputs.to }}" --gs "${{ inputs.gs }}" ${{ inputs.force && '--force' || '' }}
       - name: Đẩy trạng thái tập về repo
         if: always()
         run: |
