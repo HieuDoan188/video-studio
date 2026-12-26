@@ -57,7 +57,8 @@ def build(out_dir: Path):
 <table><thead><tr><th>Tập</th><th>Tiến độ</th><th>Bước cuối</th><th>Lỗi gói đăng</th><th>Duyệt</th><th>Đã gửi đăng</th></tr></thead>
 <tbody>{''.join(rows) or '<tr><td colspan=6>Chưa có tập</td></tr>'}</tbody></table></section>""")
     page = f"""<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>video-studio: bảng điều khiển</title><style>
+<title>video-studio: bảng điều khiển</title>
+<meta name="claude:search" content="Bảng điều khiển quy trình video của ba kênh: mỗi tập một dòng với tám bước từ ý tưởng tới đăng, lỗi gói đăng, người duyệt và nơi đã gửi đăng. Có nút mở các workflow dựng, duyệt, đăng trên GitHub. Giao diện bảng sáng tối, giống trang theo dõi tiến độ sản xuất."><style>
 :root{{color-scheme:light dark;--fg:#1c2430;--mut:#667085;--bg:#f7f8fa;--card:#fff;--line:#e3e6ea;--on:#1f9d66;--bad:#c2410c}}
 @media(prefers-color-scheme:dark){{:root{{--fg:#e6e9ee;--mut:#9aa4b2;--bg:#0f141a;--card:#161d25;--line:#26303b;--on:#34c38f;--bad:#fb923c}}}}
 body{{font:15px/1.45 system-ui,sans-serif;margin:0;background:var(--bg);color:var(--fg)}}
