@@ -8,4 +8,4 @@ cp "$OUT"/*.jpg "$OUT"/*.png "$D"/ 2>/dev/null || true
 cp "$OUT"/pack/*.md "$OUT"/pack/post.json "$D"/ 2>/dev/null || true
 for v in "$OUT"/*.mp4; do [ -f "$v" ] && ffmpeg -y -v error -i "$v" -vf "scale=-2:480" -c:v libx264 -crf 31 -preset veryfast -c:a aac -b:a 96k "$D/$(basename "${v%.mp4}")_480p.mp4"; done
 cd "$W"; git add -A; git -c user.name=studio-bot -c user.email=studio-bot@users.noreply.github.com commit -qm "xem trước $CH $EP" || exit 0
-git push -q origin HEAD:previews
+for i in 1 2 3 4; do git push -q origin HEAD:previews && exit 0; sleep $((i*5)); git pull -q --rebase origin previews; done; exit 1
