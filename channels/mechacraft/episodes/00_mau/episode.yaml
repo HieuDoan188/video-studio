@@ -89,29 +89,50 @@ log:
   start: '2026-12-27T00:47:07+07:00'
   sec: 0.3
   ok: true
+- step: script
+  start: '2026-12-27T06:35:57+07:00'
+  sec: 0.0
+  ok: true
+- step: voice
+  start: '2026-12-27T06:35:57+07:00'
+  sec: 58.9
+  ok: true
+- step: draft
+  start: '2026-12-27T06:36:56+07:00'
+  sec: 0.2
+  ok: true
+- step: render
+  start: '2026-12-27T06:36:56+07:00'
+  gs: 1.0
+  sec: 12.4
+  ok: true
+- step: pack
+  start: '2026-12-27T06:37:09+07:00'
+  sec: 0.3
+  ok: true
 reference: true
 note: Tập mẫu để chạy thử quy trình bằng PIL, không phải tập để đăng.
 render:
   long:
-    duration: 15.68
-    size_mb: 3.8
+    duration: 15.8
+    size_mb: 3.83
     width: 1920
     height: 1080
     fps: 30.0
     vcodec: h264
     acodec: aac
     lufs: -14.0
-    true_peak: -3.2
+    true_peak: -2.9
   short:
-    duration: 12.633333
-    size_mb: 2.93
+    duration: 12.5
+    size_mb: 2.48
     width: 1080
     height: 1920
     fps: 30.0
     vcodec: h264
     acodec: aac
     lufs: -14.0
-    true_peak: -2.7
+    true_peak: -2.9
 pack:
   dir: out/pack
   issues:
