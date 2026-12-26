@@ -1,0 +1,22 @@
+name: "Bản xem trước của một tập"
+run-name: "Xem trước ${{ inputs.channel }} ${{ inputs.episode }}"
+on:
+  workflow_dispatch:
+    inputs:
+      channel: {description: "Kênh", required: true, type: choice, options: [tgtn, san-dinh, mechacraft]}
+      episode: {description: "Mã tập", required: true}
+permissions:
+  contents: write
+  actions: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    env: {GH_TOKEN: "${{ github.token }}", CH: "${{ inputs.channel }}", EP: "${{ inputs.episode }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -q && sudo apt-get install -yq ffmpeg
+      - run: |
+          RID=$(gh run list -w studio-run.yml -L 50 --json databaseId,displayTitle -q "[.[] | select(.displayTitle | startswith(\"$CH $EP \"))][0].databaseId")
+          [ -n "$RID" ] || RID=$(gh run list -L 50 --json databaseId,displayTitle,name -q "[.[] | select(.name==\"TGTN: dựng một tập\")][0].databaseId")
+          gh run download "$RID" -D out || true
+          D=$(ls -d out/*/ | head -1); bash .github/scripts/push_preview.sh "$CH" "$EP" "${D%/}"

@@ -54,6 +54,9 @@ jobs:
           E="channels/${{ inputs.channel }}/episodes/${{ inputs.episode }}"
           for f in episode.yaml tts/timing.json tts_short/timing.json bang-duyet.md lines.json; do [ -f "$E/$f" ] && git add "$E/$f"; done
           git diff --cached --quiet || (git commit -m "${{ inputs.channel }} ${{ inputs.episode }}: ${{ inputs.to }}" && git pull --rebase -q && git push)
+      - name: Bản xem trước nhẹ (nhánh previews)
+        if: always()
+        run: bash .github/scripts/push_preview.sh "${{ inputs.channel }}" "${{ inputs.episode }}" "channels/${{ inputs.channel }}/episodes/${{ inputs.episode }}/out" || true
       - name: Lưu gói đầu ra
         if: always()
         uses: actions/upload-artifact@v4
