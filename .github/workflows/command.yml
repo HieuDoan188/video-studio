@@ -1,0 +1,63 @@
+name: "Lệnh từ app"
+# App web mở issue có tiêu đề "studio: <lệnh>". Workflow này chỉ chạy lệnh khi người mở issue là CHỦ REPO,
+# rồi trả lời trong issue và đóng nó. Người khác mở issue thì bị bỏ qua.
+#   studio: run <kênh> <tập> <bước>        -> workflow "Dựng một tập"
+#   studio: approve <kênh> <tập>           -> workflow "Duyệt một tập"
+#   studio: publish <kênh> <tập> <nền tảng> -> workflow "Đăng một tập (qua Zapier)" (dừng nếu chưa có Zap)
+#   studio: new <kênh> <slug>              -> tạo khung tập mới, tên tập lấy từ nội dung issue
+on:
+  issues:
+    types: [opened]
+permissions:
+  actions: write
+  contents: write
+  issues: write
+jobs:
+  command:
+    if: startsWith(github.event.issue.title, 'studio:') && github.event.issue.user.login == github.repository_owner
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: "${{ github.token }}"
+      TITLE: "${{ github.event.issue.title }}"
+      BODY: "${{ github.event.issue.body }}"
+      NUM: "${{ github.event.issue.number }}"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Chạy lệnh
+        id: run
+        run: |
+          set -e
+          read -r _ CMD A B C EXTRA <<< "$TITLE"
+          ok='^[a-z0-9_-]+$'
+          for x in "$CMD" "$A" "$B"; do [[ "$x" =~ $ok ]] || { echo "msg=Lệnh không hợp lệ: $TITLE" >> "$GITHUB_OUTPUT"; exit 0; }; done
+          [ -z "$C" ] || [[ "$C" =~ $ok ]] || { echo "msg=Lệnh không hợp lệ: $TITLE" >> "$GITHUB_OUTPUT"; exit 0; }
+          [ -d "channels/$A" ] || { echo "msg=Không có kênh $A" >> "$GITHUB_OUTPUT"; exit 0; }
+          case "$CMD" in
+            run)
+              [ -d "channels/$A/episodes/$B" ] || { echo "msg=Không có tập $A/$B" >> "$GITHUB_OUTPUT"; exit 0; }
+              gh workflow run studio-run.yml -f channel="$A" -f episode="$B" -f to="${C:-pack}"
+              MSG="Đã chạy **Dựng một tập**: $A $B tới bước ${C:-pack}." ;;
+            approve)
+              gh workflow run approve.yml -f channel="$A" -f episode="$B" -f note="từ app, issue #$NUM" -f by="${{ github.event.issue.user.login }}"
+              MSG="Đã gửi lệnh **Duyệt** $A $B. Nếu gói đăng còn lỗi, lần chạy sẽ từ chối và ghi lý do." ;;
+            publish)
+              gh workflow run publish.yml -f channel="$A" -f episode="$B" -f platform="${C:-youtube}"
+              MSG="Đã gửi lệnh **Đăng** $A $B lên ${C:-youtube}. Tập chưa duyệt hoặc chưa có Zap của kênh thì lần chạy dừng, không đăng gì." ;;
+            new)
+              pip install -q -r requirements.txt
+              T=$(printf '%s' "$BODY" | head -1 | cut -c1-120); [ -n "$T" ] || T="$B"
+              python -m studio new "$A" "$B" --title "$T"
+              git config user.name studio-bot; git config user.email studio-bot@users.noreply.github.com
+              git add "channels/$A/episodes" && git commit -qm "Tạo tập mới $A $B" && git push -q
+              MSG="Đã tạo khung tập mới trong channels/$A/episodes. Nhờ Claude viết lời, nguồn và cảnh rồi bấm Chạy." ;;
+            *) MSG="Lệnh chưa hỗ trợ: $CMD" ;;
+          esac
+          echo "msg=$MSG" >> "$GITHUB_OUTPUT"
+      - name: Trả lời và đóng issue
+        if: always()
+        env: {MSG: "${{ steps.run.outputs.msg }}"}
+        run: |
+          gh issue comment "$NUM" --body "${MSG:-Lệnh lỗi, xem lần chạy.} Theo dõi: ${{ github.server_url }}/${{ github.repository }}/actions"
+          gh issue close "$NUM"

@@ -1,4 +1,4 @@
-name: "Bảng điều khiển"
+name: "App web"
 on:
   push:
     branches: [main]
@@ -16,7 +16,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
-      - run: pip install -r requirements.txt && python -m studio dashboard site
+      - run: pip install -r requirements.txt && python -m studio webapp site && python -m studio dashboard site/bang
       - uses: actions/upload-pages-artifact@v3
         with: {path: site}
   deploy:

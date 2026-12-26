@@ -10,6 +10,7 @@
   python3 -m studio payload <kênh> <tập> <nền tảng>               JSON cho luồng đăng Zapier (cần đã duyệt)
   python3 -m studio published <kênh> <tập> <nền tảng> <link>      ghi lại link bài đã đăng
   python3 -m studio dashboard [docs]              tạo bảng điều khiển docs/index.html
+  python3 -m studio webapp [site]                 tạo app web (index.html + data.json)
 """
 from __future__ import annotations
 
@@ -108,6 +109,12 @@ def cmd_published(a):
     print("Đã ghi.")
 
 
+def cmd_webapp(a):
+    from pathlib import Path
+    from . import webapp
+    print("Đã tạo", webapp.build(Path(a.out)))
+
+
 def cmd_dashboard(a):
     from pathlib import Path
     from . import dashboard
@@ -139,6 +146,7 @@ def main(argv=None):
     s.set_defaults(f=cmd_payload)
     s = sp.add_parser("published"); s.add_argument("channel"); s.add_argument("episode"); s.add_argument("platform")
     s.add_argument("url"); s.set_defaults(f=cmd_published)
+    s = sp.add_parser("webapp"); s.add_argument("out", nargs="?", default="site"); s.set_defaults(f=cmd_webapp)
     s = sp.add_parser("dashboard"); s.add_argument("out", nargs="?", default="docs"); s.set_defaults(f=cmd_dashboard)
     a = p.parse_args(argv)
     a.f(a)

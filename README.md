@@ -12,7 +12,9 @@ Khung dựng và app quy trình video cho 3 kênh của Leo, làm việc cùng C
 ## App
 - **Dòng lệnh:** `python3 -m studio --help` (xem `CLAUDE.md`).
 - **GitHub Actions** (tab Actions, không cần gõ lệnh): "Dựng một tập", "Duyệt một tập", "Đăng một tập (qua Zapier)", "Bảng điều khiển".
-- **Bảng điều khiển:** trang GitHub Pages của repo (workflow "Bảng điều khiển" tạo lại mỗi khi có thay đổi), hoặc `python3 -m studio dashboard`.
+- **App web** (`studio/webapp.py`): xem trạng thái từng tập, video xem trước, và các nút Chạy, Duyệt, Đăng, Tạo tập.
+  Mỗi nút mở trang "New issue" của GitHub đã điền sẵn lệnh; chủ repo bấm Submit là workflow "Lệnh từ app" chạy
+  (người khác mở issue thì bị bỏ qua). Trang không chứa khoá hay webhook. Chạy trên GitHub Pages khi Leo bật Pages.
 
 ## Đăng bài
 Xem `PUBLISH.md`. Không bài nào được đăng khi chưa có duyệt của Leo; tải lên YouTube mặc định riêng tư.
