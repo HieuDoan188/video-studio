@@ -3,7 +3,10 @@ title: Sự tích Hồ Gươm (tập thử A/B)
 tap: thử
 status: script
 name: KeChuyenSanDinh_TapThu_SuTichHoGuom
-script_approved: null
+script_approved:
+  by: Leo
+  at: 2026-12-27T19:49+07:00
+  note: Leo nhắn "Ok, làm đi. Làm app và làm cả tập Hồ Gươm luôn" sau khi đọc lời trong chat
 post:
   titles: []
   invite: ''
@@ -52,7 +55,6 @@ log:
 bo: moi
 agent:
   tram: kich-ban
-  ab_test: Tập thử làm qua đội agent trong repo để so với cách làm bằng skill (Leo chọn 27/12/2026). Không phải
-    tập 23 chính thức.
+  ab_test: Tập thử làm qua đội agent trong repo để so với cách làm bằng skill (Leo chọn 27/12/2026). Không phải tập 23 chính thức.
 script:
   lint: 41 nhịp, ước 3.4 phút. 0 lỗi, 1 cảnh báo.
