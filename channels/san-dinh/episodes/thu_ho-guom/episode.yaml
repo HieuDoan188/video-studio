@@ -12,9 +12,8 @@ post:
   - 'Sự tích Hồ Gươm: Rùa Vàng đòi lại thanh gươm báu'
   - Sự tích Hồ Gươm | Lưỡi gươm dưới sông, chuôi gươm trên cây đa
   - 'Sự tích Hồ Gươm: vì sao hồ có tên là Hoàn Kiếm?'
-  invite: Anh Lê Thận ba lần kéo lưới, lần nào cũng vớt lên đúng một thanh sắt. Chuôi gươm thì lại nằm tít trên
-    ngọn cây đa! Cả nhà cùng chú Tễu nghe lại truyền thuyết Sự tích Hồ Gươm, rồi tìm hiểu vì sao hồ có tên là Hoàn
-    Kiếm nhé!
+  invite: Anh Lê Thận ba lần kéo lưới, lần nào cũng vớt lên đúng một thanh sắt. Chuôi gươm thì lại nằm tít trên ngọn cây đa! Cả nhà cùng chú Tễu nghe lại truyền thuyết Sự tích Hồ Gươm, rồi tìm hiểu vì sao
+    hồ có tên là Hoàn Kiếm nhé!
   sources:
   - 'Truyền thuyết Sự tích Hồ Gươm: Cổng thông tin Chính phủ, "The legend of restored sword lake", 05/04/2010, https://thanglong.chinhphu.vn/english/the-legend-of-restored-sword-lake-110173.htm'
   - 'Văn bản Sự tích Hồ Gươm, Ngữ văn 6 tập 1 (Cánh diều); tóm tắt: VietJack, https://vietjack.com/soan-van-lop-6/tom-tat-su-tich-ho-guom.jsp'
@@ -93,8 +92,7 @@ log:
 bo: moi
 agent:
   tram: kich-ban
-  ab_test: Tập thử làm qua đội agent trong repo để so với cách làm bằng skill (Leo chọn 27/12/2026). Không phải
-    tập 23 chính thức.
+  ab_test: Tập thử làm qua đội agent trong repo để so với cách làm bằng skill (Leo chọn 27/12/2026). Không phải tập 23 chính thức.
 script:
   lint: 41 nhịp, ước 3.4 phút. 0 lỗi, 1 cảnh báo.
 voice:
@@ -103,8 +101,7 @@ voice:
   asr_flags:
   - '7065edb953: 1 chữ lệch, máy nghe: lưỡi dưới sông chua trên cây thế mà vừa như đo ni'
   - '7975137ba5: 1 chữ lệch, máy nghe: lê lợi lên làm vua một hôm vua cưỡi thuyền dạo chơi hồ giữa kinh thành'
-  - '9a70eccbaf: 1 chữ lệch, máy nghe: có gươm báo nghĩa quân càng đánh càng mạnh mười năm sau thì đuổi được giặc
-    về nước'
+  - '9a70eccbaf: 1 chữ lệch, máy nghe: có gươm báo nghĩa quân càng đánh càng mạnh mười năm sau thì đuổi được giặc về nước'
   - 'c88f657567: 2 chữ lệch, máy nghe: họ giô ta ngày này chắc đầy cá đây'
   - 'd57ab63347: 1 chữ lệch, máy nghe: ừ gươm của ta mà'
   - 'fa583fe5f5: 1 chữ lệch, máy nghe: kim báu này là để ông cứu nước xin ông nhận lấy'
@@ -131,3 +128,11 @@ check:
   items:
   - 'LỖI (youtube): chưa chọn mục dành cho trẻ em'
   - 'CẢNH BÁO (youtube_short): Short chưa có tiêu đề'
+ab:
+  Cách làm: repo, đội agent (B) so với skill ở dự án Video VN (A)
+  Thời gian từ lúc duyệt lời tới video: 'B: khoảng 18 phút (thu giọng 3,8 phút, viết cảnh khoảng 10 phút, dựng và đóng gói 6,7 phút). A: lượt 4h sáng tập 22 mất khoảng 57 phút'
+  Token: 'B: ước khoảng 150 nghìn cho lời, cảnh và soát (chưa đo chính xác). A: tập thử Trí khôn bằng skill khoảng 250 nghìn'
+  Độ dài: 'B: 2 phút 27 giây. A: các tập gần đây 3,5 tới 7 phút'
+  Hình: Cùng bộ vẽ tranh Đông Hồ, 1080p. B ít cảnh và ít nhân vật hơn, dùng chung một dáng người; A đổi chất liệu mỗi tập
+  Tiếng: Cùng mức âm lượng -15,1 LUFS. B có 8 câu máy nghe lệch chữ, cần nghe lại
+  Chưa bằng: Chưa có người nghe bằng tai; chưa có bài hát tập thể; cảnh còn đơn giản

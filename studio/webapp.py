@@ -236,7 +236,7 @@ async function loadPrev(d){
     (img.length?img:grid).forEach(i=>h+=`<img class="th" loading="lazy" alt="${esc(i)}" src="${raw(c,e,i)}">`);
     const nd=fs.find(f=>/noi-dung-dang\.md$/.test(f));
     if(fs.includes("post.json")){
-      const p=await (await fetch(raw(c,e,"post.json"))).json(); const y=p.youtube||p;
+      const p=await (await fetch(raw(c,e,"post.json"))).json(); const y=(p.targets&&p.targets.youtube)||p.youtube||p;
       const parts=[["Tiêu đề",(y.titles&&y.titles[0])||y.title],["Mô tả",y.description||y.desc],["Thẻ",Array.isArray(y.tags)?y.tags.join(", "):y.tags]].filter(x=>x[1]);
       h+=parts.map(([n,t],i)=>`<div class="row" style="align-items:center"><b style="flex:1">${esc(n)}</b><button class="btn e" data-a="copy" data-i="${i}">Chép</button></div><pre>${esc(t)}</pre>`).join("");
     }
