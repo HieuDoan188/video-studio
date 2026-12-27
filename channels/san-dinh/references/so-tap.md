@@ -4,24 +4,40 @@ Trước khi làm một tập, hỏi hoặc xem bản kế hoạch mới nhất 
 
 Trạng thái: `ý tưởng → đã kiểm chứng → dàn hồi duyệt → kịch bản duyệt → đã thu → đã dựng → đã giao → đã đăng`.
 
-## Sổ tập
-| Tập | Tên | Trạng thái | Ngày dự kiến | Chỗ gây cười | Mẩu hiểu biết | Còn phải kiểm |
-|---|---|---|---|---|---|---|
-| 1 | Đám cưới chuột | đã giao (v5 duyệt 22/12/2026) | | Biếu mèo; "ba tháng chưa tắm" | Giấy dó, điệp, màu tự nhiên | |
-| 7 | Gà với Lợn giành chỗ treo Tết | đã dựng (22/12/2026) | 6/2/2027 (mùng 1 Tết) | Lợn con chạy khỏi tranh | Tranh gà, tranh lợn Đông Hồ | Tên tranh, ý nghĩa: 2 nguồn |
-| 2 | Trí khôn của ta đây | ý tưởng | 2/1/2027 | Hổ giục anh nông dân về lấy trí khôn; trâu nín cười | Trâu không có răng cửa hàm trên; ruộng lúa nước | Tài liệu thú y. Đoạn đốt rơm kể nhẹ |
-| 3 | Trạng Lường cân voi | ý tưởng | 9/1 | Cân bé tí ướm chân voi; voi sợ thuyền | Thuyền nặng thì chìm sâu | Là giai thoại; sứ nhà Minh, không phải Thanh |
-| 4 | Quỷ ăn ngọn, người ăn gốc | ý tưởng | 16/1 | Quỷ hí hửng gánh về toàn lá, rạ | Lúa ở ngọn, khoai là rễ củ, ngô giữa thân; cây nêu | Thứ tự cây khác nhau giữa các bản |
-| 5 | Lang Liêu và nồi bánh | ý tưởng | 23/1 | Bánh gói méo, bung lá | Lá dong, cách gói bánh | "Theo truyền thuyết"; Lĩnh Nam chích quái |
-| 6 | Ông Táo lỡ chuyến cá chép | ý tưởng | 30/1 (23 tháng Chạp) | Bản tâu toàn chuyện vặt trong bếp | Tục tiễn ông Táo; thả cá không ném túi ni lông | Tránh tích chết trong lửa |
-| 8 | Cái trống đòi ăn cơm | ý tưởng | 13/2 | Mỗi người chữa trống một kiểu | Trống cơm, cơm nghiền chỉnh tiếng | Mới có Wikipedia; chưa chắc thì đổi tập |
-| 9 | Chú Tễu ở đâu ra? | ý tưởng | 20/2 (rằm tháng Giêng) | Tễu tưởng mình là hoàng tử | Bia 1121, gỗ sung, người đứng sau mành | Nghĩa tên "Tễu" |
-| 10 | Thằng Bờm có cái quạt mo | ý tưởng | 27/2 | Phú ông mang thứ ngày càng cồng kềnh; bụng Bờm réo | Mo cau | Nhiều cách hiểu, để ngỏ |
-| 11 | Cả làng nấu cơm cho Gióng | ý tưởng | 6/3 | Nồi nào ra cũng hết, áo may xong đã chật | Hội Gióng, UNESCO 2010; tre đằng ngà | Không có cảnh thương vong |
+## Sổ tập (soát lại 27/12/2026)
 
-Chủ kênh cập nhật: trạng thái thật của tập 2–6 và 8–20 (thư mục thumbnail đã có ảnh 20 tập, sổ này mới ghi 11).
+Nguồn thật: dự án Video VN (thư mục `chieu-chuyen/`, bảng tên trong `chieu-chuyen/thumbnail/nguon-dung/nhan.py`). Từ 26/12/2026 dự án đó tự làm **1 tập mỗi ngày lúc 4h sáng** và tự chọn chuyện, nên trước khi chọn tập mới phải xem tập mới nhất bên đó, không chỉ đọc bảng này.
 
-**Dự phòng:** Cóc kiện Trời (tháng 4–5), Trạng Quỳnh thi vẽ, Thầy đồ Cóc (mùa tựu trường), ngũ hổ Hàng Trống, mộc bản triều Nguyễn.
+| Tập | Tên | Chất liệu | Trạng thái |
+|---|---|---|---|
+| 1 | Đám cưới chuột |  | đã giao, v5 duyệt 22/12/2026 |
+| 2 | Trí khôn của ta đây |  | đã dựng ở Video VN; repo dựng lại bằng skill bản 2 ngày 27/12/2026, chưa đăng |
+| 3 | Trạng Lường cân voi |  | đã dựng ở Video VN, chưa đăng (bộ dựng phim không có trong dự án) |
+| 4 | Quỷ ăn ngọn, người ăn gốc |  | đã dựng ở Video VN, chưa đăng (bộ dựng phim không có trong dự án) |
+| 5 | Lang Liêu và nồi bánh |  | đã dựng ở Video VN, chưa đăng (bộ dựng phim không có trong dự án) |
+| 6 | Ông Táo |  | đã dựng ở Video VN, chưa đăng (bộ dựng phim không có trong dự án) |
+| 7 | Gà với Lợn giành chỗ | tranh Đông Hồ | đã dựng ở Video VN, chưa đăng |
+| 8 | Cái trống đòi ăn cơm | tranh Hàng Trống | đã dựng ở Video VN, chưa đăng |
+| 9 | Chú Tễu ở đâu ra? | rối nước | đã dựng ở Video VN, chưa đăng |
+| 10 | Thằng Bờm có cái quạt mo | chạm gỗ đình làng | đã dựng ở Video VN, chưa đăng |
+| 11 | Cả làng nấu cơm cho Gióng | tranh Kim Hoàng | đã dựng ở Video VN, chưa đăng |
+| 12 | Cóc kiện Trời | trống đồng Đông Sơn | đã dựng ở Video VN, chưa đăng |
+| 13 | Trạng Quỳnh thi vẽ | mực tàu, giấy dó | đã dựng ở Video VN, chưa đăng |
+| 14 | Mai An Tiêm, quả dưa lạ | gốm hoa lam | đã dựng ở Video VN, chưa đăng |
+| 15 | Lợn cưới áo mới | tranh làng Sình | đã dựng ở Video VN, chưa đăng |
+| 16 | Thầy đồ Cóc | tò he | đã dựng ở Video VN, chưa đăng |
+| 17 | Con Rồng cháu Tiên | tranh thêu | đã dựng ở Video VN, chưa đăng |
+| 18 | Ăn khế trả vàng | sơn mài thếp vàng | đã dựng ở Video VN, chưa đăng |
+| 19 | Cây tre trăm đốt | mây tre đan | đã dựng ở Video VN, chưa đăng |
+| 20 | Sơn Tinh, Thủy Tinh | mặt nạ giấy bồi | đã dựng ở Video VN, chưa đăng |
+| 21 | Đẽo cày giữa đường | khảm trai | đã dựng ở Video VN, chưa đăng |
+| 22 | Trạng Hiền xâu chỉ vỏ ốc | gốm hoa nâu | đã dựng ở Video VN, chưa đăng |
+
+**Tập kế tiếp là 23.** Mọi tên ở bảng trên đều đã làm: không đề xuất lại.
+
+Còn chưa làm (đề xuất, cần kiểm nguồn): Sự tích Hồ Gươm, Sọ Dừa, ngũ hổ Hàng Trống, mộc bản triều Nguyễn.
+
+
 
 ## Bảng chấm chủ đề
 Mỗi tiêu chí 1–3 điểm. Làm tích từ 15/21 trở lên; dưới 12 thì đưa vào dự phòng.

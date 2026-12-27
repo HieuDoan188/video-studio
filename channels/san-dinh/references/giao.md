@@ -1,5 +1,5 @@
-# Giao 5 file
-Mỗi tập mới, gửi cùng lúc **đúng 5 file**. Khi sửa video thì gửi lại cả 5: phụ đề luôn tạo lại theo mốc mới, video ngắn làm lại nếu đoạn trích đổi hình hoặc tiếng, thumbnail chỉ vẽ lại nếu tên tập, nhân vật hoặc chất liệu đổi:
+# Giao file
+Mặc định mỗi tập gửi **2 file: video và nội dung đăng YouTube** (Leo chốt). Thumbnail vẫn làm và để trong gói. Video ngắn dọc và .srt chỉ làm khi Leo gọi (Leo, 25/12/2026). Khi gọi đủ bộ thì gửi 5 file dưới đây. Khi sửa video thì gửi lại cả 5: phụ đề luôn tạo lại theo mốc mới, video ngắn làm lại nếu đoạn trích đổi hình hoặc tiếng, thumbnail chỉ vẽ lại nếu tên tập, nhân vật hoặc chất liệu đổi:
 
 1. **Video** `KeChuyenSanDinh_Tap<số>_<tên>.mp4`: bản `_gui` từ `build.sh`, đổi tên trước khi gửi. Bản sửa thì thêm `_v2`, `_v3` và nói rõ bản nào là mới nhất. Phim dài thì file nặng hơn là bình thường, không cắt chuyện để giảm dung lượng; nếu gửi không được thì hạ `-b:v`.
 2. **Nội dung đăng** `KeChuyenSanDinh_Tap<số>_noi-dung-dang.md`: chép dán được ngay, theo thứ tự:

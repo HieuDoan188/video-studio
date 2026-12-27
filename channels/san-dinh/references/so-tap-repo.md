@@ -1,5 +1,6 @@
-# Sổ tập Sân Đình trong repo (26/12/2026)
-- Tập 1 "Đám cưới chuột": bản v5 được duyệt hình và tiếng ngày 22/12/2026 (bộ cũ). Repo giữ film.py, music.py, lines.json làm mẫu vẽ.
-- Tập 7 "Gà với Lợn giành chỗ treo Tết" (4:01): chuẩn giọng, lời, dựng. Bộ dựng nằm ở dự án Kể Chuyện Sân Đình, chưa có trong repo.
-- Tập 2 "Trí khôn của ta đây": kịch bản thử bằng skill bản 2, soát 0 lỗi, ước 4,8 phút, có bảng duyệt; chờ Leo duyệt.
-- Kế hoạch tập 2–11 và điểm còn phải kiểm: references/so-tap.md (skill bản 2) và references/chu-de-cu.md.
+# Sổ tập Sân Đình trong repo (27/12/2026)
+Danh sách tập thật: `so-tap.md` (22 tập đã dựng ở dự án Video VN). Repo mới giữ:
+- Tập 1 "Đám cưới chuột": film.py, music.py, lines.json làm mẫu vẽ (bộ cũ).
+- Tập 2 "Trí khôn của ta đây": dựng lại bằng skill bản 2 trên GitHub Actions ngày 27/12/2026 để so với bản skill.
+- Tập 7, 8, 9: bộ dựng chép từ Video VN.
+Ngày 27/12/2026 repo lỡ viết lại kịch bản tập 3 "Trạng Lường cân voi" vì sổ cũ ghi tập 3 là "ý tưởng"; tập đó đã có, nên đã bỏ.
