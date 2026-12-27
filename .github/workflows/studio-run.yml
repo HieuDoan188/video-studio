@@ -29,6 +29,9 @@ jobs:
       - name: Cài ffmpeg và phông
         run: |
           sudo apt-get update -q && sudo apt-get install -yq ffmpeg fonts-noto-cjk fonts-dejavu-core
+          if [ "${{ inputs.channel }}" = mechacraft ]; then
+            sudo apt-get install -yq libegl1 libegl-mesa0 libgl1-mesa-dri libcairo2-dev pkg-config fonts-inter
+          fi
           if [ "${{ inputs.channel }}" = san-dinh ]; then
             sudo mkdir -p /usr/share/fonts/truetype/google-fonts/ofl/bitter /usr/share/fonts/opentype/noto
             F=/usr/share/fonts/truetype/google-fonts/ofl/bitter
@@ -57,6 +60,7 @@ jobs:
         run: |
           pip install -r requirements.txt
           if [ "${{ inputs.channel }}" = san-dinh ]; then pip install cairocffi opencv-python-headless scipy pyworld soundfile pyyaml; fi
+          if [ "${{ inputs.channel }}" = mechacraft ]; then pip install moderngl mapbox-earcut pycairo pillow numpy pyyaml; fi
           python -m studio setup "${{ inputs.channel }}"
       - name: Chạy quy trình
         run: python -m studio run "${{ inputs.channel }}" "${{ inputs.episode }}" --to "${{ inputs.to }}" --gs "${{ inputs.gs }}" ${{ inputs.force && '--force' || '' }}

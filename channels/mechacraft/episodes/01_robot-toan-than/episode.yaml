@@ -1,0 +1,23 @@
+id: 01_robot-toan-than
+title: 'Robot hình người cần bao nhiêu khớp? (series robot hình người, tập 1)'
+series: robot-hinh-nguoi
+ep_no: 1
+status: script
+name: MechaCraft_RB01_RobotToanThan
+script_approved: "Bản dựng của skill (rb-01, 26/12/2026), đưa vào repo để dựng lại trên GitHub và so chất lượng; Leo chưa duyệt đăng"
+engine: "bộ 3D của skill (templates/st, moderngl EGL) + robot-hinh-nguoi/robot.py"
+post:
+  titles:
+  - 'Robot hình người cần bao nhiêu khớp?'
+  summary: ''
+  chapters: ''
+  sources: []
+  pinned_comment: ''
+  hashtags: ['#MechaCraft', '#Robot', '#CoDienTu']
+  short_titles: []
+  short_desc: ''
+  params: {}
+files: {video_url: null, short_url: null, thumbnail_url: null}
+approved: null
+published: {}
+log: []

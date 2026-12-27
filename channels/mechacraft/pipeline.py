@@ -78,6 +78,9 @@ class Pipeline:
 
     # 4. giọng: VieNeu cho tập dài và Short
     def voice(self, ep, a):
+        if (ep.dir / "ma-dung").exists():          # tập dựng bằng bộ 3D của skill: render.sh lo cả giọng
+            media.run(["bash", "render.sh", "voice"], cwd=ep.dir, env=self._env(ep))
+            return
         for f, out in (("lines.json", "tts"), ("lines_short.json", "tts_short")):
             cmd = [self.py("vn"), HERE / "scripts/vieneu_tts.py", ep.dir / f, ep.dir / out]
             if getattr(a, "redo", None) and f == "lines.json":
@@ -95,7 +98,8 @@ class Pipeline:
     def _env(self, ep):
         return {**os.environ, "TIMING": str(ep.dir / "tts/timing.json"), "TIMING_SHORT": str(ep.dir / "tts_short/timing.json"),
                 "NARRATION": str(ep.dir / "tts/narration.wav"), "NARRATION_SHORT": str(ep.dir / "tts_short/narration.wav"),
-                "OUT": str(ep.out)}
+                "OUT": str(ep.out), "WORK": str(core.work_dir(self.ch.name) / ep.id),
+                "VN": str(self.env / "vn/bin/python"), "VQ": str(self.env / "vq/bin/python")}
 
     def draft(self, ep, a):
         ep.out.mkdir(exist_ok=True)
