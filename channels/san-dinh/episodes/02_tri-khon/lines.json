@@ -84,7 +84,7 @@
 "post": 0.6
 },
 {
-"k": "e1",
+"k": "be_a",
 "who": "E",
 "text": "Thế hổ có dám đi hỏi không hả chú?",
 "post": 1.0
@@ -150,7 +150,7 @@
 "post": 1.0
 },
 {
-"k": "e2",
+"k": "be_b",
 "who": "E",
 "text": "Thế bác về lấy trí khôn thật hả chú?",
 "post": 1.0
@@ -276,7 +276,7 @@
 "post": 0.8
 },
 {
-"k": "rutra",
+"k": "be_ket",
 "who": "E",
 "text": "Cháu biết rồi! Mình bé thì phải biết dùng cái đầu hả chú?",
 "post": 0.6
