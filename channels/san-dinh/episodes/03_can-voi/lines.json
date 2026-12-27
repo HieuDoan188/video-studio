@@ -1,0 +1,236 @@
+[
+{
+"k": "moc",
+"who": "H",
+"text": "Cân con voi này đi! Cân không được thì nước Nam các ông thua nhé!",
+"post": 0.5
+},
+{
+"k": "mocda",
+"who": "N",
+"text": "Dạ… cân thì cân ạ.",
+"post": 0.4
+},
+{
+"k": "chao",
+"who": "T",
+"text": "Ấy ấy, khoan đã nào! Bà con ơi, cả nhà ơi! Lại đây nghe Tễu kể từ đầu nhé!",
+"post": 0.6
+},
+{
+"k": "ten",
+"who": "T",
+"text": "Chuyện hôm nay tên là Trạng Lường cân voi!",
+"post": 1.0
+},
+{
+"k": "xua",
+"who": "T",
+"text": "Ngày xưa ở Nam Định có một ông trạng tên là Lương Thế Vinh.",
+"post": 0.5
+},
+{
+"k": "gioi",
+"who": "T",
+"text": "Từ bé ông đã mê tính toán. Cây cao quá không trèo được, ông đo cái bóng của nó!",
+"post": 3.0
+},
+{
+"k": "de0",
+"who": "D",
+"text": "Đo cái bóng mà ra cái cây! Tài thật!",
+"post": 0.7
+},
+{
+"k": "sach",
+"who": "T",
+"text": "Lớn lên ông đỗ trạng nguyên, đo gì tính gì cũng giỏi. Người ta gọi ông là Trạng Lường.",
+"post": 0.6
+},
+{
+"k": "be_a",
+"who": "E",
+"text": "Thế ông cân được cả voi không chú?",
+"post": 1.0
+},
+{
+"k": "su",
+"who": "T",
+"text": "Hỏi đúng chỗ rồi đấy! Chuyện kể rằng có một ông sứ nhà Minh sang nước ta.",
+"post": 0.5
+},
+{
+"k": "thu",
+"who": "H",
+"text": "Nghe nói nước Nam lắm người tài. Ta muốn thử một phen!",
+"post": 0.5
+},
+{
+"k": "chi",
+"who": "H",
+"text": "Đây! Con voi này nặng bao nhiêu? Cân cho ta xem nào!",
+"post": 2.8
+},
+{
+"k": "de1",
+"who": "D",
+"text": "Ối giời, cân voi thì lấy cái cân nào cho vừa!",
+"post": 0.6
+},
+{
+"k": "mang",
+"who": "T",
+"text": "Trạng Lường chẳng nói chẳng rằng, xách ra một cái cân bé tí.",
+"post": 0.5
+},
+{
+"k": "ccuoi",
+"who": "H",
+"text": "Ha ha! Cái cân bằng bàn tay mà đòi cân voi à? Một cái chân voi còn không đặt vừa!",
+"post": 3.1
+},
+{
+"k": "tung",
+"who": "N",
+"text": "Cân được ạ. Có điều phải cân từng phần một.",
+"post": 0.6
+},
+{
+"k": "xe",
+"who": "H",
+"text": "Từng phần một? Ông định xẻ con voi ra à?",
+"post": 2.4
+},
+{
+"k": "khong",
+"who": "N",
+"text": "Không ạ! Voi để nguyên. Ta chỉ cần một chiếc thuyền với một đống đá.",
+"post": 0.8
+},
+{
+"k": "be_b",
+"who": "E",
+"text": "Thuyền với đá thì cân voi kiểu gì hả chú?",
+"post": 1.0
+},
+{
+"k": "buoc1",
+"who": "T",
+"text": "Xem nhé! Trạng Lường cho dắt voi xuống một chiếc thuyền to đậu ở bến sông.",
+"post": 3.5
+},
+{
+"k": "vach",
+"who": "N",
+"text": "Nước lên tới đâu, khắc ngay một vạch ở mạn thuyền chỗ ấy!",
+"post": 0.5
+},
+{
+"k": "len",
+"who": "T",
+"text": "Rồi ông cho dắt voi lên bờ. Thuyền nhẹ đi, lại nổi lên cao.",
+"post": 0.5
+},
+{
+"k": "da",
+"who": "N",
+"text": "Bây giờ khuân đá xuống thuyền. Khi nào nước chạm đúng vạch thì dừng!",
+"post": 4.0
+},
+{
+"k": "them",
+"who": "D",
+"text": "Thêm hòn nữa! Thêm hòn nữa! Ấy ấy, đủ rồi!",
+"post": 0.6
+},
+{
+"k": "dung",
+"who": "T",
+"text": "Nước chạm đúng vạch. Thế là đống đá nặng đúng bằng con voi!",
+"post": 0.6
+},
+{
+"k": "can",
+"who": "N",
+"text": "Giờ ta cân từng hòn đá bằng cái cân bé này, rồi cộng lại.",
+"post": 3.5
+},
+{
+"k": "ra",
+"who": "N",
+"text": "Bẩm, con voi nặng đúng bằng chừng ấy đá ạ!",
+"post": 0.6
+},
+{
+"k": "phuc",
+"who": "H",
+"text": "Chà! Không cần cân to mà vẫn cân được voi. Nước Nam quả có người tài!",
+"post": 2.8
+},
+{
+"k": "nghia1",
+"who": "T",
+"text": "Chuyện cân voi này là giai thoại ông bà mình kể lại đấy.",
+"post": 0.6
+},
+{
+"k": "nghia2",
+"who": "T",
+"text": "Không có cái cân to thì nghĩ cách khác. Đúng là cái khó ló cái khôn!",
+"post": 0.6
+},
+{
+"k": "be1",
+"who": "E",
+"text": "Sao thuyền có voi lại chìm sâu hơn hả chú?",
+"post": 0.6
+},
+{
+"k": "nuoc",
+"who": "T",
+"text": "Vì nước luôn đẩy thuyền lên. Thuyền càng nặng thì phải chìm sâu hơn, nước mới đẩy lên đủ sức.",
+"post": 0.5
+},
+{
+"k": "bang",
+"who": "T",
+"text": "Cho nên voi hay đá chìm tới cùng một vạch thì nặng bằng nhau.",
+"post": 0.6
+},
+{
+"k": "be2",
+"who": "E",
+"text": "Thế ở nhà cháu thử được không chú?",
+"post": 0.5
+},
+{
+"k": "thunha",
+"who": "T",
+"text": "Được chứ! Thả cái bát nhựa vào chậu nước. Bỏ sỏi vào từng viên mà xem.",
+"post": 0.6
+},
+{
+"k": "be3",
+"who": "E",
+"text": "Bát là thuyền, sỏi là voi hả chú!",
+"post": 0.6
+},
+{
+"k": "vui",
+"who": "T",
+"text": "Phải! Một con voi bé tí tẹo thôi.",
+"post": 0.8
+},
+{
+"k": "be_ket",
+"who": "E",
+"text": "Cháu biết rồi! Gặp việc khó thì nghĩ cách khác hả chú?",
+"post": 0.6
+},
+{
+"k": "ket",
+"who": "T",
+"text": "Phải! Chịu nghĩ thì việc khó cũng thành dễ. Tễu xin chào cả nhà!",
+"post": 2.6
+}
+]

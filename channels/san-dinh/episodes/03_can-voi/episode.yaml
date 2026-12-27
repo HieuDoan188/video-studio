@@ -1,0 +1,59 @@
+id: 03_can-voi
+title: Trạng Lường cân voi
+tap: 3
+status: script
+bo: moi
+name: KeChuyenSanDinh_Tap3_TrangLuongCanVoi
+script_approved: null
+post:
+  titles: []
+  invite: ''
+  sources:
+  - 'Giai thoại cân voi, sứ nhà Minh thách đố: Từ Khôi, "Trạng Lường, trí tuệ tỏa bóng mấy trăm năm", Báo Đại Đoàn
+    Kết, 01/06/2017, https://daidoanket.vn/trang-luong-tri-tue-toa-bong-may-tram-nam-10072071.html'
+  - 'Lương Thế Vinh đỗ đầu khoa 1463 đời Lê Thánh Tông, soạn Đại thành toán pháp: Trúc Linh, Người Quan Sát, 04/08/2026,
+    https://nguoiquansat.vn/nguoi-viet-cuon-sach-giao-khoa-toan-dau-tien-cua-viet-nam-la-vi-trang-nguyen-loi-lac-ten-duoc-dat-cho-nhieu-truong-hoc-con-pho-tren-khap-ca-nuoc-308214.html'
+  - 'Năm sinh mất 1441–1496, quê Vụ Bản, Nam Định; năm đỗ ghi 1463 hoặc 1478: Wikipedia, "Lương Thế Vinh", https://en.wikipedia.org/wiki/L%C6%B0%C6%A1ng_Th%E1%BA%BF_Vinh'
+  tags: []
+  hashtags:
+  - '#KeChuyenSanDinh'
+  made_for_kids: null
+  short_title: ''
+  short_desc: ''
+  verified:
+  - y: Cân voi bằng thuyền và đá
+    muc: giai thoại dân gian, không phải chính sử
+    nguon: Đại Đoàn Kết 2017
+  - y: Lương Thế Vinh, đời Lê Thánh Tông, quê Nam Định
+    muc: chắc
+    nguon: Wikipedia; Người Quan Sát
+  - y: Năm đỗ trạng nguyên
+    muc: 'nguồn khác nhau (1463 hay 1478): không đọc trong lời'
+    nguon: Wikipedia
+  - y: Thuyền chở nặng chìm sâu hơn vì nước đẩy lên
+    muc: chắc (nguyên lý đẩy nổi)
+    nguon: kiến thức vật lý phổ thông
+files:
+  video_url: null
+  thumbnail_url: null
+  short_url: null
+approved: null
+published: {}
+log:
+- step: script
+  start: '2026-12-27T18:28:23+07:00'
+  sec: 0.0
+  ok: false
+- step: script
+  start: '2026-12-27T18:28:54+07:00'
+  sec: 0.1
+  ok: true
+- step: script
+  start: '2026-12-27T18:28:57+07:00'
+  sec: 0.1
+  ok: true
+agent:
+  tram: kich-ban
+  de_xuat: Tập kế tiếp chưa làm trong kế hoạch chủ đề (chu-de.md); chưa có số liệu trend vì thiếu khóa YouTube API
+script:
+  lint: 47 nhịp, ước 3.8 phút. 0 lỗi, 0 cảnh báo.

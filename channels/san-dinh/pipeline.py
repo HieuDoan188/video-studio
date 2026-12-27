@@ -32,7 +32,7 @@ class Pipeline:
 
     def _moi(self, ep) -> bool:
         """Tập dựng bằng bộ của skill bản 2: tập có canh.py riêng."""
-        return (ep.dir / "canh.py").exists()
+        return (ep.dir / "canh.py").exists() or ep.data.get("bo") == "moi"   # tập mới: thu giọng trước, viết canh.py sau
 
     def _w(self, ep) -> Path:
         """Thư mục làm việc của một tập: bộ dựng chung + file của tập, chép lại mỗi lần (không sửa bản gốc).
