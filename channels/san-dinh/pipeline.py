@@ -153,7 +153,7 @@ class Pipeline:
 
     # 5. nháp: lưới 24 khung từ film.py của tập
     def draft(self, ep, a):
-        if not (ep.dir / "film.py").exists():
+        if not self._moi(ep) and not (ep.dir / "film.py").exists():   # tập kiểu mới: film.py nằm trong bộ dựng, cảnh ở canh.py
             raise SystemExit("Tập chưa có film.py (viết cảnh theo references/dung.md).")
         dur = json.load(open(self._timing(ep)))["duration"]
         w = self._w(ep)
