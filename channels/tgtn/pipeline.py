@@ -173,7 +173,12 @@ class Pipeline:
         mus, vol = self.music(ep)
         name = ep.data.get("name") or f"{ep.id}_9x16"
         gs = getattr(a, "gs", None) or ep.data.get("render", {}).get("gs") or 1
-        env = {**os.environ, "CHROME": self.chrome(), "GS": str(gs), "WORK": str(w)}
+        env = {**os.environ, "CHROME": self.chrome(), "GS": str(gs), "WORK": str(w),
+               "PAR": os.environ.get("PAR", str(max(2, (os.cpu_count() or 2) - 1)))}
+        nar = ep.dir / "tts/narration.wav"
+        if not nar.exists() and ep.data.get("reference"):     # tập mẫu phong cách chỉ có mốc lời, không có giọng: lót im lặng
+            dur = json.load(open(ep.dir / "tts/timing.json"))["duration"]
+            media.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", "anullsrc=r=48000:cl=mono", "-t", f"{dur:.2f}", nar])
         for d in ("k",):
             shutil.rmtree(ep.dir / d, ignore_errors=True)
         media.run(["bash", w / ("fin2d.sh" if self.is2d(ep) else "fin2.sh"), ep.id, mus, str(vol), name], cwd=w, env=env)

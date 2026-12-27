@@ -12,7 +12,7 @@ while t<D-.05:
     t=n;i+=1
 P
 one(){ e=$1;i=$2;a=$3;b=$4; [ -s $e/k/$i.mp4 ] && exit 0; for r in 1 2; do node gl/run2.mjs $e video $a $b $e/k/t$i.mp4 30 > $e/k/$i.log 2>&1 && ffprobe -v error $e/k/t$i.mp4 && mv $e/k/t$i.mp4 $e/k/$i.mp4 && break; done; }
-export -f one; xargs -P2 -L1 bash -c 'one '$e' $0 $1 $2' < $e/k/list
+export -f one; xargs -P${PAR:-2} -L1 bash -c 'one '$e' $0 $1 $2' < $e/k/list
 n=$(wc -l < $e/k/list); [ $(ls $e/k/[0-9]*.mp4 | wc -l) = $n ] || { echo LOI $4 >> done.log; exit 1; }
 python3 mix.py $e $2 $3; ls $e/k/[0-9]*.mp4 | sed "s|$e/|file |" > $e/l.txt
 ffmpeg -y -v error -f concat -safe 0 -i $e/l.txt -i $e/mix.wav -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart $4.mp4
