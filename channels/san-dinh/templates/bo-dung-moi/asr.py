@@ -1,5 +1,5 @@
 import sherpa_onnx,numpy as np,soxr,re,glob,os
-D=os.path.expanduser('~/w/dl/asr/sherpa-onnx-zipformer-vi-int8-2025-04-20/')
+D=os.path.expanduser(os.environ.get('ASR_DIR','~/w/dl/asr/sherpa-onnx-zipformer-vi-int8-2025-04-20/'))
 def mk(): return sherpa_onnx.OfflineRecognizer.from_transducer(encoder=D+'encoder-epoch-12-avg-8.int8.onnx',decoder=D+'decoder-epoch-12-avg-8.onnx',joiner=D+'joiner-epoch-12-avg-8.int8.onnx',tokens=D+'tokens.txt',num_threads=2)
 R=None
 def nghe(x,sr):

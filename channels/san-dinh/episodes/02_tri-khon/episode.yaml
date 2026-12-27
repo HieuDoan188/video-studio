@@ -2,19 +2,46 @@ id: 02_tri-khon
 title: Trí khôn của ta đây
 tap: 2
 status: script
-name: KeChuyenSanDinh_Tap02_tri-khon
-script_approved: null
+name: KeChuyenSanDinh_Tap2_TriKhonCuaTaDay
+script_approved: 'Leo, 27/12/2026: duyệt kế hoạch dựng lại tập này bằng bộ của skill (cùng lời với bản skill Leo đã xem)'
 post:
-  titles: []
-  invite: ''
-  sources: []
-  tags: []
+  titles:
+  - 'Trí khôn của ta đây: hổ đòi xem trí khôn của bác nông dân'
+  - Trí khôn của ta đây | Chuyện kể vì sao hổ có vằn, trâu không răng trên
+  - 'Trí khôn của ta đây: chúa sơn lâm tự xin buộc vào gốc cây'
+  invite: Hổ là chúa sơn lâm, to khỏe, lông vàng óng, thế mà lại tò mò muốn xem "trí khôn" của bác nông dân bé nhỏ. Trí khôn ấy để ở nhà hay ở
+    đâu? Cả nhà cùng chú Tễu nghe lại chuyện cổ tích Trí khôn của ta đây, rồi tìm hiểu vì sao con trâu không có răng cửa hàm trên nhé!
+  sources:
+  - 'Truyện cổ tích "Trí khôn của ta đây", Mytour: https://mytour.vn/vi/blog/bai-viet/noi-dung-va-y-nghia-cua-cau-chuyen-co-tich-tri-khon-ta-o-day.html'
+  - '"Trâu, Cọp và Trí khôn con người", Diacritics (5/2011): https://diacritics.org/2011/05/trau-c%E1%BB%8Dp-va-tri-khon-con-ng%C6%B0%E1%BB%9Di-2/'
+  - 'Dental pad, Wikipedia: https://en.wikipedia.org/wiki/Dental_pad'
+  - 'Dental Care for Cows, Goats, and the Surprisingly Vicious Llama, PetMD (2/2015): https://www.petmd.com/blogs/thedailyvet/aobriendvm/2015/february/dental-care-cows-goats-and-surprisingly-vicious-llama-324'
+  tags:
+  - trí khôn của ta đây
+  - truyện cổ tích việt nam
+  - truyện cổ tích cho bé
+  - hổ và trâu
+  - sự tích con hổ có vằn
+  - vì sao trâu không có răng hàm trên
+  - chú tễu
+  - kể chuyện sân đình
+  - truyện dân gian
+  - tranh đông hồ
+  - hoạt hình việt nam
+  - truyện thiếu nhi
   hashtags:
   - '#KeChuyenSanDinh'
+  - '#TruyenCoTichVietNam'
+  - '#TriKhonCuaTaDay'
   made_for_kids: null
-  short_title: ''
-  short_desc: ''
-  verified: []
+  short_title: 'Hổ hỏi trâu: trí khôn là con gì, có ăn được không? 🐯 #KeChuyenSanDinh'
+  short_desc: Chúa sơn lâm tò mò về "trí khôn" của bác nông dân. Hổ có dám đi hỏi không? Nghe trọn chuyện Trí khôn của ta đây trên kênh Kể Chuyện
+    Sân Đình nhé!
+  verified:
+  - Tình tiết khớp 2 bản kể (Mytour, Diacritics)
+  - Bò, cừu, dê không có răng cửa hàm trên, có tấm đệm răng (Wikipedia, PetMD)
+  - 'Trâu cũng vậy: suy ra vì trâu là động vật nhai lại'
+  - 'Trâu ợ cỏ lên nhai lại: kiến thức phổ thông, nên kiểm thêm tài liệu thú y'
 files:
   video_url: null
   thumbnail_url: null
@@ -30,7 +57,6 @@ log:
   start: '2026-12-27T00:23:33+07:00'
   sec: 0.0
   ok: false
-note: Kịch bản thử bằng skill bản 2 (26/12/2026), soát 0 lỗi, ước 4,8 phút. Chờ Leo duyệt bảng và bộ dựng tập 7
-  để thu giọng.
+note: Dựng lại 27/12/2026 bằng bộ của skill bản 2 để so với bản skill.
 script:
   lint: 55 nhịp, ước 4.8 phút. 0 lỗi, 0 cảnh báo.

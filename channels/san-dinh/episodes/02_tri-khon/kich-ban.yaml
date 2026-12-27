@@ -32,7 +32,7 @@ hoi:
       - {k: dap1, who: U, text: "Người ta tuy nhỏ bé nhưng mà có trí khôn đấy.", post: 0.6, cam: trung}
       - {k: trikhon, who: H, text: "Trí khôn? Trí khôn là con gì? Có ăn được không?", post: 1.0, cam: can, cuoi: true}
       - {k: dap2, who: U, text: "Không biết thì ông cứ hỏi thẳng người ta ấy.", post: 0.6, cam: trung}
-      - {k: e1, who: E, text: "Thế hổ có dám đi hỏi không hả chú?", post: 1.0, cam: can}
+      - {k: be_a, who: E, text: "Thế hổ có dám đi hỏi không hả chú?", post: 1.0, cam: can}
   - id: h2
     ten: Hổ đòi xem trí khôn
     muon: Hổ muốn tận mắt xem cái trí khôn của người
@@ -53,7 +53,7 @@ hoi:
       - {k: buoc, im: 3.5, dien: "Bác lấy dây thừng quấn hổ vào gốc cây, vòng này vòng khác, hổ vẫn vênh mặt", sfx: [day], cam: toan}
       - {k: de2, who: D, text: "Ơ hay, hổ mà lại tự đứng yên cho người ta buộc à!", post: 0.8, cuoi: true}
       - {k: chat, who: H, text: "Buộc chặt thế này… ta có sợ gì đâu… hơi chật thôi.", post: 1.0, cam: can, cuoi: true}
-      - {k: e2, who: E, text: "Thế bác về lấy trí khôn thật hả chú?", post: 1.0, cam: can}
+      - {k: be_b, who: E, text: "Thế bác về lấy trí khôn thật hả chú?", post: 1.0, cam: can}
   - id: h3
     ten: Trí khôn của ta đây
     muon: Bác nông dân muốn giữ con trâu và thoát khỏi hổ
@@ -98,7 +98,7 @@ hoi:
     boi_canh: {nen: dinh, troi: vang}
     nhac: {giai: R, nhac_cu: ca, nhip: 90}
     nhip_dung:
-      - {k: rutra, who: E, text: "Cháu biết rồi! Mình bé thì phải biết dùng cái đầu hả chú?", post: 0.6, ket: true, cam: can}
+      - {k: be_ket, who: E, text: "Cháu biết rồi! Mình bé thì phải biết dùng cái đầu hả chú?", post: 0.6, ket: true, cam: can}
       - {k: ket, who: T, text: "Phải! Chịu nghĩ thì nhỏ cũng chẳng sợ to. Tễu xin chào cả nhà!", post: 2.6, cam: toan, chu: KỂ CHUYỆN SÂN ĐÌNH}
 mau_hieu_biet:
   chu_de: Trâu không có răng cửa hàm trên, có tấm đệm răng

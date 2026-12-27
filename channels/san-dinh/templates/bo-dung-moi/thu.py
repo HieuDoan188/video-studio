@@ -3,6 +3,7 @@ import os,json,hashlib,sys;os.environ['HF_HUB_DISABLE_XET']='1'
 from vieneu import Vieneu;import soundfile as sf,numpy as np,pyworld as pw,re
 from asr import nghe,ch
 SR=48000;V={'T':'Hải Đăng','D':'Ngọc Huyền','E':'E','H':'Adam bựa','N':'Xuân Vĩnh','U':'Thiện Minh'}
+if os.path.exists('giong.json'): V.update(json.load(open('giong.json')))   # vai riêng của tập
 def ma(l): return hashlib.md5((l['who']+V[l['who']]+l['text']).encode()).hexdigest()[:10]
 def am(w):
     """quy âm gần nhau của giọng Bắc về một, để không bắt lỗi oan"""
@@ -29,7 +30,8 @@ def gon(x):
     e=np.sqrt(np.convolve(x**2,np.ones(480)/480,'same'));z=np.where(e>.012*max(e.max(),.2))[0];return x[max(0,z[0]-1000):z[-1]+3500]
 if __name__=='__main__':
     m=Vieneu(threads=4);os.makedirs('take',exist_ok=True)
-    for k in 'E': m.add_voice(k,f'ref/{k}.wav',denoise=False)
+    for k in sorted({l['who'] for l in json.load(open('lines.json'))}):
+        if os.path.exists(f'ref/{k}.wav'): m.add_voice(k,f'ref/{k}.wav',denoise=False)
     for l in json.load(open('lines.json')):
         p='take/'+ma(l)
         if os.path.exists(p+'.json'):continue

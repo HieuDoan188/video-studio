@@ -19,7 +19,9 @@ from studio.lib import media
 
 HERE = Path(__file__).resolve().parent
 KIT = HERE / "templates/kit"
-TAP7 = HERE / "templates/tap7"          # bộ dựng chuẩn tập 7: thu.py, ghep.py, giong.py, ref/*.wav (chưa có)
+TAP7 = HERE / "templates/tap7"          # chỗ cũ của bộ tập 7 (không dùng nữa)
+BO = HERE / "templates/bo-dung-moi"     # bộ dựng của skill bản 2 (tập 2, 26/12/2026): thu.py, ghep.py, film.py, xuat.sh, ref/
+ASR = "sherpa-onnx-zipformer-vi-int8-2025-04-20"
 SC = HERE / "scripts"
 
 
@@ -28,11 +30,16 @@ class Pipeline:
         self.ch = ch
         self.work = core.work_dir(ch.name)
 
+    def _moi(self, ep) -> bool:
+        """Tập dựng bằng bộ của skill bản 2: tập có canh.py riêng."""
+        return (ep.dir / "canh.py").exists()
+
     def _w(self, ep) -> Path:
-        """Thư mục làm việc của một tập: bộ dựng chung + file của tập, chép lại mỗi lần (không sửa bản gốc)."""
+        """Thư mục làm việc của một tập: bộ dựng chung + file của tập, chép lại mỗi lần (không sửa bản gốc).
+        Thư mục take/ (các câu đã thu) giữ lại giữa các lần chạy."""
         w = self.work / ep.id
         w.mkdir(parents=True, exist_ok=True)
-        for src in [*KIT.iterdir(), *(TAP7.iterdir() if TAP7.exists() else [])]:
+        for src in ([*BO.iterdir()] if self._moi(ep) else [*KIT.iterdir(), *(TAP7.iterdir() if TAP7.exists() else [])]):
             (shutil.copytree(src, w / src.name, dirs_exist_ok=True) if src.is_dir() else shutil.copy(src, w / src.name))
         for f in ep.dir.iterdir():
             if f.is_file():
@@ -49,10 +56,14 @@ class Pipeline:
         if not (e / "vn/bin/python").exists():
             media.run(["python3", "-m", "venv", e / "vn"])
             media.run([e / "vn/bin/pip", "install", "-q", *self.ch.cfg["setup"]["vieneu"]])
+        asr = Path.home() / "w/dl/asr" / ASR
+        if not (asr / "tokens.txt").exists():
+            asr.parent.mkdir(parents=True, exist_ok=True)
+            media.run(["bash", "-c", f"curl -fsSL https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/{ASR}.tar.bz2 | tar xj -C {asr.parent}"])
         print("Sân Đình cần: pip install cairocffi opencv-python-headless scipy pyworld soundfile pillow pyyaml numpy; "
               "phông Bitter và Noto Serif CJK (xem .github/workflows/sandinh-render.yml).")
-        if not TAP7.exists():
-            print("CHƯA CÓ bộ dựng tập 7 ở templates/tap7/: bước giọng sẽ dừng.")
+        if not Path("/usr/share/fonts/truetype/google-fonts/ofl/bitter/Bitter800.ttf").exists():
+            print("Thiếu phông Bitter800.ttf (bản tĩnh của Bitter, độ đậm 800): xem workflow studio-run.yml.")
 
     def new(self, slug, title, group=None):
         nums = [int(d.name.split("_")[0]) for d in self.ch.episodes_dir.iterdir() if d.name.split("_")[0].isdigit()]
@@ -84,6 +95,8 @@ class Pipeline:
 
     # 4. giọng: chỉ chạy với bộ dựng tập 7
     def voice(self, ep, a):
+        if self._moi(ep):
+            return self._voice_moi(ep)
         if not (TAP7 / "thu.py").exists() and ep.data.get("sample_voice"):
             return self._voice_sample(ep)
         if not (TAP7 / "thu.py").exists():
@@ -100,6 +113,28 @@ class Pipeline:
         kb = ep.dir / "kich-ban.yaml"
         if kb.exists():
             media.run(["python3", SC / "dung_kich_ban.py", kb, "canh", ep.dir / "tts/timing.json"], cwd=ep.dir)
+
+    def _voice_moi(self, ep):
+        """Giọng theo skill bản 2: mỗi câu thu tới 5 lượt, máy nghe lại chọn lượt đúng chữ và có ngữ điệu, mốc chữ thật."""
+        if not ep.data.get("script_approved"):
+            raise SystemExit("Leo chưa duyệt bảng kịch bản (episode.yaml: script_approved).")
+        py = core.env_dir() / self.ch.name / "vn/bin/python"
+        if not py.exists():
+            raise SystemExit("Chưa cài venv giọng: python3 -m studio setup san-dinh")
+        w = self._w(ep)
+        env = {**os.environ, "HF_HUB_DISABLE_XET": "1"}
+        media.run([py, "giong.py"], cwd=w, env=env)      # giọng riêng (em bé...) là giọng tổng hợp, tạo lại, không để trong repo
+        media.run([py, "thu.py"], cwd=w, env=env)
+        media.run(["python3", "ghep.py"], cwd=w)
+        (ep.dir / "tts").mkdir(exist_ok=True)
+        shutil.copy(w / "timing.json", ep.dir / "tts/timing.json")
+        T = json.load(open(w / "timing.json"))
+        bad = []
+        for f in sorted((w / "take").glob("*.json")):
+            j = json.load(open(f))
+            if j.get("e"):
+                bad.append(f"{f.stem}: {j['e']} chữ lệch, máy nghe: {j.get('h', '')}")
+        ep.data["voice"] = {"duration": round(T["duration"], 1), "lines": len(T["lines"]), "asr_flags": bad[:20]}
 
     def _voice_sample(self, ep):
         """Bản mẫu khi chưa có bộ tập 7: giọng VieNeu có sẵn theo voices.yaml (sample_voices). Không để đăng."""
@@ -131,6 +166,8 @@ class Pipeline:
 
     # 6. dựng bản đầy đủ bằng build.sh (nhạc tự soạn music.py, hai nửa chạy song song)
     def render(self, ep, a):
+        if self._moi(ep):
+            return self._render_moi(ep)
         self._timing(ep)
         name = ep.data.get("name") or ep.id
         w = self._w(ep)
@@ -142,6 +179,36 @@ class Pipeline:
         info = media.probe(ep.out / f"{name}.mp4")
         info.update(media.loudness(ep.out / f"{name}.mp4"))
         ep.data["render"] = {"file": f"out/{name}.mp4", **info}
+
+    def _render_moi(self, ep):
+        """Dựng như skill: nhạc ngũ cung, 4 phần song song, rồi ảnh bìa, phụ đề, video ngắn dọc."""
+        self._timing(ep)
+        w = self._w(ep)
+        if not (w / "nar.raw").exists():
+            if not (w / "take").exists():
+                raise SystemExit("Chưa có các câu đã thu (take/): chạy bước giọng trước.")
+            media.run(["python3", "ghep.py"], cwd=w)
+        name = ep.data.get("name") or ep.id
+        media.run(["python3", "music.py"], cwd=w)
+        media.run(["bash", "xuat.sh", name], cwd=w)
+        ep.out.mkdir(exist_ok=True)
+        shutil.copy(w / f"{name}.mp4", ep.out / f"{name}.mp4")
+        shutil.copy(w / "mix.wav", ep.out / "mix.wav")
+        if (w / "thumb.py").exists():
+            media.run(["python3", "thumb.py"], cwd=w)
+            th = sorted(w.glob("*thumbnail.jpg"))
+            if th:
+                shutil.copy(th[0], ep.out / "thumbnail.jpg")
+        media.run(["python3", "srt.py", "timing.json", "phu-de.srt"], cwd=w)
+        shutil.copy(w / "phu-de.srt", ep.out / "phu-de.srt")
+        if (w / "ngan.sh").exists():
+            media.run(["bash", "ngan.sh"], cwd=w)
+            nd = sorted(w.glob("*ngan-doc.mp4"))
+            if nd:
+                shutil.copy(nd[0], ep.out / "ngan-doc.mp4")
+        info = media.probe(ep.out / f"{name}.mp4")
+        info.update(media.loudness(ep.out / f"{name}.mp4"))
+        ep.data["render"] = {"file": f"out/{name}.mp4", "engine": "skill bản 2 (bo-dung-moi)", **info}
 
     # 7. đóng gói 5 file
     def pack(self, ep, a):
@@ -166,8 +233,11 @@ class Pipeline:
         shutil.copy(video, pk / f"{base}.mp4")
         tm = self._timing(ep)
         L = json.load(open(tm))["lines"]
-        media.srt_from_cues([(l["start"], l["end"], l["text"]) for l in L], pk / f"{base}_phu-de.srt",
-                            end_limit=info["duration"])
+        if (ep.out / "phu-de.srt").exists():
+            shutil.copy(ep.out / "phu-de.srt", pk / f"{base}_phu-de.srt")
+        else:
+            media.srt_from_cues([(l["start"], l["end"], l["text"]) for l in L], pk / f"{base}_phu-de.srt",
+                                end_limit=info["duration"])
         for f, label in ((f"{base}_thumbnail.jpg", "thumbnail"), (f"{base}_ngan-doc.mp4", "video ngắn dọc")):
             src = ep.out / f.replace(base, "x").replace("x_", "")
             if src.exists():

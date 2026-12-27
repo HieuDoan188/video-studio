@@ -31,7 +31,10 @@ jobs:
           sudo apt-get update -q && sudo apt-get install -yq ffmpeg fonts-noto-cjk fonts-dejavu-core
           if [ "${{ inputs.channel }}" = san-dinh ]; then
             sudo mkdir -p /usr/share/fonts/truetype/google-fonts/ofl/bitter /usr/share/fonts/opentype/noto
-            sudo curl -fsSL -o "/usr/share/fonts/truetype/google-fonts/ofl/bitter/Bitter[wght].ttf" "https://github.com/google/fonts/raw/main/ofl/bitter/Bitter%5Bwght%5D.ttf"
+            F=/usr/share/fonts/truetype/google-fonts/ofl/bitter
+            sudo curl -fsSL -o "$F/Bitter[wght].ttf" "https://github.com/google/fonts/raw/main/ofl/bitter/Bitter%5Bwght%5D.ttf"
+            pip install -q fonttools && sudo env "PATH=$PATH" fonttools varLib.instancer "$F/Bitter[wght].ttf" wght=800 -o "$F/Bitter800.ttf"
+            ffmpeg -hide_banner -filters | grep -q rubberband && echo "ffmpeg có rubberband" || echo "ffmpeg KHÔNG có rubberband: ghep.py dùng atempo"
             [ -f /usr/share/fonts/opentype/noto/NotoSerifCJK-Bold.ttc ] || sudo ln -sf "$(fc-list | grep -m1 -o '/[^:]*NotoSerifCJK-Bold.ttc' || fc-list | grep -m1 -o '/[^:]*NotoSansCJK-Bold.ttc')" /usr/share/fonts/opentype/noto/NotoSerifCJK-Bold.ttc
           fi
       - name: Bộ nhớ đệm mô hình giọng và venv
@@ -39,12 +42,21 @@ jobs:
         with:
           path: |
             ~/.cache/huggingface
+            ~/w/dl
             ${{ github.workspace }}/../studio-env
           key: env-${{ inputs.channel }}-${{ hashFiles(format('channels/{0}/channel.yaml', inputs.channel)) }}
+      - name: Bộ nhớ đệm các câu đã thu của tập
+        uses: actions/cache@v4
+        with:
+          path: |
+            .work/${{ inputs.channel }}/${{ inputs.episode }}/take
+            .work/${{ inputs.channel }}/${{ inputs.episode }}/ref
+          key: take-${{ inputs.channel }}-${{ inputs.episode }}-${{ github.run_id }}
+          restore-keys: take-${{ inputs.channel }}-${{ inputs.episode }}-
       - name: Cài môi trường kênh
         run: |
           pip install -r requirements.txt
-          if [ "${{ inputs.channel }}" = san-dinh ]; then pip install cairocffi opencv-python-headless scipy pyworld soundfile; fi
+          if [ "${{ inputs.channel }}" = san-dinh ]; then pip install cairocffi opencv-python-headless scipy pyworld soundfile pyyaml; fi
           python -m studio setup "${{ inputs.channel }}"
       - name: Chạy quy trình
         run: python -m studio run "${{ inputs.channel }}" "${{ inputs.episode }}" --to "${{ inputs.to }}" --gs "${{ inputs.gs }}" ${{ inputs.force && '--force' || '' }}

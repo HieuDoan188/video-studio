@@ -1,11 +1,21 @@
 #!/bin/bash
-# Đưa bản xem trước nhẹ của một tập lên nhánh `previews` để soát nhanh (ảnh lưới, ảnh soát, bìa, video 480p, gói đăng .md).
+# Đưa bản xem trước của một tập lên nhánh `previews`: ảnh lưới, bìa, gói đăng, video 1080p (khổ gốc).
+# Nhánh chỉ giữ một commit (không lưu lịch sử) để không phình to.
 # bash push_preview.sh <kênh> <tập> <thư mục out>
 set -e; CH=$1; EP=$2; OUT=$3; [ -d "$OUT" ] || { echo "không có $OUT"; exit 0; }
-W=$(mktemp -d); git fetch -q origin previews 2>/dev/null && git worktree add -q "$W" origin/previews || { git worktree add -q --detach "$W"; (cd "$W" && git checkout -q --orphan previews && git rm -rqf . ); }
-D="$W/$CH/$EP"; rm -rf "$D"; mkdir -p "$D"
-cp "$OUT"/*.jpg "$OUT"/*.png "$D"/ 2>/dev/null || true
-cp "$OUT"/pack/*.md "$OUT"/pack/post.json "$D"/ 2>/dev/null || true
-for v in "$OUT"/*.mp4; do [ -f "$v" ] && ffmpeg -y -v error -i "$v" -vf "scale=-2:480" -c:v libx264 -crf 31 -preset veryfast -c:a aac -b:a 96k "$D/$(basename "${v%.mp4}")_480p.mp4"; done
-cd "$W"; git add -A; git -c user.name=studio-bot -c user.email=studio-bot@users.noreply.github.com commit -qm "xem trước $CH $EP" || exit 0
-for i in 1 2 3 4; do git push -q origin HEAD:previews && exit 0; sleep $((i*5)); git pull -q --rebase origin previews; done; exit 1
+STAGE=$(mktemp -d)
+cp "$OUT"/*.jpg "$OUT"/*.png "$OUT"/*.srt "$STAGE"/ 2>/dev/null || true
+cp "$OUT"/pack/*.md "$OUT"/pack/post.json "$STAGE"/ 2>/dev/null || true
+for v in "$OUT"/*.mp4; do
+  [ -f "$v" ] || continue; b=$(basename "${v%.mp4}")
+  if [ "$(stat -c%s "$v")" -lt 90000000 ]; then cp "$v" "$STAGE/$b.mp4"
+  else ffmpeg -y -v error -i "$v" -c:v libx264 -preset faster -b:v 3000k -maxrate 4500k -bufsize 9000k -pix_fmt yuv420p -c:a aac -b:a 160k -movflags +faststart "$STAGE/$b.mp4"; fi
+done
+for i in 1 2 3 4 5; do
+  W=$(mktemp -d)
+  if git fetch -q --depth 1 origin previews 2>/dev/null; then L=$(git rev-parse FETCH_HEAD); git worktree add -q --detach "$W" FETCH_HEAD
+  else L=""; git worktree add -q --detach "$W"; (cd "$W" && git rm -rqf . >/dev/null); fi
+  D="$W/$CH/$EP"; rm -rf "$D"; mkdir -p "$D"; cp "$STAGE"/* "$D"/ 2>/dev/null || true
+  (cd "$W" && git add -A && T=$(git write-tree) && C=$(git -c user.name=studio-bot -c user.email=studio-bot@users.noreply.github.com commit-tree "$T" -m "xem trước $CH $EP") && git push -q --force-with-lease="refs/heads/previews:$L" origin "$C:refs/heads/previews") && { git worktree remove --force "$W"; exit 0; }
+  git worktree remove --force "$W"; sleep $((i*7))
+done; exit 1
