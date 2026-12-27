@@ -6,6 +6,7 @@
   python3 -m studio setup <kênh>                  cài môi trường chạy của kênh (một lần mỗi máy)
   python3 -m studio script|voice|draft|render|pack <kênh> <tập> [tuỳ chọn]
   python3 -m studio run <kênh> <tập> --to pack    chạy nối các bước còn thiếu
+  python3 -m studio check <kênh> <tập>            tự soát SEO và thumbnail của gói đăng (out/pack/kiem-tra.md)
   python3 -m studio approve <kênh> <tập> --by "Leo" --note "..."   CHỈ khi Leo viết "duyệt" cho đúng tập đó
   python3 -m studio payload <kênh> <tập> <nền tảng>               JSON cho luồng đăng Zapier (cần đã duyệt)
   python3 -m studio published <kênh> <tập> <nền tảng> <link>      ghi lại link bài đã đăng
@@ -57,6 +58,14 @@ def _do(ch, ep, step, a):
     with ep.step(step, **({"gs": a.gs} if step == "render" and getattr(a, "gs", None) else {})):
         fn(ep, a)
     ep.advance(STEP_STATUS[step])
+    if step == "pack":                     # tự soát SEO và thumbnail ngay sau khi đóng gói; lỗi ghi vào tập, không dừng
+        from .lib import kiemtra
+        try:
+            r = kiemtra.run(ep)
+            ep.data["check"] = {"ok": r["ok"], "items": [f"{i['muc']} ({i['noi']}): {i['viec']}" for i in r["items"]]}
+            print("Tự soát:", "đạt" if r["ok"] else "có lỗi chặn duyệt", *ep.data["check"]["items"], sep="\n  ")
+        except SystemExit as e:
+            print("Tự soát bỏ qua:", e)
     ep.save()
 
 
@@ -89,6 +98,17 @@ def cmd_approve(a):
     ep.advance("approved")
     ep.save()
     print(f"Đã ghi duyệt cho {ep.id}.")
+
+
+def cmd_check(a):
+    from .lib import kiemtra
+    ep = core.Channel(a.channel).episode(a.episode)
+    r = kiemtra.run(ep)
+    for i in r["items"]:
+        print(f"{i['muc']:9} {i['noi']:14} {i['viec']}")
+    print("ĐẠT" if r["ok"] else "CÓ LỖI CHẶN DUYỆT")
+    if not r["ok"]:
+        sys.exit(2)
 
 
 def cmd_payload(a):
@@ -139,6 +159,7 @@ def main(argv=None):
     s.add_argument("--to", choices=STEP_ORDER, default="pack"); s.add_argument("--gs", type=float)
     s.add_argument("--redo"); s.add_argument("--n", type=int, default=24); s.add_argument("--force", action="store_true")
     s.set_defaults(f=cmd_run)
+    s = sp.add_parser("check"); s.add_argument("channel"); s.add_argument("episode"); s.set_defaults(f=cmd_check)
     s = sp.add_parser("approve"); s.add_argument("channel"); s.add_argument("episode")
     s.add_argument("--by", required=True); s.add_argument("--note", default="")
     s.add_argument("--force", action="store_true", help="ghi duyệt dù gói còn lỗi (chỉ khi Leo nói rõ)"); s.set_defaults(f=cmd_approve)
