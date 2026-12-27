@@ -125,7 +125,7 @@ class Pipeline:
         env = {**os.environ, "HF_HUB_DISABLE_XET": "1"}
         media.run([py, "giong.py"], cwd=w, env=env)      # giọng riêng (em bé...) là giọng tổng hợp, tạo lại, không để trong repo
         media.run([py, "thu.py"], cwd=w, env=env)
-        media.run(["python3", "ghep.py"], cwd=w)
+        media.run([py, "ghep.py"], cwd=w)          # ghep.py nhập thu.py (cần vieneu, pyworld) nên chạy trong venv giọng
         (ep.dir / "tts").mkdir(exist_ok=True)
         shutil.copy(w / "timing.json", ep.dir / "tts/timing.json")
         T = json.load(open(w / "timing.json"))
@@ -187,7 +187,7 @@ class Pipeline:
         if not (w / "nar.raw").exists():
             if not (w / "take").exists():
                 raise SystemExit("Chưa có các câu đã thu (take/): chạy bước giọng trước.")
-            media.run(["python3", "ghep.py"], cwd=w)
+            media.run([core.env_dir() / self.ch.name / "vn/bin/python", "ghep.py"], cwd=w)
         name = ep.data.get("name") or ep.id
         media.run(["python3", "music.py"], cwd=w)
         media.run(["bash", "xuat.sh", name], cwd=w)
