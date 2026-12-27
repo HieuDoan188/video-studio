@@ -1,0 +1,99 @@
+nguon: Dự án Video VN (chieu-chuyen/) và sổ tập references/so-tap.md, soát 27/12/2026
+lich:
+- noi: Video VN
+  viec: 1 tập mới mỗi ngày
+  gio: 4:00 sáng
+  trang_thai: đang chạy
+tap:
+- so: 1
+  ten: Đám cưới chuột
+  noi: Video VN
+  trang_thai: đã giao, đã duyệt
+- so: 2
+  ten: Trí khôn của ta đây
+  noi: Video VN
+  trang_thai: chờ duyệt, chưa đăng
+- so: 3
+  ten: Trạng Lường cân voi
+  noi: Video VN
+  trang_thai: chờ duyệt, chưa đăng
+- so: 4
+  ten: Quỷ ăn ngọn, người ăn gốc
+  noi: Video VN
+  trang_thai: chờ duyệt, chưa đăng
+- so: 5
+  ten: Lang Liêu và nồi bánh
+  noi: Video VN
+  trang_thai: chờ duyệt, chưa đăng
+- so: 6
+  ten: Ông Táo
+  noi: Video VN
+  trang_thai: chờ duyệt, chưa đăng
+- so: 7
+  ten: Gà với Lợn giành chỗ
+  noi: Video VN
+  trang_thai: chờ duyệt, chưa đăng
+- so: 8
+  ten: Cái trống đòi ăn cơm
+  noi: Video VN
+  trang_thai: chờ duyệt, chưa đăng
+- so: 9
+  ten: Chú Tễu ở đâu ra?
+  noi: Video VN
+  trang_thai: chờ duyệt, chưa đăng
+- so: 10
+  ten: Thằng Bờm có cái quạt mo
+  noi: Video VN
+  trang_thai: chờ duyệt, chưa đăng
+- so: 11
+  ten: Cả làng nấu cơm cho Gióng
+  noi: Video VN
+  trang_thai: chờ duyệt, chưa đăng
+- so: 12
+  ten: Cóc kiện Trời
+  noi: Video VN
+  trang_thai: chờ duyệt, chưa đăng
+- so: 13
+  ten: Trạng Quỳnh thi vẽ
+  noi: Video VN
+  trang_thai: chờ duyệt, chưa đăng
+- so: 14
+  ten: Mai An Tiêm, quả dưa lạ
+  noi: Video VN
+  trang_thai: chờ duyệt, chưa đăng
+- so: 15
+  ten: Lợn cưới áo mới
+  noi: Video VN
+  trang_thai: chờ duyệt, chưa đăng
+- so: 16
+  ten: Thầy đồ Cóc
+  noi: Video VN
+  trang_thai: chờ duyệt, chưa đăng
+- so: 17
+  ten: Con Rồng cháu Tiên
+  noi: Video VN
+  trang_thai: chờ duyệt, chưa đăng
+- so: 18
+  ten: Ăn khế trả vàng
+  noi: Video VN
+  trang_thai: chờ duyệt, chưa đăng
+- so: 19
+  ten: Cây tre trăm đốt
+  noi: Video VN
+  trang_thai: chờ duyệt, chưa đăng
+- so: 20
+  ten: Sơn Tinh, Thủy Tinh
+  noi: Video VN
+  trang_thai: chờ duyệt, chưa đăng
+- so: 21
+  ten: Đẽo cày giữa đường
+  noi: Video VN
+  trang_thai: chờ duyệt, chưa đăng
+- so: 22
+  ten: Trạng Hiền xâu chỉ vỏ ốc
+  noi: Video VN
+  trang_thai: chờ duyệt, chưa đăng
+- so: thử
+  ten: Sự tích Hồ Gươm
+  noi: repo (tập thử A/B)
+  trang_thai: đang dựng

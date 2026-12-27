@@ -1,0 +1,97 @@
+nguon: Dự án Mechanic và kênh mechacraft-optimize (các file danh-sach-tap.md), soát 27/12/2026
+lich:
+- noi: Mechanic
+  viec: Series robot, 1 tập mỗi ngày
+  gio: 4:00 sáng
+  trang_thai: đang tắt
+- noi: Mechanic
+  viec: Giải mã cơ cấu, mỗi thứ Bảy
+  gio: —
+  trang_thai: đã tắt
+tap:
+- so: Giải mã cơ cấu 1
+  ten: Bánh răng hành tinh
+  noi: Mechanic
+  trang_thai: đã đăng
+- so: Giải mã cơ cấu 2
+  ten: Hộp số tự động
+  noi: Mechanic
+  trang_thai: chờ duyệt
+- so: Giải mã cơ cấu 3
+  ten: Vi sai ô tô
+  noi: Mechanic
+  trang_thai: chờ duyệt
+- so: Tên lửa 1
+  ten: Mở bung Starship
+  noi: Mechanic
+  trang_thai: đã đăng
+- so: Tên lửa 2
+  ten: Động cơ RS-25
+  noi: Mechanic
+  trang_thai: đã lên lịch đăng
+- so: Tên lửa 3
+  ten: Bơm tua bin
+  noi: Mechanic
+  trang_thai: chờ duyệt
+- so: Tên lửa 4
+  ten: Raptor
+  noi: Mechanic
+  trang_thai: chờ duyệt
+- so: Tên lửa 5
+  ten: Vòi phun
+  noi: Mechanic
+  trang_thai: chờ duyệt
+- so: Tên lửa 6
+  ten: Bình chứa nhiên liệu
+  noi: Mechanic
+  trang_thai: chờ duyệt
+- so: Tên lửa 7
+  ten: Tách tầng
+  noi: Mechanic
+  trang_thai: chờ duyệt
+- so: Tên lửa 8
+  ten: Điều khiển hướng bay
+  noi: Mechanic
+  trang_thai: chờ duyệt
+- so: Tên lửa 9
+  ten: Tấm chắn nhiệt
+  noi: Mechanic
+  trang_thai: chờ duyệt
+- so: Tên lửa 10
+  ten: Hạ cánh và thu hồi
+  noi: Mechanic
+  trang_thai: chờ duyệt
+- so: Tên lửa 11
+  ten: Saturn V
+  noi: Mechanic
+  trang_thai: chờ duyệt
+- so: Robot 1
+  ten: Toàn thân robot hình người
+  noi: Mechanic
+  trang_thai: chờ duyệt
+- so: Short biến đổi 1
+  ten: Cơ cấu sin
+  noi: mechacraft-optimize
+  trang_thai: chờ duyệt
+- so: Short biến đổi 3
+  ten: Bánh răng thanh răng
+  noi: mechacraft-optimize
+  trang_thai: chờ duyệt
+- so: Short khớp nối 2
+  ten: Khớp cardan
+  noi: mechacraft-optimize
+  trang_thai: chờ duyệt
+- so: Short khớp nối 5
+  ten: Khớp Oldham
+  noi: mechacraft-optimize
+  trang_thai: chờ duyệt
+- so: Short cơ điện tử 1
+  ten: Cuộn hút solenoid
+  noi: mechacraft-optimize
+  trang_thai: chờ duyệt
+- so: Short cơ điện tử 2
+  ten: Rơ le điện từ
+  noi: mechacraft-optimize
+  trang_thai: chờ duyệt
+ke_tiep:
+- 'Robot hình người tập 2: Khớp xoay'

@@ -52,7 +52,16 @@ def snapshot() -> dict:
                         "approved": d.get("approved"), "published": d.get("published") or {}, "log": log[-8:],
                         "render": {k: v for k, v in rnd.items() if k in ("duration", "lufs", "width", "height", "gs")}
                         if "duration" in rnd else {k: {"duration": v.get("duration"), "lufs": v.get("lufs")} for k, v in rnd.items() if isinstance(v, dict)}})
-        chans.append({"id": name, "title": ch.cfg.get("title"), "aspect": ch.cfg.get("format", {}).get("aspect"),
+        cat = {}
+        cp = ch.dir / "catalog.yaml"
+        if cp.exists():
+            import yaml
+            cat = yaml.safe_load(cp.read_text(encoding="utf-8")) or {}
+        dx = core.ROOT / "agents" / "de-xuat" / f"{name}.md"
+        ab = [{"id": e.id, "title": e.data.get("title"), "ab": e.data.get("ab")} for e in ch.episodes() if e.data.get("ab")]
+        chans.append({"id": name, "title": ch.cfg.get("title"), "catalog": cat.get("tap") or [], "schedule": cat.get("lich") or [],
+                      "next": cat.get("ke_tiep") or [], "catalog_src": cat.get("nguon"), "ab": ab,
+                      "proposals": dx.read_text(encoding="utf-8")[:6000] if dx.exists() else "", "aspect": ch.cfg.get("format", {}).get("aspect"),
                       "platforms": ch.cfg.get("platforms", []), "gaps": ch.cfg.get("gaps") or [], "episodes": eps})
     return {"updated": core.now(), "repo": os.environ.get("GITHUB_REPOSITORY", "HieuDoan188/video-studio"),
             "stages": [[k, v] for k, v in STEP_VI.items()], "channels": chans}
@@ -151,7 +160,10 @@ function waits(c,e){
   return w;
 }
 function toast(h,ms){const t=$("toast");t.innerHTML=h;t.style.display="block";clearTimeout(t._t);t._t=setTimeout(()=>t.style.display="none",ms||6000)}
+const PREVIEW="__MODE__"==="preview";
+if(PREVIEW){document.getElementById("setb").style.display="none"}
 async function act(wf,inputs,fallback){
+  if(PREVIEW){toast("Đây là bản xem thử: nút chỉ chạy thật trong app trên GitHub Pages.");return}
   const tok=LS.g("vs-tok");
   if(!tok){location.href=fallback;return}
   try{
@@ -201,7 +213,12 @@ function render(){
   }else{
     const c=D.channels.find(x=>x.id===tab)||D.channels[0];
     const gaps=c.gaps.length?`<section class="card"><div class="k">Còn thiếu để kênh chạy đủ</div><ul class="c">${c.gaps.map(g=>`<li>${esc(g)}</li>`).join("")}</ul></section>`:"";
-    h=gaps+c.episodes.filter(e=>!e.reference).map(e=>card(c,e,false)).join("")+
+    const sch=c.schedule.length?`<section class="card"><div class="k">Lịch tự chạy ở dự án khác</div><table>${c.schedule.map(x=>`<tr><td>${esc(x.noi)}</td><td>${esc(x.viec)}</td><td>${esc(x.gio)}</td><td class="${x.trang_thai==="đang chạy"?"good":"n"}">${esc(x.trang_thai)}</td></tr>`).join("")}</table><p class="n">Repo không làm trùng các tập này.</p></section>`:"";
+    const nx=c.next.length?`<section class="card"><div class="k">Tập kế tiếp theo kế hoạch</div><ul class="c">${c.next.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></section>`:"";
+    const ab=c.ab.length?`<section class="card"><div class="k">So A/B: repo và skill</div>${c.ab.map(a=>`<div class="t">${esc(a.title)}</div><table>${Object.entries(a.ab).map(([k,v])=>`<tr><td>${esc(k)}</td><td>${esc(typeof v==="object"?JSON.stringify(v):v)}</td></tr>`).join("")}</table>`).join("")}</section>`:"";
+    const dx=c.proposals?`<details class="card"><summary>Đề xuất chủ đề của agent trend</summary><pre>${esc(c.proposals)}</pre><p class="n">Muốn làm đề xuất nào thì tạo tập mới ở cuối trang.</p></details>`:"";
+    const cat=c.catalog.length?`<details class="card"><summary>Danh mục tập đã làm (${c.catalog.length})</summary><table>${c.catalog.map(x=>`<tr><td>${esc(x.so)}</td><td>${esc(x.ten)}</td><td class="n">${esc(x.noi)}</td><td class="n">${esc(x.trang_thai)}</td></tr>`).join("")}</table><p class="n">${esc(c.catalog_src||"")}</p></details>`:"";
+    h=gaps+ab+c.episodes.filter(e=>!e.reference).map(e=>card(c,e,false)).join("")+nx+sch+cat+dx+
       `<details class="card"><summary>Tập mẫu và tập tham chiếu</summary>${c.episodes.filter(e=>e.reference).map(e=>card(c,e,false)).join("")||'<p class="n">Không có.</p>'}</details>`+
       `<section class="card"><div class="k">Tạo tập mới</div><form class="row" data-new="${esc(c.id)}"><input name="slug" placeholder="tên ngắn, vd su-tich-ho-guom" required pattern="[a-z0-9-]+" aria-label="Tên ngắn" style="flex:1 1 200px"><input name="title" placeholder="Tên tập" required aria-label="Tên tập" style="flex:1 1 200px"><button class="btn pri" type="submit">Tạo tập</button></form></section>`;
   }
@@ -262,6 +279,7 @@ def build(out_dir: Path) -> Path:
     data = snapshot()
     out_dir.mkdir(parents=True, exist_ok=True)
     js = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
-    (out_dir / "index.html").write_text(PAGE.replace("__SNAPSHOT__", js), encoding="utf-8")
+    page = PAGE.replace("__MODE__", os.environ.get("STUDIO_APP_MODE", "live"))
+    (out_dir / "index.html").write_text(page.replace("__SNAPSHOT__", js), encoding="utf-8")
     (out_dir / "data.json").write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
     return out_dir / "index.html"
