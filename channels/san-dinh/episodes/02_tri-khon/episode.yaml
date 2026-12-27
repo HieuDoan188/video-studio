@@ -1,7 +1,7 @@
 id: 02_tri-khon
 title: Trí khôn của ta đây
 tap: 2
-status: script
+status: voiced
 name: KeChuyenSanDinh_Tap2_TriKhonCuaTaDay
 script_approved: 'Leo, 27/12/2026: duyệt kế hoạch dựng lại tập này bằng bộ của skill (cùng lời với bản skill Leo
   đã xem)'
@@ -67,6 +67,25 @@ log:
   start: '2026-12-27T17:15:28+07:00'
   sec: 295.9
   ok: false
+- step: voice
+  start: '2026-12-27T17:24:42+07:00'
+  sec: 172.0
+  ok: true
+- step: draft
+  start: '2026-12-27T17:27:34+07:00'
+  sec: 0.0
+  ok: false
 note: Dựng lại 27/12/2026 bằng bộ của skill bản 2 để so với bản skill.
 script:
   lint: 55 nhịp, ước 4.8 phút. 0 lỗi, 0 cảnh báo.
+voice:
+  duration: 209.9
+  lines: 48
+  asr_flags:
+  - '35ed29ee11: 2 chữ lệch, máy nghe: ơ cái gì đây trí khôn của anh là dơ mà'
+  - '6906b18b69: 1 chữ lệch, máy nghe: bằng răng hàm to ở phía trong cả hai hàm lúc nằm nghỉ trâu còn nợ cỏ lên
+    nhai lại nữa cơ'
+  - 'a83333752a: 1 chữ lệch, máy nghe: dạ chỉ khôn thì tôi để ở nhà ạ'
+  - 'c52f8022e6: 1 chữ lệch, máy nghe: này châu ngươi to khỏe thế mà sao chịu cho người ta quất voi'
+  - 'd39f7272b8: 2 chữ lệch, máy nghe: dạ trí khôn của tôi á'
+  - 'e6645d9c09: 1 chữ lệch, máy nghe: ơ kìa con trâu to thế kia mà lại để cái người bé tý xay bảo à'
