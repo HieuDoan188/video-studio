@@ -55,7 +55,7 @@ class Pipeline:
         e = core.env_dir() / self.ch.name
         if not (e / "vn/bin/python").exists():
             media.run(["python3", "-m", "venv", e / "vn"])
-            media.run([e / "vn/bin/pip", "install", "-q", *self.ch.cfg["setup"]["vieneu"]])
+        media.run([e / "vn/bin/pip", "install", "-q", *self.ch.cfg["setup"]["vieneu"]])   # đã đủ thì pip bỏ qua nhanh
         asr = Path.home() / "w/dl/asr" / ASR
         if not (asr / "tokens.txt").exists():
             asr.parent.mkdir(parents=True, exist_ok=True)

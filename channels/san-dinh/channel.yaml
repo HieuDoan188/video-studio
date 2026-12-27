@@ -13,7 +13,7 @@ render_measured: "build.sh khoảng 6–8 phút cho gần 3 phút phim; bộ t�
 gaps:
   - "bộ thumbnail và bộ ngắn dọc dùng chung cho mọi tập (hiện mỗi tập tự viết thumb.py, ngan.sh như tập 2)"
 setup:
-  vieneu: ["vieneu==3.9.0", "tokenizers==0.22.2", "onnxruntime==1.22.1", "soundfile", "numpy", "sherpa-onnx", "soxr", "pyworld", "pyyaml"]
+  vieneu: ["vieneu==3.9.0", "tokenizers==0.22.2", "onnxruntime==1.22.1", "soundfile", "numpy", "sherpa-onnx", "soxr", "setuptools<81", "pyworld", "pyyaml"]
 post_common:
   series_line: "Kể Chuyện Sân Đình: chú Tễu kể chuyện dân gian, lịch sử, văn hoá Việt Nam cho cả nhà."
   note: "Truyện vui phỏng theo tích dân gian, lời thoại hư cấu, hình vẽ lại bằng mã theo phong cách tranh dân gian, giọng đọc tổng hợp AI, nhạc tự soạn."

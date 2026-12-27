@@ -1,9 +1,10 @@
 # Kênh TGTN (Thế giới tự nhiên): luật riêng
 
-Bản đầy đủ của luật nội dung: `references/skill-ban-9-goc.md` (skill video-khoa-hoc-moi-ngay bản 9, 26/12/2026).
+Luật nội dung đầy đủ nằm trong skill video-khoa-hoc-moi-ngay (bản 10, 27/12/2026; không chép vào repo công khai). Bản 9 cũ ở `references/skill-ban-9-goc.md`.
+**Bản 10:** dựng 2D bằng canvas (`templates/gl2/e2.js`, `gl/run2.mjs`, `fin2d.sh`). Chọn phong cách theo chủ đề: cắt giấy nhiều lớp là chính (`episodes/mau_cat_giay`), Đông Hồ cho cổ tích và Tết (`episodes/mau_dong_ho`), bản vẽ kỹ thuật cho công trình (`episodes/mau_ban_ve`). Pipeline tự chọn bộ dựng 2D khi `scene.js` import `/e2.js`.
 Chỉ đọc mục cần cho bước đang làm. Tóm tắt phải nhớ:
 
-- 9:16, 1080x1920, 30 hình/giây, phong cách mô hình giấy 3D (bản 9). Máy quay: toàn cảnh có hành động ngay khung đầu,
+- 9:16, 1080x1920, 30 hình/giây, phong cách theo bản 10 (2D; 3D bản 9 chỉ khi chủ kênh yêu cầu). Máy quay: toàn cảnh có hành động ngay khung đầu,
   tiến sát chi tiết quan trọng, vòng ra góc khác. Có nhân vật đang làm một việc. Mỗi tập một bối cảnh, bảng màu riêng.
 - Giây 5–20 không nhắc lại câu hỏi: có bằng chứng nhìn thấy và một phần câu trả lời trước giây 12.
   Câu hỏi bình luận và câu Follow gộp không quá 8 giây.

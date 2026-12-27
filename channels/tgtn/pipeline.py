@@ -82,7 +82,10 @@ class Pipeline:
             if item.name != "node_modules":
                 (shutil.copytree(item, w / "gl" / item.name, dirs_exist_ok=True) if item.is_dir()
                  else shutil.copy(item, w / "gl" / item.name))
-        for f in ("fin2.sh", "mix.py", "jobs.sh"):
+        (w / "gl2").mkdir(exist_ok=True)
+        for item in (HERE / "templates/gl2").iterdir():
+            shutil.copy(item, w / "gl2" / item.name)
+        for f in ("fin2.sh", "fin2d.sh", "mix.py", "jobs.sh"):
             shutil.copy(HERE / "templates" / f, w / f)
         links = {w / "gl/node_modules": self.env / "gl/node_modules", w / "sfx": self.env / "sfx", w / "music": HERE / "music"}
         for ep in self.ch.episodes_dir.iterdir():
@@ -96,6 +99,12 @@ class Pipeline:
             dst.symlink_to(src)
         return w
 
+    @staticmethod
+    def is2d(ep) -> bool:
+        """Bản 10: cảnh 2D vẽ bằng canvas (scene.js import /e2.js) dựng bằng run2.mjs + fin2d.sh; còn lại là 3D cũ."""
+        sc = ep.dir / "scene.js"
+        return sc.exists() and "/e2.js" in sc.read_text(encoding="utf-8")
+
     # ---------- tập mới ----------
     def new(self, slug, title, group=None):
         nums = [int(m.group(1)) for d in self.ch.episodes_dir.iterdir() if (m := re.match(r"(\d+)_", d.name))]
@@ -108,7 +117,8 @@ class Pipeline:
         lines = {"narrator": self.voices["narrator_default"], "cast": {}, "say": {},
                  "lines": [{"scene": 0, "text": "Câu mở: hiện tượng và câu hỏi.", "post": 0.2}]}
         (d / "lines.json").write_text(json.dumps(lines, ensure_ascii=False, indent=1), encoding="utf-8")
-        shutil.copy(self.ch.episodes_dir / "mau_my_chau/scene.js", d / "scene.js")
+        style = "mau_dong_ho" if str(group or "").upper() in ("CT", "TET") else "mau_cat_giay"   # bản vẽ kỹ thuật: tự đổi sang mau_ban_ve khi chủ đề là công trình
+        shutil.copy(self.ch.episodes_dir / style / "scene.js", d / "scene.js")   # bản 10: cắt giấy là kiểu chính
         return core.Episode(self.ch, d)
 
     # ---------- giọng ----------
@@ -135,7 +145,8 @@ class Pipeline:
         env = {**os.environ, "CHROME": self.chrome(), "GS": str(getattr(a, "gs", None) or 0.6)}
         st = ep.dir / "st"
         shutil.rmtree(st, ignore_errors=True)
-        media.run(["node", w / "gl/run.mjs", ep.id, "stills", "auto", str(getattr(a, "n", 24) or 24)], env=env)
+        runner = "gl/run2.mjs" if self.is2d(ep) else "gl/run.mjs"
+        media.run(["node", w / runner, ep.id, "stills", "auto", str(getattr(a, "n", 24) or 24)], env=env)
         ep.out.mkdir(exist_ok=True)
         media.contact_sheet(sorted(st.glob("*.jpg")), ep.out / "luoi.jpg")
         print("Ảnh ghép để soát:", ep.out / "luoi.jpg")
@@ -165,7 +176,7 @@ class Pipeline:
         env = {**os.environ, "CHROME": self.chrome(), "GS": str(gs), "WORK": str(w)}
         for d in ("k",):
             shutil.rmtree(ep.dir / d, ignore_errors=True)
-        media.run(["bash", w / "fin2.sh", ep.id, mus, str(vol), name], cwd=w, env=env)
+        media.run(["bash", w / ("fin2d.sh" if self.is2d(ep) else "fin2.sh"), ep.id, mus, str(vol), name], cwd=w, env=env)
         log = (w / "done.log").read_text() if (w / "done.log").exists() else ""
         if f"XONG {name} " not in log:
             raise SystemExit("Dựng lỗi, xem " + str(ep.dir / "k"))
@@ -178,7 +189,8 @@ class Pipeline:
             shutil.copy(ep.dir / "check.jpg", ep.out / "check.jpg")
         info = media.probe(ep.out / f"{name}.mp4")
         info.update(media.loudness(ep.out / f"{name}.mp4"))
-        ep.data["render"] = {"gs": gs, "file": f"out/{name}.mp4", **info}
+        ep.data["render"] = {"gs": gs, "engine": "2D canvas bản 10" if self.is2d(ep) else "3D Three.js bản 9",
+                             "file": f"out/{name}.mp4", **info}
         print("Đã dựng:", ep.out / f"{name}.mp4", info)
 
     # ---------- đóng gói ----------

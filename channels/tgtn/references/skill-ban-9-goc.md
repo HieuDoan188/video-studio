@@ -37,15 +37,13 @@ Ngôn ngữ: tiếng Việt. Người duyệt là tiến sĩ nông nghiệp, gi�
 - Chủ kênh đổi thứ tự hoặc chọn chủ đề khác thì theo chủ kênh.
 
 **Chủ kênh chốt**
-- Kế hoạch chủ đề nằm trong bảng https://claude.ai/artifact/CfhGfCLCTsNb5ih4hLu338 (đọc bằng công cụ Claude Docs): **P1** là nghịch lý cổ tích, điều hay nghe mà sai, kỳ tích Việt Nam; **P2** là chủ đề cũ chưa làm; **P3** là kỷ lục thế giới. Thứ tự làm theo quy tắc xen kẽ của bản 8 ở trên. Kỷ lục P3 có thể đổi, phải tra lại ngay trước khi làm.
+- Kế hoạch chủ đề nằm trong bảng kế hoạch riêng của chủ kênh (không để link trong repo công khai): **P1** là nghịch lý cổ tích, điều hay nghe mà sai, kỳ tích Việt Nam; **P2** là chủ đề cũ chưa làm; **P3** là kỷ lục thế giới. Thứ tự làm theo quy tắc xen kẽ của bản 8 ở trên. Kỷ lục P3 có thể đổi, phải tra lại ngay trước khi làm.
 - Dựng 3D cho mọi tập, theo phong cách bản 9.
 
-**Số liệu thật của kênh YouTube (đọc 25/12/2026, mẫu nhỏ, coi là gợi ý)**
-- Gần như toàn bộ lượt xem đến từ bảng tin Shorts, trung bình xem 52% video.
-- Đường giữ chân tập đám mây (1 phút 26 giây): 106% ở giây 4, còn 55% ở giây 21. Tức là mất một nửa trước khi câu trả lời đầu tiên xuất hiện. **Việc phải làm:** giây 5–20 không được là đoạn nhắc lại câu hỏi; phải có một bằng chứng nhìn thấy được và một phần câu trả lời trước giây 12.
-- Cùng tập đó, từ 86% tới 96% thời lượng (khoảng 9 giây, đoạn kêu gọi) người xem giảm từ 23% còn 9%. **Việc phải làm:** câu hỏi bình luận và câu Follow gộp lại không quá 8 giây, hình vẫn chuyển động và lộ thêm một chi tiết nhỏ.
-- Giữ chân cao nhất: "Hà Nội cùng vĩ độ Sahara, sao không thành sa mạc?" (104%, 79 giây) và "Tại sao cây có thể bơm nước lên hàng trăm mét?" (98%, 99 giây). Chủ đề Noel, tuần lộc và bông tuyết chỉ được 30–60%. Chủ đề có tên một nơi hay vật Việt Nam nên được ưu tiên.
-- Đọc lại số liệu mỗi tuần nếu Zapier có YouTube: `youtubeanalytics.googleapis.com/v2/reports`, chiều `video`, chỉ số `views,averageViewPercentage`; và chiều `elapsedVideoTimeRatio`, chỉ số `audienceWatchRatio`, lọc từng video. Chỉ đọc, không đăng, không sửa.
+**Bài học về giữ chân người xem (đã bỏ số liệu kênh khỏi repo công khai)**
+- Giây 5–20 không được là đoạn nhắc lại câu hỏi; phải có một bằng chứng nhìn thấy được và một phần câu trả lời trước giây 12.
+- Câu hỏi bình luận và câu Follow gộp lại không quá 8 giây, hình vẫn chuyển động và lộ thêm một chi tiết nhỏ.
+- Chủ đề có tên một nơi hay vật Việt Nam nên được ưu tiên.
 
 **Dựng 3D bằng Three.js (đường chính, thay mục 4)**
 1. `bash three_template/setup.sh <thư mục> <thư mục skill>` rồi làm theo mục 0c để cài giọng. Nhạc CC0 đặt vào `music/`.
