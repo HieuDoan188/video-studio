@@ -63,6 +63,10 @@ log:
   start: '2026-12-27T17:11:15+07:00'
   sec: 0.1
   ok: false
+- step: voice
+  start: '2026-12-27T17:15:28+07:00'
+  sec: 295.9
+  ok: false
 note: Dựng lại 27/12/2026 bằng bộ của skill bản 2 để so với bản skill.
 script:
   lint: 55 nhịp, ước 4.8 phút. 0 lỗi, 0 cảnh báo.
