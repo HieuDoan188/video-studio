@@ -1,6 +1,19 @@
 id: mau_cat_giay
-title: 'Mẫu cắt giấy nhiều lớp (tập 65, đủ lời) — kiểu CHÍNH bản 10'
-status: voiced
+title: Mẫu cắt giấy nhiều lớp (tập 65, đủ lời) — kiểu CHÍNH bản 10
+status: drafted
 reference: true
 style: cat_giay
 name: mau_cat_giay_9x16
+log:
+- step: draft
+  start: '2026-12-27T17:14:40+07:00'
+  sec: 38.9
+  ok: true
+- step: render
+  start: '2026-12-27T17:15:19+07:00'
+  gs: 1.0
+  sec: 1944.9
+  ok: false
+music:
+  synth: true
+  license: nhạc tự soạn bằng mã, không trích bài nào
