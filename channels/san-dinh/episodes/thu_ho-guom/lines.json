@@ -1,0 +1,212 @@
+[
+{
+"k": "moc",
+"who": "U",
+"text": "Bệ hạ ơi! Cho ta xin lại thanh gươm nào!",
+"post": 0.5
+},
+{
+"k": "mocda",
+"who": "H",
+"text": "Ơ… gươm của ta mà?",
+"post": 0.6
+},
+{
+"k": "chao",
+"who": "T",
+"text": "Ấy ấy, khoan đã! Bà con ơi, cả nhà ơi! Lại đây nghe Tễu kể từ đầu nhé!",
+"post": 0.6
+},
+{
+"k": "ten",
+"who": "T",
+"text": "Chuyện hôm nay tên là Sự tích Hồ Gươm!",
+"post": 1.0
+},
+{
+"k": "xua",
+"who": "T",
+"text": "Ngày xưa ở Thanh Hóa có một người đánh cá tên là Lê Thận.",
+"post": 0.5
+},
+{
+"k": "keo1",
+"who": "N",
+"text": "Hò dô ta! Mẻ này chắc đầy cá đây!",
+"post": 3.0
+},
+{
+"k": "vut1",
+"who": "N",
+"text": "Ơ hay, thanh sắt ở đâu ra thế này! Vứt!",
+"post": 0.7
+},
+{
+"k": "keo2",
+"who": "T",
+"text": "Anh quăng lưới chỗ khác. Kéo lên, lại đúng thanh sắt ấy!",
+"post": 0.6
+},
+{
+"k": "de1",
+"who": "D",
+"text": "Cá thì chẳng thấy, sắt cứ đòi vào lưới!",
+"post": 0.8
+},
+{
+"k": "keo3",
+"who": "T",
+"text": "Đến lần thứ ba vẫn thế. Anh Thận mới cầm lên soi kỹ.",
+"post": 3.0
+},
+{
+"k": "guom",
+"who": "N",
+"text": "Hóa ra là một lưỡi gươm! Mình mang về cất cái đã.",
+"post": 0.6
+},
+{
+"k": "be_a",
+"who": "E",
+"text": "Gươm mà không có chuôi thì cầm sao chú?",
+"post": 1.0
+},
+{
+"k": "nghia",
+"who": "T",
+"text": "Hỏi đúng chỗ rồi! Hồi ấy ông Lê Lợi đang dựng cờ đánh giặc. Anh Thận xin theo nghĩa quân.",
+"post": 0.5
+},
+{
+"k": "den",
+"who": "T",
+"text": "Một lần ông Lê Lợi ghé nhà anh Thận. Lưỡi gươm để xó nhà bỗng sáng rực lên.",
+"post": 2.3
+},
+{
+"k": "rung",
+"who": "T",
+"text": "Ít lâu sau ông Lê Lợi đi qua rừng. Trên ngọn cây đa có ánh sáng lạ.",
+"post": 0.5
+},
+{
+"k": "treo",
+"who": "H",
+"text": "Cái gì lấp lánh trên cành đa kia? Để ta trèo lên xem nào!",
+"post": 3.0
+},
+{
+"k": "mang",
+"who": "T",
+"text": "Ông mang chuôi gươm về. Anh Thận đem lưỡi gươm ra ướm thử.",
+"post": 0.5
+},
+{
+"k": "vua",
+"who": "N",
+"text": "Ối giời! Tra vào vừa khít luôn!",
+"post": 0.8
+},
+{
+"k": "de2",
+"who": "D",
+"text": "Lưỡi dưới sông, chuôi trên cây, thế mà vừa như đo ni!",
+"post": 0.8
+},
+{
+"k": "trao",
+"who": "N",
+"text": "Gươm báu này là để ông cứu nước. Xin ông nhận lấy.",
+"post": 0.6
+},
+{
+"k": "thang",
+"who": "T",
+"text": "Có gươm báu, nghĩa quân càng đánh càng mạnh. Mười năm sau thì đuổi được giặc về nước.",
+"post": 0.6
+},
+{
+"k": "be_b",
+"who": "E",
+"text": "Đuổi được giặc rồi thì gươm để làm gì chú?",
+"post": 1.0
+},
+{
+"k": "len",
+"who": "T",
+"text": "Lê Lợi lên làm vua. Một hôm vua cưỡi thuyền rồng dạo chơi hồ giữa kinh thành.",
+"post": 3.5
+},
+{
+"k": "cham",
+"who": "D",
+"text": "Rùa ơi nhanh lên một tí, cả thuyền đang chờ đấy!",
+"post": 0.8
+},
+{
+"k": "doi",
+"who": "U",
+"text": "Bệ hạ hoàn gươm lại cho Đức Long Quân!",
+"post": 0.6
+},
+{
+"k": "biet",
+"who": "H",
+"text": "Hóa ra gươm báu là của Đức Long Quân cho mượn. Đất nước yên rồi, ta xin trả!",
+"post": 3.6
+},
+{
+"k": "ten2",
+"who": "T",
+"text": "Từ đó hồ ấy có tên là hồ Hoàn Kiếm, cũng gọi là Hồ Gươm.",
+"post": 0.8
+},
+{
+"k": "tt",
+"who": "T",
+"text": "Đây là truyền thuyết, ông bà mình kể lại để nhớ công người xưa.",
+"post": 0.6
+},
+{
+"k": "be1",
+"who": "E",
+"text": "Hoàn Kiếm nghĩa là gì hả chú?",
+"post": 0.6
+},
+{
+"k": "hoan",
+"who": "T",
+"text": "Hoàn là trả lại, kiếm là gươm. Hoàn Kiếm là trả gươm đấy!",
+"post": 0.6
+},
+{
+"k": "thap",
+"who": "T",
+"text": "Giữa hồ có một gò đất nhỏ gọi là gò Rùa. Trên gò có một ngọn tháp xây từ hơn trăm năm trước.",
+"post": 0.6
+},
+{
+"k": "be2",
+"who": "E",
+"text": "Thế là Tháp Rùa hả chú!",
+"post": 0.7
+},
+{
+"k": "dung",
+"who": "T",
+"text": "Đúng rồi! Lần sau ra Hồ Gươm, cháu nhìn xem tháp có mấy tầng nhé.",
+"post": 0.6
+},
+{
+"k": "be_ket",
+"who": "E",
+"text": "Cháu biết rồi! Mượn của ai thì xong việc phải trả hả chú?",
+"post": 0.6
+},
+{
+"k": "ket",
+"who": "T",
+"text": "Phải! Mượn thì trả mới là người tử tế. Tễu xin chào cả nhà!",
+"post": 2.6
+}
+]

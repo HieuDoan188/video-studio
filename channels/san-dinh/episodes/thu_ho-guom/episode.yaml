@@ -1,0 +1,58 @@
+id: thu_ho-guom
+title: Sự tích Hồ Gươm (tập thử A/B)
+tap: thử
+status: script
+name: KeChuyenSanDinh_TapThu_SuTichHoGuom
+script_approved: null
+post:
+  titles: []
+  invite: ''
+  sources:
+  - 'Truyền thuyết Sự tích Hồ Gươm: Cổng thông tin Chính phủ, "The legend of restored sword lake", 05/04/2010, https://thanglong.chinhphu.vn/english/the-legend-of-restored-sword-lake-110173.htm'
+  - 'Văn bản Sự tích Hồ Gươm, Ngữ văn 6 tập 1 (Cánh diều); tóm tắt: VietJack, https://vietjack.com/soan-van-lop-6/tom-tat-su-tich-ho-guom.jsp'
+  - 'Tháp Rùa trên gò Rùa: Thái Lộc, Tuổi Trẻ, 30/07/2018, https://tuoitre.vn/thap-rua-goc-nhin-binh-yen-cua-ha-noi-20180730093535287.htm'
+  - 'Tháp Rùa xây năm 1886: Wikipedia, "Turtle Tower", https://en.wikipedia.org/wiki/Turtle_Tower'
+  tags: []
+  hashtags:
+  - '#KeChuyenSanDinh'
+  made_for_kids: null
+  short_title: ''
+  short_desc: ''
+  verified:
+  - y: Lê Thận kéo lưới 3 lần được lưỡi gươm; chuôi gươm trên cây đa; Rùa Vàng đòi gươm cho Long Quân
+    muc: truyền thuyết, các bản kể khớp nhau
+    nguon: Cổng TTĐT Chính phủ; SGK Ngữ văn 6
+  - y: Chữ Thuận Thiên trên lưỡi gươm
+    muc: có trong văn bản SGK; bản tiếng Anh của Cổng TTĐT không ghi
+    nguon: VietJack (tóm tắt SGK)
+  - y: Hoàn Kiếm nghĩa là trả gươm
+    muc: chắc
+    nguon: Cổng TTĐT Chính phủ (Restored Sword Lake)
+  - y: Tháp Rùa trên gò Rùa, xây hơn trăm năm trước
+    muc: chắc; năm xây ghi 1886 hoặc chung chung nửa sau thế kỷ 19
+    nguon: Wikipedia; Tuổi Trẻ
+  - y: Tên cũ của hồ
+    muc: 'nguồn khác nhau (Lục Thủy, Tả Vọng): không đọc'
+    nguon: Cổng TTĐT Chính phủ; VietJack
+files:
+  video_url: null
+  thumbnail_url: null
+  short_url: null
+approved: null
+published: {}
+log:
+- step: script
+  start: '2026-12-27T19:45:21+07:00'
+  sec: 0.3
+  ok: true
+- step: script
+  start: '2026-12-27T19:45:29+07:00'
+  sec: 0.2
+  ok: true
+bo: moi
+agent:
+  tram: kich-ban
+  ab_test: Tập thử làm qua đội agent trong repo để so với cách làm bằng skill (Leo chọn 27/12/2026). Không phải
+    tập 23 chính thức.
+script:
+  lint: 41 nhịp, ước 3.4 phút. 0 lỗi, 1 cảnh báo.

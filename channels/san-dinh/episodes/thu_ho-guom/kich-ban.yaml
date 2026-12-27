@@ -1,0 +1,305 @@
+tap: thử
+ten: Sự tích Hồ Gươm
+chat_lieu: tranh Đông Hồ
+vai:
+  N: LÊ THẬN
+  H: LÊ LỢI
+  U: RÙA VÀNG
+mau_hieu_biet:
+  chu_de: Hoàn Kiếm nghĩa là trả gươm; Tháp Rùa trên gò Rùa giữa hồ
+  vat_that:
+  - lưỡi gươm
+  - chuôi gươm
+  - cây đa
+  - gò Rùa
+  - Tháp Rùa
+  nguon:
+  - Cổng thông tin Chính phủ (thanglong.chinhphu.vn), "The legend of restored sword lake", 05/04/2010
+  - Tuổi Trẻ, Thái Lộc, "Tháp Rùa, góc nhìn bình yên của Hà Nội", 30/07/2018
+  - Wikipedia tiếng Anh, mục Turtle Tower (xây năm 1886)
+ghi_chu: Truyền thuyết. Không kể cảnh chém giết. Tên cũ của hồ các nguồn ghi khác nhau (Lục Thủy, Tả Vọng) nên không đọc. Năm xây tháp các nguồn ghi khác nhau nên
+  chỉ nói hơn trăm năm trước.
+hoi:
+- id: mo
+  ten: Mở sân đình
+  boi_canh:
+    nen: ho
+    troi: vang
+  nhac:
+    giai: T
+    nhac_cu: tranh
+    nhip: 78
+  nhip_dung:
+  - k: moc
+    who: U
+    text: Bệ hạ ơi! Cho ta xin lại thanh gươm nào!
+    post: 0.5
+    cam: trung
+    dien: Giữa hồ, một con rùa vàng to như cái nong ngoi lên, vươn cổ về phía thuyền rồng
+  - k: mocda
+    who: H
+    text: Ơ… gươm của ta mà?
+    post: 0.6
+    cam: can
+    dien: Vua giữ chặt chuôi gươm, mắt tròn xoe. Hình dừng ngay trước câu đáp
+  - k: chao
+    who: T
+    text: Ấy ấy, khoan đã! Bà con ơi, cả nhà ơi! Lại đây nghe Tễu kể từ đầu nhé!
+    post: 0.6
+    cam: toan
+  - k: ten
+    who: T
+    text: Chuyện hôm nay tên là Sự tích Hồ Gươm!
+    post: 1.0
+    cam: toan
+    chu: SỰ TÍCH HỒ GƯƠM
+- id: h1
+  ten: Mẻ lưới lạ
+  muon: Lê Thận muốn kéo được mẻ cá
+  tro_ngai: Lần nào lưới cũng chỉ vớt lên một thanh sắt
+  boi_canh:
+    nen: song
+    troi: ngoc
+  nhac:
+    giai: N
+    nhac_cu: sao
+    nhip: 80
+  nhip_dung:
+  - k: xua
+    who: T
+    text: Ngày xưa ở Thanh Hóa có một người đánh cá tên là Lê Thận.
+    post: 0.5
+    cam: toan
+    dien: Bến sông, anh Thận chống thuyền, quăng chài
+  - k: keo1
+    who: N
+    text: Hò dô ta! Mẻ này chắc đầy cá đây!
+    post: 0.5
+    cam: trung
+  - k: sat1
+    im: 2.5
+    dien: Lưới lên, không có con cá nào, chỉ có một thanh sắt đen sì
+    sfx:
+    - coc
+    cam: can
+    cuoi: true
+  - k: vut1
+    who: N
+    text: Ơ hay, thanh sắt ở đâu ra thế này! Vứt!
+    post: 0.7
+    cam: can
+    cuoi: true
+  - k: keo2
+    who: T
+    text: Anh quăng lưới chỗ khác. Kéo lên, lại đúng thanh sắt ấy!
+    post: 0.6
+    cam: trung
+  - k: de1
+    who: D
+    text: Cá thì chẳng thấy, sắt cứ đòi vào lưới!
+    post: 0.8
+    cuoi: true
+  - k: keo3
+    who: T
+    text: Đến lần thứ ba vẫn thế. Anh Thận mới cầm lên soi kỹ.
+    post: 0.5
+    cam: trung
+  - k: sang
+    im: 2.5
+    dien: Anh lau lớp bùn đi, thanh sắt sáng lóa, hiện rõ hai chữ khắc
+    sfx:
+    - ting
+    chu: THUẬN THIÊN
+    cam: can
+  - k: guom
+    who: N
+    text: Hóa ra là một lưỡi gươm! Mình mang về cất cái đã.
+    post: 0.6
+    cam: can
+  - k: be_a
+    who: E
+    text: Gươm mà không có chuôi thì cầm sao chú?
+    post: 1.0
+    cam: can
+- id: h2
+  ten: Chuôi gươm trên cây đa
+  muon: Lê Lợi muốn tìm người tài và vũ khí đánh giặc
+  tro_ngai: Lưỡi gươm và chuôi gươm mỗi thứ một nơi
+  boi_canh:
+    nen: rung
+    troi: nga
+  nhac:
+    giai: T
+    nhac_cu: tranh
+    nhip: 82
+  nhip_dung:
+  - k: nghia
+    who: T
+    text: Hỏi đúng chỗ rồi! Hồi ấy ông Lê Lợi đang dựng cờ đánh giặc. Anh Thận xin theo nghĩa quân.
+    post: 0.5
+    cam: trung
+  - k: den
+    who: T
+    text: Một lần ông Lê Lợi ghé nhà anh Thận. Lưỡi gươm để xó nhà bỗng sáng rực lên.
+    post: 0.5
+    cam: trung
+    dien: Góc nhà tối, lưỡi gươm tự phát sáng, gà trong chuồng giật mình
+  - k: ga
+    im: 1.8
+    dien: Con gà trống mổ thử vào ánh sáng, giật mình lùi lại
+    sfx:
+    - ga
+    cam: can
+    cuoi: true
+  - k: rung
+    who: T
+    text: Ít lâu sau ông Lê Lợi đi qua rừng. Trên ngọn cây đa có ánh sáng lạ.
+    post: 0.5
+    cam: toan
+  - k: treo
+    who: H
+    text: Cái gì lấp lánh trên cành đa kia? Để ta trèo lên xem nào!
+    post: 0.5
+    cam: trung
+    dien: Ông Lê Lợi trèo lên cây đa, khỉ trên cành ngó theo
+  - k: chuoi
+    im: 2.5
+    dien: Trên cành đa là một chuôi gươm nạm ngọc, sáng lấp lánh
+    sfx:
+    - ting
+    cam: can
+  - k: mang
+    who: T
+    text: Ông mang chuôi gươm về. Anh Thận đem lưỡi gươm ra ướm thử.
+    post: 0.5
+    cam: trung
+  - k: vua
+    who: N
+    text: Ối giời! Tra vào vừa khít luôn!
+    post: 0.8
+    cam: can
+    cuoi: true
+  - k: de2
+    who: D
+    text: Lưỡi dưới sông, chuôi trên cây, thế mà vừa như đo ni!
+    post: 0.8
+    cuoi: true
+  - k: trao
+    who: N
+    text: Gươm báu này là để ông cứu nước. Xin ông nhận lấy.
+    post: 0.6
+    cam: trung
+  - k: thang
+    who: T
+    text: Có gươm báu, nghĩa quân càng đánh càng mạnh. Mười năm sau thì đuổi được giặc về nước.
+    post: 0.6
+    cam: toan
+    dien: Cờ nghĩa quân bay trên đồi, dân làng gánh gạo tiếp quân
+  - k: be_b
+    who: E
+    text: Đuổi được giặc rồi thì gươm để làm gì chú?
+    post: 1.0
+    cam: can
+- id: h3
+  ten: Rùa Vàng đòi gươm
+  muon: Vua muốn dạo hồ mừng đất nước bình yên
+  tro_ngai: Rùa Vàng nổi lên đòi lại thanh gươm báu
+  boi_canh:
+    nen: ho
+    troi: vang
+  nhac:
+    giai: N
+    nhac_cu: sao
+    nhip: 76
+  nhip_dung:
+  - k: len
+    who: T
+    text: Lê Lợi lên làm vua. Một hôm vua cưỡi thuyền rồng dạo chơi hồ giữa kinh thành.
+    post: 0.5
+    cam: toan
+  - k: noi
+    im: 3.0
+    dien: Mặt hồ gợn sóng, một con rùa vàng rất to từ từ nổi lên, chậm ơi là chậm
+    sfx:
+    - nuoc
+    cam: toan
+  - k: cham
+    who: D
+    text: Rùa ơi nhanh lên một tí, cả thuyền đang chờ đấy!
+    post: 0.8
+    cuoi: true
+  - k: doi
+    who: U
+    text: Bệ hạ hoàn gươm lại cho Đức Long Quân!
+    post: 0.6
+    cam: can
+  - k: biet
+    who: H
+    text: Hóa ra gươm báu là của Đức Long Quân cho mượn. Đất nước yên rồi, ta xin trả!
+    post: 0.6
+    cam: trung
+  - k: bay
+    im: 3.0
+    dien: Vua nâng gươm lên. Thanh gươm bay khỏi tay, rùa đớp lấy rồi lặn xuống, ánh sáng còn le lói dưới nước
+    sfx:
+    - nuoc
+    cam: can
+  - k: ten2
+    who: T
+    text: Từ đó hồ ấy có tên là hồ Hoàn Kiếm, cũng gọi là Hồ Gươm.
+    post: 0.8
+    cam: toan
+    chu: HỒ HOÀN KIẾM
+- id: ket
+  ten: Hiểu thêm và kết
+  boi_canh:
+    nen: san_dinh
+    troi: vang
+  nhac:
+    giai: T
+    nhac_cu: tranh
+    nhip: 78
+  nhip_dung:
+  - k: tt
+    who: T
+    text: Đây là truyền thuyết, ông bà mình kể lại để nhớ công người xưa.
+    post: 0.6
+    cam: toan
+  - k: be1
+    who: E
+    text: Hoàn Kiếm nghĩa là gì hả chú?
+    post: 0.6
+    cam: can
+  - k: hoan
+    who: T
+    text: Hoàn là trả lại, kiếm là gươm. Hoàn Kiếm là trả gươm đấy!
+    post: 0.6
+    cam: trung
+    chu: HOÀN = TRẢ · KIẾM = GƯƠM
+  - k: thap
+    who: T
+    text: Giữa hồ có một gò đất nhỏ gọi là gò Rùa. Trên gò có một ngọn tháp xây từ hơn trăm năm trước.
+    post: 0.6
+    cam: toan
+  - k: be2
+    who: E
+    text: Thế là Tháp Rùa hả chú!
+    post: 0.7
+    cam: can
+    cuoi: true
+  - k: dung
+    who: T
+    text: Đúng rồi! Lần sau ra Hồ Gươm, cháu nhìn xem tháp có mấy tầng nhé.
+    post: 0.6
+    cam: trung
+  - k: be_ket
+    who: E
+    text: Cháu biết rồi! Mượn của ai thì xong việc phải trả hả chú?
+    post: 0.6
+    cam: can
+    ket: true
+  - k: ket
+    who: T
+    text: Phải! Mượn thì trả mới là người tử tế. Tễu xin chào cả nhà!
+    post: 2.6
+    cam: toan
