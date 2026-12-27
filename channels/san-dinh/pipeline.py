@@ -157,6 +157,8 @@ class Pipeline:
             raise SystemExit("Tập chưa có film.py (viết cảnh theo references/dung.md).")
         dur = json.load(open(self._timing(ep)))["duration"]
         w = self._w(ep)
+        if not (w / "timing.json").exists():
+            shutil.copy(self._timing(ep), w / "timing.json")
         n = getattr(a, "n", 24) or 24
         ts = [f"{0.5 + i * (dur - 1) / (n - 1):.1f}" for i in range(n)]
         media.run(["python3", "film.py", "s", "luoi.jpg", *ts], cwd=w)
