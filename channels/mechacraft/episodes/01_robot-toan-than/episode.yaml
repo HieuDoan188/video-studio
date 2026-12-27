@@ -1,23 +1,54 @@
 id: 01_robot-toan-than
-title: 'Robot hình người cần bao nhiêu khớp? (series robot hình người, tập 1)'
+title: Robot hình người cần bao nhiêu khớp? (series robot hình người, tập 1)
 series: robot-hinh-nguoi
 ep_no: 1
-status: script
+status: rendered
 name: MechaCraft_RB01_RobotToanThan
-script_approved: "Bản dựng của skill (rb-01, 26/12/2026), đưa vào repo để dựng lại trên GitHub và so chất lượng; Leo chưa duyệt đăng"
-engine: "bộ 3D của skill (templates/st, moderngl EGL) + robot-hinh-nguoi/robot.py"
+script_approved: Bản dựng của skill (rb-01, 26/12/2026), đưa vào repo để dựng lại trên GitHub và so chất lượng;
+  Leo chưa duyệt đăng
+engine: bộ 3D của skill (templates/st, moderngl EGL) + robot-hinh-nguoi/robot.py
 post:
   titles:
-  - 'Robot hình người cần bao nhiêu khớp?'
+  - Robot hình người cần bao nhiêu khớp?
   summary: ''
   chapters: ''
   sources: []
   pinned_comment: ''
-  hashtags: ['#MechaCraft', '#Robot', '#CoDienTu']
+  hashtags:
+  - '#MechaCraft'
+  - '#Robot'
+  - '#CoDienTu'
   short_titles: []
   short_desc: ''
   params: {}
-files: {video_url: null, short_url: null, thumbnail_url: null}
+files:
+  video_url: null
+  short_url: null
+  thumbnail_url: null
 approved: null
 published: {}
-log: []
+log:
+- step: voice
+  start: '2026-12-27T17:29:53+07:00'
+  sec: 2440.3
+  ok: true
+- step: draft
+  start: '2026-12-27T18:10:33+07:00'
+  sec: 14.9
+  ok: true
+- step: render
+  start: '2026-12-27T18:10:48+07:00'
+  gs: 1.0
+  sec: 4465.9
+  ok: true
+render:
+  long:
+    duration: 320.033333
+    size_mb: 157.67
+    width: 1920
+    height: 1080
+    fps: 30.0
+    vcodec: h264
+    acodec: aac
+    lufs: -16.8
+    true_peak: -4.1
