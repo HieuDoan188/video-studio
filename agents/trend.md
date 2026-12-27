@@ -1,0 +1,10 @@
+# Agent săn trend
+
+Mục tiêu: mỗi kênh có 3–5 đề xuất tập mới, đã chấm, trong `agents/de-xuat/<kênh>.md`.
+
+1. Đọc số liệu mới nhất `agents/trend/<ngày>.json` (do `trend.yml` lấy từ YouTube Data API: video nổi bật 7 ngày qua theo từ khóa của kênh, lượt xem/ngày). Không có file (chưa có khóa): bỏ qua bước này, ghi "chưa có số liệu trend".
+2. Đọc kế hoạch chủ đề của kênh (skill của kênh: Sân Đình `chu-de.md`, TGTN hàng đợi trong nhật ký, MechaCraft danh sách series) và `python3 -m studio status <kênh>` để biết tập nào đã làm.
+3. Ghép: ưu tiên tập kế tiếp trong kế hoạch; đẩy lên trước một chủ đề khi số liệu cho thấy từ khóa đó đang lên (lượt xem/ngày gấp đôi trung vị của kênh cùng chủ đề) và chủ đề hợp kênh.
+4. Mỗi đề xuất ghi: tên, vì sao (số liệu hoặc lịch), mẩu hiểu biết, điểm còn phải kiểm, 2 nguồn đã mở đọc.
+5. Tự soát: không trùng tập đã làm; mỗi con số có nguồn; dịp lễ đúng ngày.
+Không đăng, không tạo tập; chỉ đề xuất. Leo hoặc agent điều phối chọn.

@@ -1,0 +1,22 @@
+name: Săn trend (số liệu YouTube)
+on:
+  schedule: [{cron: "0 22 * * *"}]   # 5:00 sáng giờ Việt Nam, trước lịch điều phối 6:00
+  workflow_dispatch: {}
+permissions:
+  contents: write
+jobs:
+  trend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q pyyaml
+      - name: Lấy số liệu
+        env: {YOUTUBE_API_KEY: "${{ secrets.YOUTUBE_API_KEY }}"}
+        run: python -m studio.agents.trend 7
+      - name: Lưu vào repo
+        run: |
+          git config user.name "studio-bot"; git config user.email "studio-bot@users.noreply.github.com"
+          git add agents/trend || true
+          git diff --cached --quiet || (git commit -m "trend: số liệu $(date -u +%F)" && git pull --rebase -q && git push)

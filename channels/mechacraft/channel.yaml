@@ -22,3 +22,4 @@ post_common:
   series_line: "MechaCraft: giải mã cách máy móc vận hành, từ nguyên lý tới lý do thiết kế."
   ai_note: "Hình là mô phỏng dựng bằng mã, không phải cảnh quay thật. Giọng đọc tổng hợp AI."
   hashtags: ["#MechaCraft", "#CoKhi", "#CoDienTu"]
+trend_keywords: ["cơ khí", "robot hình người", "động cơ hoạt động như thế nào", "how it works engineering"]   # agent săn trend (studio/agents/trend.py)

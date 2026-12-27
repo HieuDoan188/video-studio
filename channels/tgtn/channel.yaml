@@ -20,3 +20,4 @@ setup:
 post_common:
   series_line: "Kênh Thế giới tự nhiên: mỗi ngày một câu hỏi khoa học, có nguồn kiểm chứng. Theo dõi kênh để cùng tò mò nhé!"
   ai_note: "Video có giọng đọc tổng hợp (VieNeu-TTS) và hình vẽ bằng mã lập trình. Lời thoại nhân vật là hư cấu."
+trend_keywords: ["khám phá khoa học", "tại sao", "sự thật thú vị", "kỷ lục thế giới"]   # agent săn trend (studio/agents/trend.py)

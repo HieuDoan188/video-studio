@@ -17,3 +17,4 @@ setup:
 post_common:
   series_line: "Kể Chuyện Sân Đình: chú Tễu kể chuyện dân gian, lịch sử, văn hoá Việt Nam cho cả nhà."
   note: "Truyện vui phỏng theo tích dân gian, lời thoại hư cấu, hình vẽ lại bằng mã theo phong cách tranh dân gian, giọng đọc tổng hợp AI, nhạc tự soạn."
+trend_keywords: ["truyện cổ tích việt nam", "truyện cổ tích cho bé", "sự tích việt nam", "truyện dân gian việt nam"]   # agent săn trend (studio/agents/trend.py)
