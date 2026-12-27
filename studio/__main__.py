@@ -8,6 +8,8 @@
   python3 -m studio run <kênh> <tập> --to pack    chạy nối các bước còn thiếu
   python3 -m studio check <kênh> <tập>            tự soát SEO và thumbnail của gói đăng (out/pack/kiem-tra.md)
   python3 -m studio approve <kênh> <tập> --by "Leo" --note "..."   CHỈ khi Leo viết "duyệt" cho đúng tập đó
+  python3 -m studio approve-script <kênh> <tập> --by Leo         CHỈ khi Leo duyệt lời của đúng tập đó
+  python3 -m studio fix-line <kênh> <tập> <mã câu> --text "..."   sửa một câu lời, bỏ dấu duyệt lời
   python3 -m studio payload <kênh> <tập> <nền tảng>               JSON cho luồng đăng Zapier (cần đã duyệt)
   python3 -m studio published <kênh> <tập> <nền tảng> <link>      ghi lại link bài đã đăng
   python3 -m studio dashboard [docs]              tạo bảng điều khiển docs/index.html
@@ -100,6 +102,45 @@ def cmd_approve(a):
     print(f"Đã ghi duyệt cho {ep.id}.")
 
 
+def cmd_approve_script(a):
+    ch = core.Channel(a.channel)
+    ep = ch.episode(a.episode)
+    if not (ep.dir / "lines.json").exists():
+        raise SystemExit("Tập chưa có lines.json: chưa có lời để duyệt.")
+    ep.data["script_approved"] = {"by": a.by, "at": core.now(), "note": a.note}
+    ep.save()
+    print(f"Đã ghi duyệt lời cho {ep.id}.")
+
+
+def cmd_fix_line(a):
+    """Sửa một câu lời theo mã câu (trường k). Sửa cả kich-ban.yaml nếu tập có, rồi bỏ dấu duyệt lời."""
+    ch = core.Channel(a.channel)
+    ep = ch.episode(a.episode)
+    text = " ".join(a.text.split())
+    if not text or len(text) > 400 or "<" in text:
+        raise SystemExit("Câu mới trống, quá dài hoặc có ký tự <.")
+    lp = ep.dir / "lines.json"
+    L = json.loads(lp.read_text(encoding="utf-8"))
+    hit = [l for l in L if l.get("k") == a.key]
+    if not hit:
+        raise SystemExit(f"Không có câu mã {a.key}.")
+    hit[0]["text"] = text
+    lp.write_text(json.dumps(L, ensure_ascii=False, indent=0), encoding="utf-8")
+    kb = ep.dir / "kich-ban.yaml"
+    if kb.exists():
+        import yaml
+        d = yaml.safe_load(kb.read_text(encoding="utf-8"))
+        for h in d.get("hoi") or []:
+            for n in h.get("nhip_dung") or []:
+                if n.get("k") == a.key:
+                    n["text"] = text
+        kb.write_text(yaml.safe_dump(d, allow_unicode=True, sort_keys=False, width=160), encoding="utf-8")
+    ep.data["script_approved"] = None
+    ep.data.setdefault("log_fix", []).append({"k": a.key, "at": core.now()})
+    ep.save()
+    print(f"Đã sửa câu {a.key}. Lời cần duyệt lại.")
+
+
 def cmd_check(a):
     from .lib import kiemtra
     ep = core.Channel(a.channel).episode(a.episode)
@@ -163,6 +204,10 @@ def main(argv=None):
     s = sp.add_parser("approve"); s.add_argument("channel"); s.add_argument("episode")
     s.add_argument("--by", required=True); s.add_argument("--note", default="")
     s.add_argument("--force", action="store_true", help="ghi duyệt dù gói còn lỗi (chỉ khi Leo nói rõ)"); s.set_defaults(f=cmd_approve)
+    s = sp.add_parser("approve-script"); s.add_argument("channel"); s.add_argument("episode")
+    s.add_argument("--by", required=True); s.add_argument("--note", default=""); s.set_defaults(f=cmd_approve_script)
+    s = sp.add_parser("fix-line"); s.add_argument("channel"); s.add_argument("episode"); s.add_argument("key")
+    s.add_argument("--text", required=True); s.set_defaults(f=cmd_fix_line)
     s = sp.add_parser("payload"); s.add_argument("channel"); s.add_argument("episode"); s.add_argument("platform")
     s.set_defaults(f=cmd_payload)
     s = sp.add_parser("published"); s.add_argument("channel"); s.add_argument("episode"); s.add_argument("platform")

@@ -52,6 +52,14 @@ jobs:
               git config user.name studio-bot; git config user.email studio-bot@users.noreply.github.com
               git add "channels/$A/episodes" && git commit -qm "Tạo tập mới $A $B" && git push -q
               MSG="Đã tạo khung tập mới trong channels/$A/episodes. Nhờ Claude viết lời, nguồn và cảnh rồi bấm Chạy." ;;
+            approve-script)
+              gh workflow run app.yml -f cmd=approve-script -f channel="$A" -f episode="$B"
+              MSG="Đã gửi lệnh **Duyệt lời** $A $B; duyệt xong sẽ tự thu giọng." ;;
+            fix-line)
+              [[ "$C" =~ $ok ]] || { echo "msg=Thiếu mã câu" >> "$GITHUB_OUTPUT"; exit 0; }
+              T=$(printf '%s' "$BODY" | head -1 | cut -c1-400)
+              gh workflow run app.yml -f cmd=fix-line -f channel="$A" -f episode="$B" -f key="$C" -f text="$T"
+              MSG="Đã gửi lệnh **Sửa câu** $C của $A $B. Lời cần duyệt lại." ;;
             *) MSG="Lệnh chưa hỗ trợ: $CMD" ;;
           esac
           echo "msg=$MSG" >> "$GITHUB_OUTPUT"

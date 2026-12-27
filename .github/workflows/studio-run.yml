@@ -10,6 +10,7 @@ on:
       force: {description: "Chạy lại cả các bước đã xong", type: boolean, default: false}
 permissions:
   contents: write
+  actions: write
 concurrency:
   group: "run-${{ inputs.channel }}-${{ inputs.episode }}"
   cancel-in-progress: false
@@ -69,7 +70,7 @@ jobs:
         run: |
           git config user.name "studio-bot"; git config user.email "studio-bot@users.noreply.github.com"
           E="channels/${{ inputs.channel }}/episodes/${{ inputs.episode }}"
-          for f in episode.yaml tts/timing.json tts_short/timing.json bang-duyet.md lines.json; do [ -f "$E/$f" ] && git add "$E/$f"; done
+          for f in episode.yaml tts/timing.json tts_short/timing.json bang-duyet.md lines.json noi-dung-dang.md; do [ -f "$E/$f" ] && git add "$E/$f"; done
           git diff --cached --quiet || (git commit -m "${{ inputs.channel }} ${{ inputs.episode }}: ${{ inputs.to }}" && git pull --rebase -q -X theirs && git push)
       - name: Bản xem trước nhẹ (nhánh previews)
         if: always()
@@ -81,3 +82,7 @@ jobs:
           name: "${{ inputs.channel }}-${{ inputs.episode }}"
           path: channels/${{ inputs.channel }}/episodes/${{ inputs.episode }}/out/
           retention-days: 30
+      - name: Cập nhật app web
+        if: always()
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: gh workflow run dashboard.yml || true

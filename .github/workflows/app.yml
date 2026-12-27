@@ -1,0 +1,53 @@
+# Lệnh từ app Video Studio (bấm một lần). Chỉ người có quyền ghi repo mới chạy được workflow_dispatch.
+name: Lệnh từ app
+run-name: "app: ${{ inputs.cmd }} ${{ inputs.channel }} ${{ inputs.episode }}"
+on:
+  workflow_dispatch:
+    inputs:
+      cmd: {description: "Lệnh", required: true, type: choice, options: [approve-script, fix-line, new]}
+      channel: {description: "Kênh", required: true, type: choice, options: [tgtn, san-dinh, mechacraft]}
+      episode: {description: "Mã tập (new: tên ngắn)", required: true}
+      key: {description: "Mã câu (fix-line)", default: ""}
+      text: {description: "Câu mới (fix-line) hoặc tên tập (new)", default: ""}
+permissions: {contents: write, actions: write}
+concurrency: {group: "app-${{ inputs.channel }}-${{ inputs.episode }}"}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Chạy lệnh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CMD: ${{ inputs.cmd }}
+          CH: ${{ inputs.channel }}
+          EP: ${{ inputs.episode }}
+          KEY: ${{ inputs.key }}
+          TEXT: ${{ inputs.text }}
+          BY: ${{ github.actor }}
+        run: |
+          set -e
+          ok='^[a-z0-9_-]+$'
+          [[ "$EP" =~ $ok ]] || { echo "Mã tập không hợp lệ"; exit 1; }
+          [ -z "$KEY" ] || [[ "$KEY" =~ $ok ]] || { echo "Mã câu không hợp lệ"; exit 1; }
+          pip install -q -r requirements.txt
+          git config user.name studio-bot; git config user.email studio-bot@users.noreply.github.com
+          case "$CMD" in
+            approve-script)
+              python -m studio approve-script "$CH" "$EP" --by "$BY" --note "bấm Duyệt lời trong app"
+              git add "channels/$CH/episodes/$EP" && git commit -qm "$CH $EP: duyệt lời (app)" && git push -q
+              gh workflow run studio-run.yml -f channel="$CH" -f episode="$EP" -f to=voice
+              echo "### Đã duyệt lời, đang thu giọng" >> "$GITHUB_STEP_SUMMARY" ;;
+            fix-line)
+              python -m studio fix-line "$CH" "$EP" "$KEY" --text "$TEXT"
+              python -m studio script "$CH" "$EP" || true
+              git add "channels/$CH/episodes/$EP" && git commit -qm "$CH $EP: sửa câu $KEY (app)" && git push -q
+              echo "### Đã sửa câu $KEY, lời cần duyệt lại" >> "$GITHUB_STEP_SUMMARY" ;;
+            new)
+              T=$(printf '%s' "$TEXT" | head -1 | cut -c1-120); [ -n "$T" ] || T="$EP"
+              python -m studio new "$CH" "$EP" --title "$T"
+              git add "channels/$CH/episodes" && git commit -qm "Tạo tập mới $CH $EP (app)" && git push -q ;;
+          esac
+          gh workflow run dashboard.yml || true
