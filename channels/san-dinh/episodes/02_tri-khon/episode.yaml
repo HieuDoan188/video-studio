@@ -79,6 +79,10 @@ log:
   start: '2026-12-27T17:30:52+07:00'
   sec: 0.6
   ok: false
+- step: draft
+  start: '2026-12-27T17:35:43+07:00'
+  sec: 0.7
+  ok: false
 note: Dựng lại 27/12/2026 bằng bộ của skill bản 2 để so với bản skill.
 script:
   lint: 55 nhịp, ước 4.8 phút. 0 lỗi, 0 cảnh báo.
