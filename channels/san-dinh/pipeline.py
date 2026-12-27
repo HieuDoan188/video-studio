@@ -225,7 +225,7 @@ class Pipeline:
         shutil.rmtree(pk, ignore_errors=True)
         pk.mkdir(parents=True)
         tap = ep.data.get("tap", 0)
-        base = P["naming"].format(tap=tap, slug=ep.id.split("_", 1)[-1])
+        base = ep.data.get("name") or P["naming"].format(tap=tap, slug=ep.id.split("_", 1)[-1])
         issues = []
         m = P["master"]
         if (info["width"], info["height"]) != (m["width"], m["height"]):
@@ -244,7 +244,7 @@ class Pipeline:
             src = ep.out / f.replace(base, "x").replace("x_", "")
             if src.exists():
                 shutil.copy(src, pk / f)
-            else:
+            elif label == "thumbnail":   # video ngắn dọc chỉ làm khi Leo gọi (25/12/2026)
                 issues.append(f"thiếu {label}: đặt out/{f.replace(base + '_', '')} (bộ thumbnail và bộ ngắn dọc chưa có trong repo)")
         chuong = ""
         if (ep.dir / "kich-ban.yaml").exists():
@@ -283,8 +283,8 @@ class Pipeline:
                "## Mô tả", "```text", desc, "```", "", "## Thẻ", ", ".join(post.get("tags") or []), "",
                "## Cài đặt tải lên", f"- Danh mục Giáo dục, tiếng Việt, thumbnail {base}_thumbnail.jpg, phụ đề {base}_phu-de.srt",
                f"- Dành cho trẻ em: {post.get('made_for_kids')} (chọn có thì mất bình luận, màn hình kết thúc, quảng cáo cá nhân hóa)",
-               "", "## Video ngắn", "```text", f"{post.get('short_title')}\n{post.get('short_desc')}", "```", "",
-               "## Kiểm chứng (không dán lên YouTube)", *[f"- {k}" for k in post.get("verified") or ["(chưa ghi)"]]]
+               *(["", "## Video ngắn", "```text", f"{post.get('short_title')}\n{post.get('short_desc')}", "```"] if post.get("short_title") else []), "",
+               "## Kiểm chứng (không dán lên YouTube)", *[(f"- {k.get('y')}: {k.get('muc')} ({k.get('nguon')})" if isinstance(k, dict) else f"- {k}") for k in post.get("verified") or ["(chưa ghi)"]]]
         (pk / f"{base}_noi-dung-dang.md").write_text("\n".join(md) + "\n", encoding="utf-8")
         ep.data["pack"] = {"dir": "out/pack", "issues": issues}
         print("Gói đăng:", pk)

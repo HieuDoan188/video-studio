@@ -9,4 +9,4 @@ targets:
   youtube_short: {privacy: private}
   facebook: {publish: public}
   tiktok: {source: ngan-doc}
-required_post_fields: [titles, invite, sources, hashtags, short_title, short_desc, verified]
+required_post_fields: [titles, invite, sources, hashtags, verified]   # short_title/short_desc chỉ khi có video ngắn dọc
