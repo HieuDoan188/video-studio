@@ -1,0 +1,58 @@
+{
+  "episode": "01_la-dong",
+  "channel": "tgtn",
+  "title": "Luộc cả chục tiếng, sao bánh chưng vẫn xanh?",
+  "status": "CHỜ DUYỆT, CHƯA ĐĂNG",
+  "video": {
+    "duration": 70.666667,
+    "size_mb": 19.07,
+    "width": 1080,
+    "height": 1920,
+    "fps": 30.0,
+    "vcodec": "h264",
+    "acodec": "aac",
+    "lufs": -14.1,
+    "true_peak": -1.3
+  },
+  "files": {
+    "video": "TGTN_01_la-dong.mp4",
+    "cover": "TGTN_01_la-dong_cover.jpg",
+    "srt": "TGTN_01_la-dong.srt"
+  },
+  "targets": {
+    "youtube": {
+      "title": "Luộc suốt 10 tiếng, sao bánh chưng vẫn xanh mà lâu thiu?",
+      "description": "Luộc rau đậy vung 10 phút đã vàng úa, thế mà bánh chưng luộc sùng sục 8 đến 12 tiếng, bóc lớp lá ngoài ra vẫn xanh ngọc và để mấy ngày Tết không thiu.\n\nLớp lá dong ngoài cùng thực ra cũng mất ma giê trong diệp lục nên ngả nâu, nhưng 4–6 tầng lá dày cùng lớp hồ tinh bột nếp nở đặc bên trong đã ôm giữ sắc xanh và tạo thành chiếc hộp thanh trùng tự nhiên.\n\nKênh Thế giới tự nhiên: mỗi ngày một câu hỏi khoa học, có nguồn kiểm chứng. Theo dõi kênh để cùng tò mò nhé!\n\nNguồn:\n- How to Keep Green Food Green – Controlling Chlorophyll (FoodCrumbles / Harold McGee, On Food and Cooking): https://foodcrumbles.com/how-to-keep-green-food-green-controlling-chlorophyll/\n- Lá dong (Stachyphrynium placentarium, họ Marantaceae) – Wikipedia tiếng Việt & Kew Bulletin (Clausager & Borchsenius, 2003): https://vi.wikipedia.org/wiki/L%C3%A1_dong\n- Người Hà Nội thức đêm luộc bánh chưng trên vỉa hè (8–12 tiếng) – VnExpress (14/02/2026): https://vnexpress.net/nguoi-ha-noi-thuc-dem-luoc-banh-chung-tren-via-he-5041096.html\n- Cách bảo quản bánh chưng không bị mốc, an toàn vệ sinh dịp Tết (TS Trương Hồng Sơn, PGS.TS Nguyễn Duy Thịnh, Cục ATTP) – Báo Nông nghiệp VN: https://nongsanviet.nongnghiepmoitruong.vn/cach-bao-quan-banh-chung-khong-bi-moc-an-toan-ve-sinh-dip-tet-d419414.html\n- Tìm thấy lá bánh chưng thời Lang Liêu (TS Nguyễn Việt, nồi đồng Đông Sơn thế kỷ 1–2 TCN tại Vĩnh Lộc, Thanh Hóa) – Bảo tàng Lịch sử Quốc gia: https://baotanglichsu.vn/vi/Articles/3127/13673/tim-thay-la-banh-chung-thoi-lang-lieu.html\n\nVideo có giọng đọc tổng hợp (VieNeu-TTS) và hình vẽ bằng mã lập trình. Lời thoại nhân vật là hư cấu.\nnhạc tự soạn bằng mã, không trích bài nào\n\n#thegioitunhien #khoahoc #tet #banhchung #shorts",
+      "tags": [
+        "bánh chưng",
+        "lá dong",
+        "tết nguyên đán",
+        "khoa học ngày tết",
+        "diệp lục",
+        "hóa học thực phẩm",
+        "thế giới tự nhiên",
+        "sự thật thú vị",
+        "vì sao bánh chưng xanh"
+      ],
+      "category": "Education",
+      "language": "vi",
+      "made_for_kids": false,
+      "privacy": "private",
+      "synthetic_media": true,
+      "file": "TGTN_01_la-dong.mp4",
+      "pinned_comment": "Nhà bạn hay luộc bánh chưng 8 tiếng, 10 tiếng hay 12 tiếng? Bóc ra vỏ nếp xanh ngọc hay xanh rêu? Kể ở dưới nhé!"
+    },
+    "facebook": {
+      "title": "Vì sao bánh chưng luộc cả chục tiếng vẫn xanh ngọc và để được mấy ngày Tết?",
+      "description": "Luộc rau đậy vung 10 phút đã vàng úa, thế mà bánh chưng luộc sùng sục 8 đến 12 tiếng, bóc lớp lá ngoài ra vẫn xanh ngọc và để mấy ngày Tết không thiu.\n\nLớp lá dong ngoài cùng thực ra cũng mất ma giê trong diệp lục nên ngả nâu, nhưng 4–6 tầng lá dày cùng lớp hồ tinh bột nếp nở đặc bên trong đã ôm giữ sắc xanh và tạo thành chiếc hộp thanh trùng tự nhiên.\n\nKênh Thế giới tự nhiên: mỗi ngày một câu hỏi khoa học, có nguồn kiểm chứng. Theo dõi kênh để cùng tò mò nhé!\n\n#thegioitunhien #khoahoc #tet #banhchung #shorts",
+      "file": "TGTN_01_la-dong.mp4",
+      "publish": "public"
+    },
+    "tiktok": {
+      "caption": "Rau luộc 10 phút đã úa, sao bánh chưng luộc 10 tiếng vẫn xanh mướt? #thegioitunhien #khoahoc #tet #banhchung #shorts",
+      "file": "TGTN_01_la-dong.mp4",
+      "ai_generated": true
+    }
+  },
+  "issues": []
+}

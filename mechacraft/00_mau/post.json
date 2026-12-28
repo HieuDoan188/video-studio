@@ -1,0 +1,46 @@
+{
+  "episode": "00_mau",
+  "channel": "mechacraft",
+  "status": "CHỜ DUYỆT, CHƯA ĐĂNG",
+  "targets": {
+    "youtube": {
+      "title": "Bánh răng ăn khớp ngoài: vì sao quay ngược chiều và chậm hơn?",
+      "titles": [
+        "Bánh răng ăn khớp ngoài: vì sao quay ngược chiều và chậm hơn?"
+      ],
+      "description": "Mẫu chạy thử quy trình MechaCraft.\n\nTài liệu tham khảo:\n\n\nHình là mô phỏng dựng bằng mã, không phải cảnh quay thật. Giọng đọc tổng hợp AI.\n\nMechaCraft: giải mã cách máy móc vận hành, từ nguyên lý tới lý do thiết kế.\n\n#MechaCraft #CoKhi #CoDienTu",
+      "category": "Education",
+      "language": "vi",
+      "privacy": "private",
+      "file": "MechaCraft_00_mau.mp4",
+      "thumbnail": "MechaCraft_00_mau_thumbnail.jpg",
+      "srt": "MechaCraft_00_mau.srt",
+      "pinned_comment": "",
+      "synthetic_media": true
+    },
+    "youtube_short": {
+      "title": null,
+      "titles": [],
+      "description": "\n\n#Shorts #MechaCraft #CoKhi #CoDienTu",
+      "file": "MechaCraft_00_mau_short.mp4",
+      "srt": "MechaCraft_00_mau_short.srt",
+      "privacy": "private",
+      "note": "chọn tập chính ở mục Video liên quan trong YouTube Studio; đăng Short sau khi tập chính công khai"
+    },
+    "facebook": {
+      "title": "Bánh răng ăn khớp ngoài: vì sao quay ngược chiều và chậm hơn?",
+      "description": "Mẫu chạy thử quy trình MechaCraft.\n\nTài liệu tham khảo:\n\n\nHình là mô phỏng dựng bằng mã, không phải cảnh quay thật. Giọng đọc tổng hợp AI.\n\nMechaCraft: giải mã cách máy móc vận hành, từ nguyên lý tới lý do thiết kế.\n\n#MechaCraft #CoKhi #CoDienTu",
+      "file": "MechaCraft_00_mau.mp4"
+    },
+    "tiktok": {
+      "caption": " #MechaCraft #CoKhi #CoDienTu",
+      "file": "MechaCraft_00_mau_short.mp4"
+    }
+  },
+  "issues": [
+    "thiếu post.sources trong episode.yaml",
+    "thiếu post.pinned_comment trong episode.yaml",
+    "thiếu post.short_titles trong episode.yaml",
+    "thiếu post.short_desc trong episode.yaml"
+  ]
+}

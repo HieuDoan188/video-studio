@@ -1,0 +1,69 @@
+{
+  "episode": "thu_ho-guom",
+  "channel": "san-dinh",
+  "status": "CHỜ DUYỆT, CHƯA ĐĂNG",
+  "video": {
+    "duration": 146.733333,
+    "size_mb": 45.29,
+    "width": 1920,
+    "height": 1080,
+    "fps": 30.0,
+    "vcodec": "h264",
+    "acodec": "aac",
+    "lufs": -15.1,
+    "true_peak": -2.7
+  },
+  "files": {
+    "video": "KeChuyenSanDinh_TapThu_SuTichHoGuom.mp4",
+    "srt": "KeChuyenSanDinh_TapThu_SuTichHoGuom_phu-de.srt",
+    "thumbnail": "KeChuyenSanDinh_TapThu_SuTichHoGuom_thumbnail.jpg",
+    "short": "KeChuyenSanDinh_TapThu_SuTichHoGuom_ngan-doc.mp4"
+  },
+  "targets": {
+    "youtube": {
+      "title": "Sự tích Hồ Gươm: Rùa Vàng đòi lại thanh gươm báu",
+      "description": "Anh Lê Thận ba lần kéo lưới, lần nào cũng vớt lên đúng một thanh sắt. Chuôi gươm thì lại nằm tít trên ngọn cây đa! Cả nhà cùng chú Tễu nghe lại truyền thuyết Sự tích Hồ Gươm, rồi tìm hiểu vì sao hồ có tên là Hoàn Kiếm nhé!\n\n0:00 Mở sân đình\n0:13 Mẻ lưới lạ\n0:45 Chuôi gươm trên cây đa\n1:29 Rùa Vàng đòi gươm\n1:55 Hiểu thêm và kết\n\nNguồn tham khảo:\n- Truyền thuyết Sự tích Hồ Gươm: Cổng thông tin Chính phủ, \"The legend of restored sword lake\", 05/04/2010, https://thanglong.chinhphu.vn/english/the-legend-of-restored-sword-lake-110173.htm\n- Văn bản Sự tích Hồ Gươm, Ngữ văn 6 tập 1 (Cánh diều); tóm tắt: VietJack, https://vietjack.com/soan-van-lop-6/tom-tat-su-tich-ho-guom.jsp\n- Tháp Rùa trên gò Rùa: Thái Lộc, Tuổi Trẻ, 30/07/2018, https://tuoitre.vn/thap-rua-goc-nhin-binh-yen-cua-ha-noi-20180730093535287.htm\n- Tháp Rùa xây năm 1886: Wikipedia, \"Turtle Tower\", https://en.wikipedia.org/wiki/Turtle_Tower\n\nTruyện vui phỏng theo tích dân gian, lời thoại hư cấu, hình vẽ lại bằng mã theo phong cách tranh dân gian, giọng đọc tổng hợp AI, nhạc tự soạn.\n\nKể Chuyện Sân Đình: chú Tễu kể chuyện dân gian, lịch sử, văn hoá Việt Nam cho cả nhà.\n\n#KeChuyenSanDinh #SuTichHoGuom #TruyenCoTichVietNam",
+      "tags": [
+        "sự tích hồ gươm",
+        "hồ hoàn kiếm",
+        "truyền thuyết việt nam",
+        "truyện cổ tích việt nam",
+        "truyện cổ tích cho bé",
+        "lê lợi",
+        "rùa vàng",
+        "tháp rùa",
+        "chú tễu",
+        "kể chuyện sân đình",
+        "truyện dân gian",
+        "tranh đông hồ",
+        "hoạt hình việt nam"
+      ],
+      "category": "Education",
+      "language": "vi",
+      "made_for_kids": null,
+      "privacy": "private",
+      "synthetic_media": true,
+      "file": "KeChuyenSanDinh_TapThu_SuTichHoGuom.mp4",
+      "thumbnail": "KeChuyenSanDinh_TapThu_SuTichHoGuom_thumbnail.jpg",
+      "srt": "KeChuyenSanDinh_TapThu_SuTichHoGuom_phu-de.srt"
+    },
+    "youtube_short": {
+      "title": "",
+      "description": "",
+      "file": "KeChuyenSanDinh_TapThu_SuTichHoGuom_ngan-doc.mp4",
+      "privacy": "private"
+    },
+    "facebook": {
+      "title": "Sự tích Hồ Gươm: Rùa Vàng đòi lại thanh gươm báu",
+      "description": "Anh Lê Thận ba lần kéo lưới, lần nào cũng vớt lên đúng một thanh sắt. Chuôi gươm thì lại nằm tít trên ngọn cây đa! Cả nhà cùng chú Tễu nghe lại truyền thuyết Sự tích Hồ Gươm, rồi tìm hiểu vì sao hồ có tên là Hoàn Kiếm nhé!\n\n0:00 Mở sân đình\n0:13 Mẻ lưới lạ\n0:45 Chuôi gươm trên cây đa\n1:29 Rùa Vàng đòi gươm\n1:55 Hiểu thêm và kết\n\nNguồn tham khảo:\n- Truyền thuyết Sự tích Hồ Gươm: Cổng thông tin Chính phủ, \"The legend of restored sword lake\", 05/04/2010, https://thanglong.chinhphu.vn/english/the-legend-of-restored-sword-lake-110173.htm\n- Văn bản Sự tích Hồ Gươm, Ngữ văn 6 tập 1 (Cánh diều); tóm tắt: VietJack, https://vietjack.com/soan-van-lop-6/tom-tat-su-tich-ho-guom.jsp\n- Tháp Rùa trên gò Rùa: Thái Lộc, Tuổi Trẻ, 30/07/2018, https://tuoitre.vn/thap-rua-goc-nhin-binh-yen-cua-ha-noi-20180730093535287.htm\n- Tháp Rùa xây năm 1886: Wikipedia, \"Turtle Tower\", https://en.wikipedia.org/wiki/Turtle_Tower\n\nTruyện vui phỏng theo tích dân gian, lời thoại hư cấu, hình vẽ lại bằng mã theo phong cách tranh dân gian, giọng đọc tổng hợp AI, nhạc tự soạn.\n\nKể Chuyện Sân Đình: chú Tễu kể chuyện dân gian, lịch sử, văn hoá Việt Nam cho cả nhà.\n\n#KeChuyenSanDinh #SuTichHoGuom #TruyenCoTichVietNam",
+      "file": "KeChuyenSanDinh_TapThu_SuTichHoGuom.mp4"
+    },
+    "tiktok": {
+      "caption": " #KeChuyenSanDinh #SuTichHoGuom #TruyenCoTichVietNam",
+      "file": "KeChuyenSanDinh_TapThu_SuTichHoGuom_ngan-doc.mp4"
+    }
+  },
+  "issues": [
+    "Leo chưa chọn mục 'dành cho trẻ em' (post.made_for_kids)"
+  ]
+}
