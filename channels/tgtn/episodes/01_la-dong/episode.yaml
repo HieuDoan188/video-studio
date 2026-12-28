@@ -2,12 +2,13 @@ id: 01_la-dong
 title: Luộc cả chục tiếng, sao bánh chưng vẫn xanh?
 group: TS
 style: dong_ho
-status: idea
+status: packed
 name: tap01_la-dong_9x16
 music:
   file: null
   vol: 0.45
   license: nhạc tự soạn bằng mã, không trích bài nào
+  synth: true
 post:
   youtube_title: Luộc suốt 10 tiếng, sao bánh chưng vẫn xanh mà lâu thiu?
   tiktok_title: Rau luộc 10 phút đã úa, sao bánh chưng luộc 10 tiếng vẫn xanh mướt?
@@ -77,6 +78,51 @@ files:
   cover_url: null
 approved: null
 published: {}
-log: []
+log:
+- step: voice
+  start: '2026-12-29T06:33:13+07:00'
+  sec: 113.1
+  ok: true
+- step: draft
+  start: '2026-12-29T06:35:06+07:00'
+  sec: 10.8
+  ok: true
+- step: render
+  start: '2026-12-29T06:35:17+07:00'
+  gs: 1.0
+  sec: 351.5
+  ok: true
+- step: pack
+  start: '2026-12-29T06:41:08+07:00'
+  sec: 0.6
+  ok: true
 render:
-  gs: 1
+  gs: 1.0
+  engine: 2D canvas bản 10
+  file: out/tap01_la-dong_9x16.mp4
+  duration: 70.666667
+  size_mb: 19.07
+  width: 1080
+  height: 1920
+  fps: 30.0
+  vcodec: h264
+  acodec: aac
+  lufs: -14.1
+  true_peak: -1.3
+voice:
+  duration: 69.85
+  suspect:
+  - '? 0_0 0.80 | Luộc rau đậy vung mười phút đã úa vàng, sao bánh chưng luộc mười tiếng bóc ra vẫn xanh mướt? |
+    nghe: lục rau đậy vung mười phút đã ố vàng sau bánh trưng luộc mười tiếng bóc ra vẫn xanh mướt'
+  - '? 4_0 0.76 | Bốn tới sáu lớp lá dong xếp chồng bên ngoài đã chắn bớt nước sôi sùng sục. | nghe: tới sáu lớp
+    lá rong xếp trồng bên ngoài đã chắn bớt nước sôi sùng sụp'
+  - '? 5_1 0.60 | Áo trong vẫn mướt nhé! | nghe: ảo trong vẫn mướt nhe'
+  - '? 11_0 0.85 | Follow để soi thêm nhiều chuyện hay quanh mâm cỗ Tết nhé! | nghe: phô lâu để soi thêm nhiều chuyện
+    hay quanh mâm cổ tiết nhé'
+pack:
+  dir: out/pack
+  issues: []
+check:
+  ok: false
+  items:
+  - 'LỖI (thumbnail): tỉ lệ 1080x1920, cần 16:9'
